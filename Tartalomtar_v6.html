@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tartalomtár · Interaktív tankönyv · v6</title>
+<meta name="description" content="Történelem, irodalom, magyar nyelv és képregények. Kétnyelvű tartalomtár témakörökkel, kötelező olvasmányokkal és memoriterekkel.">
+<meta name="theme-color" content="#0a3b2f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230a3b2f'/%3E%3Cpath d='M5 10Q14 9 20 15Q26 9 35 10V30Q26 29 20 34Q14 29 5 30Z M20 15V34' fill='none' stroke='%23f4ce83' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:SourceText;src:url('assets/tartalomtar/v1/source-sans-3-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:SourceText;src:url('assets/tartalomtar/v1/source-sans-3-latin-ext-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0100-024F}
+@font-face{font-family:SourceBook;src:url('assets/tartalomtar/v1/source-serif-4-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:SourceBook;src:url('assets/tartalomtar/v1/source-serif-4-latin-ext-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0100-024F}
+:root{--ink:#143e33;--green:#0b3e31;--muted:#58695f;--paper:#f6f0df;--sheet:#fffdf5;--rule:#d5caaf;--gold:#a8621d;--type:SourceBook,Georgia,serif;--sans:SourceText,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.45 var(--sans);padding-bottom:30px}
+h1,h2,h3,p,ol{margin:0}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select,summary,a{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:none;background:none;padding:0}
+a{text-decoration:none;color:inherit}
+svg{display:block;flex:none}
+.icon{width:1.24em;height:1.24em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid #c06a28;outline-offset:3px}
+main:focus{outline:none}
+.wrap{width:min(92%,1400px);margin-inline:auto}
+header,#bar,#subjects,#grades,.identity,.search,.heading,.views,.actions,.number,.group,footer,button,#shelf a,#subjects a,#grades a,.pending a,summary,.reset{display:flex;align-items:center}
+header,#bar,.heading,.number{justify-content:space-between}
+header{padding:24px 0 22px;gap:24px}
+.identity{gap:14px;font:680 clamp(32px,3vw,42px)/1.08 var(--type);letter-spacing:-.043em}
+.logo{width:51px;color:var(--green)}
+.version{border:1px solid #cccec0;padding:1px 8px 2px;border-radius:6px;color:#58665c;font:600 14px/1.3 var(--sans);letter-spacing:normal}
+.search{width:min(37vw,423px);height:46px;background:#fffefa;border:1px solid #cecec0;border-radius:10px;padding:0 12px 0 16px;gap:12px;color:#596b62}
+.search:focus-within{box-shadow:0 0 0 3px #27654c20;border-color:#42765c}
+.search input{background:none;border:none;outline:none;padding:0;flex:1;color:var(--ink);height:100%;appearance:none}
+.search input::placeholder{color:#69736b;opacity:1}
+.search input::-webkit-search-cancel-button{display:none}
+.search kbd{border:1px solid var(--rule);border-radius:5px;padding:0 7px;background:#faf9f4;font:15px/1.35 var(--sans)}
+#clear{padding:8px;margin-right:-7px}
+#bar{border-block:1px solid var(--rule);gap:10px;margin-bottom:26px}
+#subjects{gap:clamp(16px,2.4vw,36px);align-self:stretch}
+#subjects a{position:relative;gap:.45em;line-height:1.25;white-space:nowrap;color:#526059;font-weight:555;min-height:60px;align-self:stretch}
+#subjects a[aria-current]{color:var(--green);font-weight:720}
+#subjects a[aria-current]::after{content:"";position:absolute;bottom:-1px;height:3px;border-radius:2px;background:var(--green);width:100%}
+#subjects .icon{width:20px;height:20px}
+#grades{gap:4px;padding-block:6px;flex-wrap:wrap;justify-content:flex-end}
+#grades span{font-size:15px;color:var(--muted);font-weight:600;margin-right:8px}
+#grades a{font-size:16px;font-weight:650;min-width:37px;min-height:35px;padding:5px 9px;border-radius:8px;justify-content:center}
+#grades [aria-current]{background:var(--green);color:white}
+.layout{display:grid;grid-template-columns:clamp(205px,17vw,242px) minmax(0,1fr);gap:clamp(20px,2.7vw,42px)}
+aside{padding-right:clamp(12px,1.3vw,24px);border-right:1px solid var(--rule)}
+#menu-toggle{display:none}
+#shelf{position:sticky;top:15px}
+#shelf a{gap:11px;padding:11px 9px 11px 12px;font-size:16px;font-weight:585;line-height:1.28;border-radius:9px;min-height:45px}
+#shelf a .icon{width:20px;height:20px;color:#6b796e}
+#shelf a[aria-current]{background:var(--green);color:#fffdf5;font-weight:650}
+#shelf a[aria-current] .icon{color:#ffda8b}
+.shelf-label{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#73796c;font-weight:735;margin:26px 0 5px 12px}
+.later{width:6px;height:6px;border-radius:50%;border:1px solid #b8ac92;margin-left:auto;flex:none}
+#shelf a[aria-current] .later{border-color:#ffe8b5}
+.heading{gap:15px;margin-bottom:19px}
+h1,.group,.pending h2{font:650 clamp(25px,2.2vw,34px)/1.23 var(--type);letter-spacing:-.034em;text-wrap:pretty}
+.actions,.views{gap:7px;flex:none}
+.views,.actions>.copy{padding:3px;border-radius:10px;background:var(--sheet);border:1px solid #d1d2c6;gap:1px}
+.views button,.actions .copy{width:37px;height:33px;justify-content:center;color:#586c60;border-radius:6px}
+.views [aria-pressed=true]{color:white;background:var(--green)}
+.actions .copy{width:41px;height:41px;border-radius:10px}
+.views .icon,.copy .icon{width:19px;height:19px}
+.group{margin:28px 0 14px;gap:13px;font-size:24px}
+.group::after,footer::before,footer::after{content:"";height:1px;background:var(--rule);flex:1}
+.group span{color:var(--muted);font:550 16px/1 var(--sans)}
+.group a:hover{text-decoration:underline;text-underline-offset:4px}
+.cards{display:grid;gap:clamp(12px,1.2vw,19px);grid-template-columns:repeat(12,minmax(0,1fr))}
+.topic-card{border:1px solid #dadbcc;border-radius:14px;background:var(--sheet);overflow:hidden;display:flex;flex-direction:column;grid-column:span 4;transition:box-shadow .16s,transform .16s,border-color .16s}
+.grid.size-7 .topic-card:nth-child(-n+4),.grid.size-4 .topic-card{grid-column:span 3}
+.grid.size-5 .topic-card:nth-child(n+4),.grid.size-2 .topic-card{grid-column:span 6}
+.picture{position:relative;display:block;overflow:hidden;aspect-ratio:3/2;width:100%;background:#dfd3b6;isolation:isolate;flex:none}
+.picture::before{content:"";display:block;width:100%;height:100%;background:var(--sheet-art) var(--x) var(--y) / calc(100% * var(--n)) calc(100% * var(--n)) no-repeat;transform:scale(1.024)}
+.okor{--sheet-art:url('assets/tartalomtar/v3/okor.webp')}
+.konyv{--sheet-art:url('assets/tartalomtar/v3/irodalom.webp')}
+.irodalom{--sheet-art:url('assets/tartalomtar/v4/irodalom.webp')}
+.tortenelem{--sheet-art:url('assets/tartalomtar/v4/tortenelem.webp')}
+.jelenkor{--sheet-art:url('assets/tartalomtar/v4/jelenkor.webp')}
+.nyelv{--sheet-art:url('assets/tartalomtar/v4/nyelv.webp')}
+.beszed{--sheet-art:url('assets/tartalomtar/v1/metszetek.webp');display:grid;place-items:center;background:radial-gradient(ellipse,#fdf5db,#e4c78c);box-shadow:inset 0 0 0 6px #b2732633,inset 0 0 0 8px #fff1cc99}
+.beszed::before{width:63%;height:auto;aspect-ratio:1;background-size:300% 400%;background-position:100% 0;mix-blend-mode:multiply}
+.card-info{display:flex;flex:1;flex-direction:column;align-items:stretch;padding:14px 16px 13px;min-width:0;gap:7px}
+.card-title{font:625 clamp(20px,1.58vw,24px)/1.16 var(--type);letter-spacing:-.027em;text-wrap:pretty;overflow-wrap:anywhere}
+.authors{font-size:15px;line-height:1.2;color:var(--muted)}
+.number{margin-top:auto;color:#4e685b;font-size:15px;font-weight:600;gap:8px}
+.number .icon{height:18px;width:18px;color:#8e581b;stroke-width:2}
+.cards.list{grid-template-columns:1fr;gap:10px}
+.list .topic-card{flex-direction:row;align-items:center;gap:18px;padding:8px 16px 8px 9px;grid-column:auto}
+.list .picture{width:103px;border-radius:8px}
+.list .card-info{padding:0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 20px}
+.list .card-title{font-size:21px}
+.list .authors{grid-column:1;margin-top:3px}
+.list .number{grid-column:2;grid-row:1/3;min-width:max-content;gap:18px;margin:0}
+.note{margin:0 0 16px;color:var(--muted)}
+.records{border-radius:13px;border:1px solid var(--rule);background:var(--sheet);overflow:hidden}
+.record,.result{display:grid;gap:12px 25px;padding:18px 22px;grid-template-columns:30% minmax(0,1fr);line-height:1.4;overflow-wrap:anywhere}
+.record+.record,.result+.result{border-top:1px solid #e6e5d9}
+.author,.by{font-weight:650;color:#38594a}
+.work{font:575 19px/1.4 var(--type);letter-spacing:-.015em;display:block;text-wrap:pretty}
+.work+.work{padding-top:8px}
+.annotation,.by{display:block;font-size:16px;margin-top:3px}
+.annotation{color:var(--muted)}
+.choice{color:#884f12;font-size:15px;font-weight:660;margin-bottom:8px}
+.or{display:flex;gap:12px;align-items:center;font-size:15px;font-style:italic;color:#846647;margin:6px 0}
+.or::after{content:"";background:#e2dac9;width:48px;height:1px}
+.result{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:15px}
+.result .picture{width:104px;border-radius:7px}
+.result small,.match{display:block;font-size:15px;color:var(--muted)}
+.result strong{font:635 21px/1.35 var(--type);letter-spacing:-.02em}
+.match{font-size:16px;margin-top:4px}
+.pending{padding:clamp(25px,6vw,75px) 25px;background:var(--sheet);border:1px solid var(--rule);border-radius:16px;text-align:center}
+.pending>.icon{margin:0 auto 15px;color:#96641e;font-size:32px}
+.pending p{margin:8px auto 24px;max-width:45ch}
+.pending a{display:inline-flex;font-weight:640;gap:8px;min-height:40px;padding:8px 14px;background:var(--green);color:white;border-radius:9px}
+.reset{color:var(--green);gap:5px;font-weight:600}
+footer{justify-content:center;margin:30px auto 22px;max-width:160px;color:#a38b5d;gap:14px}
+.watermark{position:fixed;bottom:0;right:0;font:500 11px/1.35 var(--sans);padding:3px 12px 4px;color:#53645a;background:var(--paper);border-top:1px solid #e8e7dc;text-align:right;pointer-events:none;z-index:3}
+body>.watermark{left:0}
+#message{position:fixed;bottom:35px;left:50%;transform:translateX(-50%);z-index:10;background:#153e33;color:#fff;padding:9px 18px;font-size:16px;border-radius:8px;box-shadow:0 3px 15px #0001}
+@media(hover:hover){
+  #subjects a:hover,.reset:hover,.topic-top button:hover{color:#8f4e17}
+  .topic-card:hover{box-shadow:0 5px 18px #3a391917;border-color:#b4bda9;transform:translateY(-2px)}
+  .result:hover,.actions button:not([aria-pressed=true]):hover,#shelf a:not([aria-current]):hover,#grades a:not([aria-current]):hover,#lang:hover{background:#eeeee3}
+}
+@media(min-width:1200px){
+  .grid.size-2{max-width:885px}
+}
+@media(min-width:1061px) and (max-height:850px){
+  header{padding:13px 0}
+  #bar{margin-bottom:18px}#subjects a{min-height:50px}
+  .heading{margin-bottom:13px}
+  .grid.size-7,.grid.size-6,.grid.size-5{max-width:clamp(800px,calc(252dvh - 910px),1090px)}
+  .card-info{padding:9px 13px 10px;gap:4px}
+}
+@media(max-width:1180px){
+  .wrap{width:94%}#subjects{gap:20px}#subjects a{font-size:16px}
+  #grades{gap:2px}#grades span{display:none}
+  .layout{gap:20px;grid-template-columns:198px minmax(0,1fr)}
+  .card-info{padding:11px 12px;gap:6px}
+  #shelf a{padding-left:9px;gap:8px;font-size:15px}
+  .card-title{font-size:19px}
+}
+@media(max-width:1060px){
+  .layout{display:block}
+  #menu-toggle{display:flex;width:100%;background:#e8ede4;min-height:42px;padding:8px 13px;gap:10px;font-weight:625;font-size:16px;border:1px solid #d6dfd0;border-radius:9px;text-align:left}
+  #menu-toggle svg:last-child{margin-left:auto}
+  #menu-toggle[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+  aside{border:0;padding:0;margin-bottom:16px}
+  #shelf{display:none;position:static}
+  #shelf.expanded{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:10px;background:var(--sheet);border-radius:0 0 10px 10px;border:1px solid var(--rule)}
+  #shelf .shelf-label{grid-column:1/-1;margin:7px 10px 0}
+  #shelf>a:first-child{grid-column:1/-1}
+  #bar{margin-bottom:16px}#subjects a{min-height:52px}
+  #subjects{gap:16px}.heading{margin-bottom:13px}
+  .search{width:47%}
+}
+@media(max-width:940px){
+  #bar:has(#grades a:nth-child(8)){flex-direction:column;align-items:stretch;gap:0}
+  #bar:has(#grades a:nth-child(8)) #grades{justify-content:flex-start;border-top:1px solid var(--rule)}
+  #bar:has(#grades a:nth-child(8)) #grades span{display:inline}
+  .wrap{width:93%}header{padding:17px 0}
+  #subjects{gap:18px}
+  #subjects .icon{display:none}
+  .identity{font-size:31px;gap:10px}.logo{width:43px}
+}
+@media(max-width:780px){
+  .cards.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards.grid .topic-card:nth-child(n){grid-column:auto}
+  .cards.grid.odd .topic-card:first-child{
+    grid-column:1/-1;flex-direction:row;align-items:center}
+  .cards.grid.odd .topic-card:first-child .picture{width:calc(50% - 6px)}
+  .cards.grid.odd .topic-card:first-child .card-info{padding:16px}
+  .cards.grid.odd .topic-card:first-child .card-title{font-size:23px}
+  .list .card-title{font-size:19px}.list .picture{width:88px}
+  #shelf.expanded{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #subjects{gap:15px}#subjects a{font-size:15px}
+  #grades a{font-size:15px;min-width:32px;padding:5px 7px}
+  .record{gap:10px 18px;padding:16px 18px;grid-template-columns:33% 1fr}
+  .search{font-size:16px;gap:8px;padding:0 10px}.search kbd{display:none}
+}
+@media(max-width:655px){
+  .wrap{width:92%}
+  header{flex-direction:column;align-items:stretch;gap:15px;padding:17px 0 10px}
+  .identity{justify-content:flex-start;font-size:30px}
+  .logo{width:40px}.version{font-size:13px}
+  .search{width:100%;height:43px}
+  #bar{flex-direction:column;align-items:stretch;gap:0;border-top:0;margin-bottom:12px}
+  #subjects{justify-content:space-between;gap:7px}
+  #subjects a{min-height:45px;padding:0 2px;font-size:clamp(13px,3.8vw,16px)}
+  #grades,#bar:has(#grades a:nth-child(8)) #grades{border-top:1px solid var(--rule);justify-content:space-between;padding:7px 0}
+  #grades span{display:inline;margin-right:2px;font-size:14px}#grades a{min-height:34px;padding:4px 7px}
+  #bar:has(#grades a:nth-child(8)) #grades span{display:none}
+  #grades:has(a:nth-child(8)) a{min-width:0;padding:4px 6px;flex:1}
+  aside{margin-bottom:16px}#menu-toggle{min-height:39px;font-size:15px}
+  h1{font-size:clamp(21px,5.3vw,26px)}
+  .heading{gap:6px}.actions{gap:5px}.actions .copy{width:35px;height:36px}.views button{width:32px;height:28px}
+  .cards{gap:11px}
+  .card-title,.cards.grid.odd .topic-card:first-child .card-title,.list .card-title{font-size:18px}
+  .card-info{padding:10px 11px}.authors{font-size:14px}
+  .list .topic-card{padding:8px;gap:12px}.list .picture{width:74px}.list .number{font-size:0;gap:0}.list .card-info{gap:0 5px}
+  .group{font-size:21px;margin:22px 0 12px}
+  .record{grid-template-columns:1fr;padding:14px 15px;gap:5px}
+  .work{font-size:18px}.author,.by,.note,.annotation{font-size:15px}
+  .result{padding:13px 10px;gap:10px}.result .picture{width:67px}.result strong{font-size:18px}.result small{font-size:14px}
+  .watermark{font-size:10px;padding:3px 6px}
+}
+@media(max-width:500px){
+  #shelf.expanded{grid-template-columns:1fr;gap:0}
+  #shelf a{min-height:40px}
+  .cards.grid{grid-template-columns:1fr}
+  .cards.grid .topic-card{align-items:center;flex-direction:row;padding:8px}
+  .cards.grid .picture,.cards.grid.odd .topic-card:first-child .picture{width:36%;border-radius:9px}
+  .cards.grid .card-info,.cards.grid.odd .topic-card:first-child .card-info{padding:4px 3px 4px 13px}
+  .cards.grid .card-title,.cards.grid.odd .topic-card:first-child .card-title{font-size:clamp(17px,4.85vw,21px)}
+  .number{font-size:14px}
+  .actions .copy{width:32px}
+  .views button{width:29px}
+  .watermark{font-size:9.5px}
+  .group{font-size:19px}
+}
+@media(max-width:375px){
+  .wrap{width:94%}
+  h1{font-size:19px}
+  #grades:has(a:nth-child(8)) a{font-size:14px;padding:5px 3px}
+  .actions{gap:3px}.actions .copy{width:30px}.views button{width:26px}
+  .list .picture{width:60px}.list .card-title{font-size:17px}
+  .lesson-row{padding:10px 0}.watermark{font-size:9px}.note{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{padding:0}#bar,aside,.actions,.search,footer,#message{display:none}.layout{display:block}.topic-card,.record,.result{break-inside:avoid}.records{overflow:visible}.group{break-after:avoid}.picture{print-color-adjust:exact}.watermark{font-size:9px}}
+.division{display:block;width:40px;height:1px;background:#d6d5c7;margin:9px 0}
+#bar:has(#grades[hidden]) #subjects{width:100%}
+@media(min-width:1061px) and (max-width:1270px){#grades:has(a:nth-child(8)) span{display:none}}
+@media(min-width:1061px) and (max-height:850px){
+  .grid.size-5 .topic-card:nth-child(n+4){flex-direction:row;align-items:center}
+  .grid.size-5 .topic-card:nth-child(n+4) .picture{width:47%}
+}
+@media(min-width:1061px) and (max-width:1270px){
+  .grid.size-7 .topic-card:nth-child(-n+4) .card-title,.grid.size-4 .card-title{font-size:clamp(17px,1.58vw,20px)}
+}
+/* Vízjeles, enyhén rostos papír */
+body{
+  background:radial-gradient(ellipse at 50% 30%,#fffdf3ab,transparent 74%),linear-gradient(90deg,#c59f5820,transparent 10%,transparent 90%,#b58d4c21),var(--paper);
+  min-height:100vh;background-attachment:fixed
+}
+body::before,body::after{position:fixed;content:"";inset:0;pointer-events:none;z-index:-1}
+body::before{opacity:.17;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48 .72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23825616' filter='url(%23n)' d='M0 0h260v260H0z'/%3E%3C/svg%3E")}
+body::after{opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='.035 .13' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .22 0 0 0 0 .06 3 0 0 0 -.36'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h320v320H0z'/%3E%3C/svg%3E")}
+.topic-card,.records,.pending,.actions .copy,.views,.search{background:#fffcf2d9;border-color:#d6cab2}
+.topic-card{box-shadow:0 2px 3px #4e391309}
+header{gap:15px}
+.search{margin-left:auto}
+#lang{padding:0 14px;min-height:45px;gap:10px;font-size:16px;justify-content:center;color:#23483b;background:#fffcf2c4;border:1px solid #cfc2a5;border-radius:10px;font-weight:680;flex:none}
+.flag{width:26px;height:15.6px;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px #0001}
+#shelf .all-subjects{border-top:1px solid var(--rule);margin-top:19px;border-radius:0;color:#516257;padding-top:16px}
+#shelf a[data-target]{min-height:40px;padding-block:9px}
+.nav-roman{min-width:21px;font:650 15px var(--type);color:#96601f}
+#shelf a[aria-current] .nav-roman{color:#ffdc95}
+.kepregeny{--sheet-art:url('assets/tartalomtar/v5/kepregenyek.webp')}
+.topic-card[aria-expanded=true]{border-color:#16493b;box-shadow:0 0 0 2px #16493b;background:#f4f4e4}
+.topic-card[aria-expanded=true] .number .icon,.topic-top [data-collapse] .icon,.result[aria-expanded=true]>.icon{transform:rotate(180deg)}
+.topic-card[aria-expanded=true] .number,.topic-card[aria-expanded=true] .number .icon{color:var(--green)}
+.original{font:italic 16px/1.35 var(--type);display:block;color:#71634a;margin:1px 0 3px}
+.original+.work{padding-top:8px}
+.expansion{grid-column:1/-1;background:#fffdf6de;border:1px solid #caba98;border-top:3px solid #184b3b;border-radius:0 0 12px 12px;padding:0 clamp(16px,2.1vw,30px) 11px;position:relative;box-shadow:0 3px 7px #3a281208;scroll-margin-top:12px}
+.cards .expansion::before{content:"";width:20px;height:10px;display:block;position:absolute;left:var(--pin);transform:translateX(-50%);top:-12px;background:#184b3b;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.results .expansion{border-radius:0;border-left:none;border-right:none}
+.results .result[aria-expanded=true]{background:#e8ecd9}
+.topic-top,.topic-top button{display:flex;align-items:center}
+.topic-top{gap:15px;margin-block:10px;border-bottom:1px solid #cabc9d;padding-bottom:8px}
+#topic-heading{font:655 clamp(22px,1.8vw,26px)/1.2 var(--type);letter-spacing:-.03em;text-wrap:pretty;overflow-wrap:anywhere;min-width:0}
+.topic-top button{min-height:38px;min-width:38px;justify-content:center;gap:7px;font-size:16px;font-weight:600;flex:none}
+.topic-top .copy{margin-left:auto}
+.topic-top [data-collapse]{border:1px solid #d5c9ad;border-radius:9px;background:#fcf8ed}
+.lesson-groups.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 32px}
+.lesson-group h3{font:640 20px/1.3 var(--type);letter-spacing:-.025em;color:#84501e;padding:5px 0 8px}
+.lessons{padding:0;list-style:none}
+.lesson-row{padding:11px 0;display:flex;align-items:baseline;line-height:1.35;font-size:18px;gap:12px}
+.lesson-row+.lesson-row{border-top:1px solid #e4dcc7}
+.lesson-row .arabic{font:650 17px/1.2 var(--type);color:#9a601c;flex:none;width:1.65em;font-variant-numeric:tabular-nums}
+.lesson-title{overflow-wrap:anywhere;min-width:0}
+#manual{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:var(--sheet);border:1px solid #d0c0a2;box-shadow:0 4px 24px #0002;border-radius:10px;padding:14px;z-index:11;width:min(540px,95vw)}
+#manual input{padding:6px;flex:1;background:#fffdfa;border:1px solid #d0c0a2;border-radius:6px}
+#manual label{font-size:15px;font-weight:650}
+@media(min-width:1061px){
+  .grid.size-4 .card-title{font-size:clamp(18px,1.46vw,23px)}
+}
+@media(max-width:1120px){
+  .topic-top .copy span{display:none}
+}
+@media(max-width:1060px){
+  #lang{padding-inline:10px;gap:8px}
+  .search{max-width:45%}
+  #shelf .all-subjects{margin-top:0;border:0;padding:10px}
+  #subjects{gap:14px}
+}
+@media(max-width:870px){
+  .search{width:41%;max-width:41%}
+  header{gap:12px}
+  #subjects a{font-size:15px}
+  #grades a{min-width:32px;padding:5px 6px}
+  .lesson-groups.paired{gap:8px;grid-template-columns:1fr}
+  .lesson-group h3{font-size:19px}
+  .lesson-row{font-size:17px}
+}
+@media(max-width:780px){
+  .search{flex:1;width:auto;min-width:0}
+  .search input{width:100%}
+  #lang{min-height:42px}
+  #subjects{gap:10px}
+  #subjects a{font-size:14px}
+  .topic-top{gap:6px}
+  #topic-heading{font-size:21px}
+}
+@media(max-width:700px){
+  header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}
+  .identity{min-width:0}
+  #lang{grid-column:2;grid-row:1;min-height:39px;font-size:15px}
+  .search{grid-column:1/-1;width:100%;max-width:none;min-width:0}
+  #subjects{width:100%;gap:7px;justify-content:space-between}
+  #subjects a{font-size:clamp(13px,3.8vw,16px)}
+  #bar{flex-direction:column;align-items:stretch;gap:0}
+  #grades{justify-content:space-between;border-top:1px solid var(--rule)}
+  #grades span{display:inline}
+  .topic-top button{min-width:33px;min-height:34px}
+  .lesson-row{font-size:16px;gap:6px}
+  .lesson-row .arabic{font-size:15px}
+  .expansion{padding:0 14px 7px}
+}
+@media(max-width:500px){
+  .topic-top{margin:8px 0 0}
+  .topic-top h2{padding-block:3px}
+  .lesson-group h3{padding-block:12px 0}
+  #topic-heading{font-size:19px}
+  .identity{gap:9px;font-size:clamp(23px,6.65vw,30px)}
+  .logo{width:36px}.flag{width:23px;height:13.8px}
+  .search input{font-size:16px}
+  #subjects a{padding:0;letter-spacing:-.018em}
+  #manual{gap:7px;padding:9px}
+  .original{font-size:15px}
+}
+@media(max-width:370px){
+  #lang{padding-inline:8px;gap:6px;font-size:14px}
+  #subjects a{font-size:12.4px}
+  .identity{gap:6px}.version{font-size:12px;padding-inline:5px}
+  .logo{width:30px}
+  #subjects{gap:4px}
+}
+@media print{#lang,.topic-top button,#manual{display:none}.lesson-row{break-inside:avoid}.expansion{box-shadow:none}}
+
+.roman{color:#8e541f;font-variant-numeric:lining-nums;letter-spacing:-.025em}
+.topic-card[aria-expanded=true] .roman{color:#784516}
+.card-title,#topic-heading,.result strong{text-wrap:pretty;hyphens:auto}
+.lesson-row:has(.sublessons) .lesson-title>span{font-weight:655}
+.sublessons{margin-top:7px;list-style:none;padding:0 0 0 15px;border-left:2px solid #d6bd8b}
+.sublesson{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:baseline;gap:8px;font-size:.95em;padding:3px 0}
+.subnum{font:600 .94em/1.3 var(--type);color:#785021;font-variant-numeric:tabular-nums}
+#guide-toggle{border:1px solid #cfc2a5;background:#fffcf2c4;min-height:45px;padding:0 14px;gap:8px;justify-content:center;flex:none;border-radius:10px;font-size:16px;font-weight:650;white-space:nowrap}
+#guide-toggle .icon{color:#94551a;width:22px;height:22px}
+#guide-toggle:hover,#guide-close:hover{background:#eeeee3}
+#guide-toggle[aria-expanded=true]{background:var(--green);color:white;border-color:var(--green)}
+#guide-toggle[aria-expanded=true] .icon{color:#ffda8b}
+#guide{border:1px solid #cfc2a5;background:#fffdf5e8;padding:12px clamp(15px,2vw,28px) 15px;border-radius:12px;margin:0 0 18px;box-shadow:0 3px 9px #6248100c}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+#guide-title{font:665 clamp(20px,1.8vw,25px)/1.2 var(--type);letter-spacing:-.024em;text-wrap:pretty}
+#guide-close{border:1px solid var(--rule);border-radius:8px;justify-content:center;width:35px;height:35px;flex:none}
+#guide-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 0}
+#guide-steps>div{padding-inline:clamp(14px,1.6vw,24px)}
+#guide-steps>div+div{border-left:1px solid var(--rule)}
+#guide-steps>div:first-child{padding-left:0}
+#guide-steps>div:last-child{padding-right:0}
+#guide-steps h3{display:flex;align-items:center;gap:7px;font:680 18px/1.28 var(--sans);margin-bottom:5px}
+#guide-steps .icon{color:#925318;width:20px;height:20px}
+#guide-steps p{font-size:16px;line-height:1.4;color:#364f42}
+#guide-note{margin-top:15px;padding-top:10px;border-top:1px solid var(--rule);font-size:15px;color:#625537}
+@media(min-width:701px){.search{flex:1;min-width:0;max-width:423px}.identity{margin-right:auto}.search input{width:100%}}
+@media(max-width:1100px){
+  #guide-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #guide-steps>div:nth-child(odd){padding-left:0;border-left:none}
+  #guide-steps>div:nth-child(even){padding-right:0}
+  #guide-toggle{padding-inline:10px}
+}
+@media(min-width:701px) and (max-width:980px){
+  .identity{font-size:clamp(24px,3.35vw,31px);gap:8px}
+  .logo{width:36px}
+  .search kbd{display:none}
+  .search{gap:7px;padding-inline:9px}
+}
+@media(max-width:780px){#guide-toggle{min-height:42px;font-size:15px}}
+@media(max-width:700px){
+  header{grid-template-columns:minmax(0,1fr) auto;gap:11px 9px}
+  #lang{justify-self:end}
+  .search{grid-column:1;grid-row:2;height:42px}
+  #guide-toggle{grid-column:2;grid-row:2;gap:6px;min-height:42px}
+  #guide-toggle .icon{width:19px;height:19px}
+  .sublessons{padding-left:10px}
+  .sublesson{font-size:16px;grid-template-columns:2.55em minmax(0,1fr);gap:6px}
+  .subnum{font-size:14px}
+  #guide{margin:2px 0 8px}
+  #guide-steps h3{font-size:17px}
+  .list .number{font-size:14px;gap:4px}
+  .list .card-info{display:flex;gap:4px}
+}
+@media(max-width:570px){
+  #guide-steps{grid-template-columns:1fr;gap:13px}
+  #guide-steps>div:nth-child(n){border-left:none;padding:0}
+  #guide-steps h3{margin-bottom:2px}
+  #guide-steps p{font-size:15.5px}
+  .guide-head{margin-bottom:12px}
+  .list .picture{width:65px}
+  .list .topic-card{padding:7px;gap:10px}
+}
+@media(max-width:380px){
+  #guide-toggle{padding:0 7px;gap:4px;font-size:14px}
+  .identity{font-size:clamp(21px,6.45vw,24px);gap:5px}
+  .version{font-size:12px;padding-inline:4px}
+  .logo{width:29px}
+}
+@media print{#guide-toggle,#guide{display:none!important}}
+.examples{list-style:disc;margin:4px 0 3px;padding-left:1.15em;color:#43594d;font-size:.95em}
+.examples li{padding:1px 0}
+.examples li::marker{font-size:.84em;color:#965721}
+@media(min-width:1061px){
+  .grid.size-7 .topic-card:nth-child(-n+4) .card-title{font-size:clamp(17px,1.48vw,23px)}
+}
+
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3" stroke-width="2.1"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M2 8h20L12 3 2 8Zm1 11h18M1.5 22h21M5 11v5m4.7-5v5m4.6-5v5m4.7-5v5"/></symbol>
+<symbol id="literature" viewBox="0 0 24 24"><path d="M3 21 16 8m-11 11 2.4-9.2C8.6 5.2 15 3 21.5 2.5c-.2 4.2-1.6 8.6-4 11l-5 .3 2.5 1.8-10 3.4Z"/></symbol>
+<symbol id="language" viewBox="0 0 24 24"><path d="M7.4 17.4 3 21l.9-5.7A7.3 7.3 0 0 1 2 10.6C2 5.7 6.7 3 12 3s10 2.7 10 7.6-4.8 7.9-10 7.9q-2.6 0-4.6-1.1Z"/><path d="M8 9v1h1v2l-1 1m6-4v1h1v2l-1 1" stroke-width="2"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4.5 6 4 2 4v14q5 0 10 2 5-2 10-2V4c-4 0-7 .5-10 2Zm0 0v14"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="chain" viewBox="0 0 24 24"><path d="m9 15 6-6m-5-1 3-3a4.25 4.25 0 0 1 6 6l-3 3m-2 2-3 3a4.25 4.25 0 0 1-6-6l3-3"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" stroke-width="2.4"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13.4 9.5 14.5 10.6 24 12c-9.5 1.4-10.6 2.5-12 12C10.6 14.5 9.5 13.4 0 12 9.5 10.6 10.6 9.5 12 0Z"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v18l-7-5-7 5zM9 8h6"/></symbol>
+<symbol id="poem" viewBox="0 0 24 24"><path d="M7 4h11a3 3 0 0 1 3 3v1h-4M7 4a3 3 0 0 0-3 3v9h12v1a3 3 0 0 0 6 0v-1h-5V7a3 3 0 0 1 3-3M4 16v1a3 3 0 0 0 3 3h12M8 9h5m-5 3h4"/></symbol>
+<symbol id="atlas" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></symbol>
+<symbol id="files" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="8" rx="1"/><rect x="3" y="12" width="18" height="8" rx="1"/><path d="M10 8h4m-4 8h4"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="crown" viewBox="0 0 24 24"><path d="M5 20h14M2 6l5 4 5-7 5 7 5-4-3 10H5z"/></symbol>
+<symbol id="text" viewBox="0 0 24 24"><path d="M4 6V4h16v2M12 4v15m-4 0h8M3 9h4m10 0h4M3 14h4m10 0h4"/></symbol>
+<symbol id="shelves" viewBox="0 0 24 24"><path d="M3 4h4v16H3zM7 6h4v14H7zM12 5l4-1 5 15-4 1zM4 8h2m2 8h2m6-3 2-.6"/></symbol>
+<symbol id="comics" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="1"/><path d="M3 11h18M10 11v9M4 10l5-4m3 4 5-4M14 15h4m-4 2h2"/></symbol>
+<symbol id="flag-hu" viewBox="0 0 30 18"><path fill="#fff" d="M0 0h30v18H0z"/><path fill="#ce2939" d="M0 0h30v6H0z"/><path fill="#477050" d="M0 12h30v6H0z"/></symbol>
+<symbol id="flag-gb" viewBox="0 0 30 18"><path fill="#17366c" d="M0 0h30v18H0z"/><path d="M0 0l30 18M30 0 0 18" stroke="#fff" stroke-width="4"/><path d="m0 0 15 9M30 18 15 9M30 0 15 9M0 18 15 9" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v18M0 9h30" stroke="#fff" stroke-width="6"/><path d="M15 0v18M0 9h30" stroke="#c8102e" stroke-width="3.7"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v2m0 15v2M2.5 12h2m15 0h2"/><path d="m16.7 7.3-2.85 6.55L7.3 16.7l2.85-6.55Z"/><path d="m10.15 10.15 3.7 3.7 2.85-6.55Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="lookup" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+</defs>
+</svg>
+<div class="wrap">
+<header>
+<a class="identity" href="./" aria-label="Tartalomtár – nyitólap">
+<svg class="logo" aria-hidden="true" viewBox="0 0 56 50" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3">
+<path d="M28 20C22 14 14 12 7 12v25c8 0 15 2 21 8 6-6 13-8 21-8V12c-7 0-15 2-21 8v25"/>
+<path d="M2 17v25c11-1 18 1 26 5 8-4 15-6 26-5V17M12 19q6 .5 11 4m-11 2q6 .5 11 4m10-6q5-3.5 11-4m-11 10q5-3.5 11-4" stroke-width="1.7"/>
+<path d="M28 0q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8Z" fill="#ad7129" stroke="none"/>
+</svg>
+<span id="brand">Tartalomtár</span><span class="version">v6</span>
+</a>
+<div class="search" role="search">
+<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+<input type="search" id="search" placeholder="Keresés címre, témára, szerzőre…" autocomplete="off" aria-label="Keresés a teljes tartalomtárban" aria-keyshortcuts="/">
+<kbd aria-hidden="true">/</kbd>
+<button type="button" id="clear" hidden aria-label="Keresés törlése"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+</div>
+<button id="guide-toggle" type="button" aria-controls="guide" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#compass"/></svg><span>Iránytű</span></button>
+<button id="lang" type="button" aria-label="Switch to English" lang="en"><svg class="flag" aria-hidden="true"><use href="#flag-gb"/></svg>EN</button>
+</header>
+<section id="guide" hidden aria-labelledby="guide-title">
+  <div class="guide-head">
+    <h2 id="guide-title"></h2>
+    <button id="guide-close" type="button" aria-label="Bezárás"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+  </div>
+  <div id="guide-steps"></div>
+  <p id="guide-note"></p>
+</section>
+<div id="bar">
+<nav id="subjects" aria-label="Tantárgyak"></nav>
+<nav id="grades" aria-label="Évfolyamok"></nav>
+</div>
+<div class="layout">
+<aside>
+<button id="menu-toggle" aria-controls="shelf" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#book"/></svg><span>Témakörök és segédletek</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg></button>
+<nav id="shelf" aria-label="Témakörök és segédletek"></nav>
+</aside>
+<main id="content" tabindex="-1"></main>
+</div>
+<footer aria-hidden="true"><svg class="icon"><use href="#spark"/></svg></footer>
+</div>
+<div class="watermark">Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.</div>
+
+<div id="manual" hidden><label for="url"></label><input id="url" type="url" readonly><button id="dismiss" type="button" aria-label="Bezárás"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></div>
+<div id="message" role="status" hidden></div>
+<script>
+'use strict';
+const topics = [
+  {"subject":"irodalom","grade":9,"title":["Bevezetés","Introduction"],"id":"bevezetes","groups":[{"name":"","lessons":[["Az irodalom szerepe","The role of literature"],["Műnemek és műfajok","Literary forms and genres"],["Intertextualitás","Intertextuality"]]}],"art":["okor",2,0],"planned":true},
+  {"subject":"irodalom","grade":9,"title":["Mitológia","Mythology"],"id":"mitologia","groups":[{"name":"","lessons":[["Ókori görög és római mitológia","Ancient Greek and Roman mythology"],["Mezopotámiai és egyiptomi mitológiák","Mesopotamian and Egyptian mythologies"],["Skandináv mitológia","Norse mythology"],["Ázsiai mitológiák","Asian mythologies"],["Ősi magyar hitvilág","Early Hungarian beliefs"]]}],"art":["okor",2,1],"planned":true},
+  {"subject":"irodalom","grade":9,"title":["Ógörög irodalom","Ancient Greek literature"],"id":"ogorog-irodalom","groups":[{"name":"","lessons":[["Trójai mondakör","The Trojan cycle"],["Homéroszi eposzok","The Homeric epics",[["Iliász","The Iliad"],["Odüsszeia","The Odyssey"]]],["Ógörög líra","Ancient Greek lyric poetry",[["Alkaiosz","Alcaeus"],["Szapphó","Sappho"]]],["Ógörög színház","Ancient Greek theatre"],["Thébai mondakör","The Theban cycle"],["Szophoklész: Antigoné","Sophocles: Antigone"]]}],"art":["okor",2,2],"planned":true},
+  {"subject":"irodalom","grade":9,"title":["Római irodalom","Roman literature"],"id":"romai-irodalom","groups":[{"name":"","lessons":[["Előzmények","Background"],["Catullus","Catullus"],["Vergilius","Virgil"],["Horatius","Horace"],["Ovidius","Ovid"]]}],"art":["okor",2,3],"planned":true},
+  {"subject":"irodalom","grade":9,"title":["Biblia","The Bible"],"id":"biblia","groups":[{"name":"","lessons":[["Biblia","The Bible"],["Ószövetség","The Old Testament",[["Mózes könyvei","The Books of Moses"],["Próféták könyvei","The Prophetic Books"],["Zsoltárok könyve","The Book of Psalms"]]],["Újszövetség","The New Testament",[["Evangéliumok","The Gospels"],["Jézus élete az evangélisták szerint","The life of Jesus according to the Evangelists"],["Példázatok","Parables"],["Pál levelei","The Letters of Paul"],["Jelenések könyve","The Book of Revelation"]]]]}],"art":["konyv",2,0],"planned":true},
+  {"subject":"irodalom","grade":9,"title":["Középkori irodalom","Medieval literature"],"id":"kozepkori-irodalom","groups":[{"name":"","lessons":[["Középkori társművészetek","Literature and the other arts in the Middle Ages"],["Egyházi irodalom","Religious literature",[["Világirodalom","World literature",[["Szent Ágoston","St Augustine of Hippo"],["Jacopone da Todi","Jacopone da Todi"],["Assisi Szent Ferenc","St Francis of Assisi"]]],["Magyar irodalom","Hungarian literature",[["Halotti beszéd és könyörgés (ismeretlen szerző)","Funeral Sermon and Prayer (anonymous)"],["Ómagyar Mária-siralom (ismeretlen szerző)","Old Hungarian Lament of the Virgin Mary (anonymous)"],["Legendák","Legends"]]]]],["Lovagi epika","Chivalric narratives"],["Lovagi líra","Courtly lyric poetry"],["Dante: Isteni színjáték","Dante: The Divine Comedy"],["Villon vágánsköltészete","Villon’s goliardic poetry"]]}],"art":["konyv",2,1],"planned":true},
+  {"subject":"irodalom","grade":9,"title":["Reneszánsz irodalom","Renaissance literature"],"id":"reneszansz-irodalom","groups":[{"name":"","lessons":[["Reneszánsz társművészetek","Literature and the other arts in the Renaissance"],["Petrarca","Petrarch"],["Boccaccio","Boccaccio"],["Janus Pannonius","Janus Pannonius"]]}],"art":["konyv",2,2],"planned":true},
+  {"subject":"irodalom","grade":10,"title":["Késő reneszánsz","The late Renaissance"],"id":"keso-reneszansz","groups":[{"name":"Balassi Bálint","lessons":[["Találkozás Júliával – egy udvarló bókjai","Meeting Júlia – the compliments of a suitor"],["A végvári élet képei az Egy katonaénekben","Life on the frontier in A Soldier’s Song"],["Alku vagy könyörgés? Balassi istenes versei","A bargain or a plea? Balassi’s religious poetry"]]},{"name":"William Shakespeare","lessons":[["A Globe nézőterén – így működött a színház","In the audience at the Globe – how the theatre worked"],["A levél, amely nem ért célba – Rómeó és Júlia","The letter that never arrived in Romeo and Juliet"],["Miért rendez előadást Hamlet?","Why does Hamlet put on a play?"]]}],"art":["irodalom",4,0]},
+  {"subject":"irodalom","grade":10,"title":["Barokk","The Baroque"],"id":"barokk","groups":[{"name":"","lessons":[["Hogyan hat a hallgatóra Pázmány Péter?","How does Pázmány Péter sway his listeners?"],["Vereségből győzelem – a Szigeti veszedelem hősei","Victory in defeat – the heroes of The Siege of Sziget"],["Kinek ír Mikes Kelemen Rodostóból?","Who is Mikes Kelemen writing to from Rodostó?"]]}],"art":["irodalom",4,1]},
+  {"subject":"irodalom","grade":10,"title":["Klasszicizmus","Classicism"],"id":"klasszicizmus","groups":[{"name":"","lessons":[["Egy nap, egy helyszín, egy cselekmény","One day, one place, one plot"],["Ki lát át Tartuffe színjátékán?","Who sees through Tartuffe’s act?"],["Az orvosok és a nevetés – A képzelt beteg","Doctors and laughter in The Imaginary Invalid"]]}],"art":["irodalom",4,2]},
+  {"subject":"irodalom","grade":10,"title":["Magyar klasszicizmus","Hungarian Classicism"],"id":"magyar-klasszicizmus","groups":[{"name":"","lessons":[["Kazinczy és a nyelvújítás vitái","Kazinczy and the debates over language reform"],["Egy kert pusztulása – Csokonai és a Remény","A garden in ruins – Csokonai’s To Hope"],["Az elmúlás évszakai Berzsenyi költészetében","The passing seasons in Berzsenyi’s poetry"]]}],"art":["irodalom",4,3]},
+  {"subject":"irodalom","grade":10,"title":["Kora romantika","Early Romanticism"],"id":"kora-romantika","groups":[{"name":"","lessons":[["Werther levelei és az olvasó együttérzése","How Werther’s letters win the reader’s sympathy"],["Goethe Faustja és az alku tétje","What is at stake in the bargain in Goethe’s Faust?"],["A vándor és a természet Wordsworth verseiben","The wanderer and the natural world in Wordsworth’s poetry"]]}],"art":["irodalom",4,4]},
+  {"subject":"irodalom","grade":10,"title":["Romantika","Romanticism"],"id":"romantika","groups":[{"name":"","lessons":[["A magányos hős útja – Byron","The journey of Byron’s solitary hero"],["A párizsi Notre-Dame mint regényhős","Notre-Dame as a character in Hugo’s novel"],["Miért hallja a gyilkos a szívverést? Edgar Allan Poe","Why does the murderer hear a heartbeat? A story by Poe"]]}],"art":["irodalom",4,5]},
+  {"subject":"irodalom","grade":10,"title":["Magyar romantika","Hungarian Romanticism"],"id":"magyar-romantika","groups":[{"name":"","lessons":[["Kinek tartozik hűséggel Bánk bán?","To whom does Bánk bán owe his loyalty?"],["Két jövőkép – a Himnusz és a Szózat","Two visions of the future – Hymn and Appeal"],["A hősi eposz a falusi kocsmában – Petőfi paródiája","An epic in a village tavern – Petőfi’s parody"]]}],"art":["irodalom",4,6]},
+  {"subject":"irodalom","grade":11,"title":["Realizmus","Realism"],"id":"realizmus","groups":[{"name":"","lessons":[["Egy párizsi panzió lakói – a Goriot apó világa","A Paris boarding house and its residents in Père Goriot"],["Mikor élt igazán Ivan Iljics?","When did Ivan Ilyich truly live?"],["A csukódó ajtó hangja – Nóra döntése","The sound of a closing door – Nora’s decision"]]}],"art":["irodalom",4,7]},
+  {"subject":"irodalom","grade":11,"title":["Modernizmus","Modernism"],"id":"modernizmus","groups":[{"name":"","lessons":[["Az albatrosz a fedélzeten – Baudelaire költőképe","The albatross on deck – Baudelaire’s portrait of the poet"],["Színek, hangok és illatok a szimbolista versben","Colour, sound and scent in Symbolist poetry"],["Hogyan lesz egy őszi tájból zene? Verlaine","How does Verlaine turn an autumn landscape into music?"]]}],"art":["irodalom",4,8]},
+  {"subject":"irodalom","grade":11,"title":["Magyar irodalom a XIX. sz. második felében","Hungarian literature in the second half of the 19th century"],"id":"magyar-irodalom-19-szazad","groups":[{"name":"Arany János","lessons":[["Van még helye a régi hősnek? Toldi estéje","Is there still a place for the old hero in Toldi’s Evening?"],["Ki mond ítéletet Ágnes asszony fölött?","Who passes judgement on Mistress Agnes?"],["A Kapcsos könyv és az Őszikék","The clasped notebook and the Autumn Crocuses"]]},{"name":"Madách Imre","lessons":[["Ádám és Lucifer vitája a teremtésről","Adam and Lucifer debate the Creation"],["Szabadság és csalódás Athénban és Párizsban","Freedom and disillusionment in Athens and Paris"],["Mi tartja vissza Ádámot a sziklaszirten?","What stops Adam at the edge of the cliff?"]]}],"art":["irodalom",4,9]},
+  {"subject":"irodalom","grade":11,"title":["A Nyugat első nemzedéke","The first generation of Nyugat writers"],"id":"nyugat-elso-nemzedek","groups":[{"name":"","lessons":[["Egy folyóirat indulása – a Nyugat szerkesztőségében","Launching a literary journal – inside the offices of Nyugat"],["Ady Endre és a magyar Ugar","Ady Endre and the Hungarian fallow land"],["Ki beszél Édes Anna helyett? Kosztolányi regénye","Who speaks for Anna Édes in Kosztolányi’s novel?"]]}],"art":["irodalom",4,10]},
+  {"subject":"irodalom","grade":12,"title":["Avantgarde","The avant-garde"],"id":"avantgarde","groups":[{"name":"","lessons":[["Szavakból rajzolt világ – Apollinaire képversei","Drawing with words – Apollinaire’s calligrams"],["Egy újság, egy olló és egy dadaista vers","A newspaper, a pair of scissors and a Dada poem"],["Kassák Lajos és a szabadvers ritmusa","Kassák Lajos and the rhythm of free verse"]]}],"art":["irodalom",4,11]},
+  {"subject":"irodalom","grade":12,"title":["Késő modernség","Late Modernism"],"id":"keso-modernseg","groups":[{"name":"","lessons":[["Mi változik meg Gregor Samsa szobájában?","What changes in Gregor Samsa’s room?"],["A múlt nyomában – Proust és az önkéntelen emlékezés","In search of the past – Proust and involuntary memory"],["Hányféleképpen telik az idő Virginia Woolfnál?","How does time pass in Virginia Woolf’s fiction?"]]}],"art":["irodalom",4,12]},
+  {"subject":"irodalom","grade":12,"title":["A Nyugat többi nemzedéke","Later generations of Nyugat writers"],"id":"nyugat-tobbi-nemzedek","groups":[{"name":"","lessons":[["A gyerekkor visszhangjai Szabó Lőrinc verseiben","Echoes of childhood in the poetry of Szabó Lőrinc"],["Egy puszta belülről – Illyés Gyula szociográfiája","Life on a country estate – a social study by Illyés Gyula"],["Az otthon képei Radnóti Miklós eclogáiban","Images of home in the eclogues of Radnóti Miklós"]]}],"art":["irodalom",4,13]},
+  {"subject":"irodalom","grade":12,"title":["Magyar késő modernség","Hungarian late Modernism"],"id":"magyar-keso-modernseg","groups":[{"name":"","lessons":[["Gyerekszemmel és felnőttként – József Attila Mamája","A child’s eyes and an adult’s voice in Mother by József Attila"],["Táj és gondolat a Téli éjszakában","Landscape and thought in Winter Night"],["„Tudod, hogy nincs bocsánat” – az önmegszólítás","‘You know there is no forgiveness’ – addressing yourself in verse"]]}],"art":["irodalom",4,14]},
+  {"subject":"tortenelem","grade":9,"title":["Őskor","Prehistory"],"id":"oskor","groups":[{"name":"","lessons":[["Mit árul el egy kőeszköz a készítőjéről?","What can a stone tool tell us about its maker?"],["Egy nap a vadászó-gyűjtögető közösségben","A day in a hunter-gatherer community"],["Az első falvak és az élelemtermelés kezdetei","The first villages and the beginnings of farming"]]}],"art":["tortenelem",4,0]},
+  {"subject":"tortenelem","grade":9,"title":["Ókor","The ancient world"],"id":"okor","groups":[{"name":"","lessons":[["Miért éppen a folyók mentén épültek az első városok?","Why did the first cities grow up beside rivers?"],["Szavazás az athéni népgyűlésen","Voting in the Athenian Assembly"],["Caesar és a római köztársaság válsága","Caesar and the crisis of the Roman Republic"]]}],"art":["tortenelem",4,1]},
+  {"subject":"tortenelem","grade":9,"title":["Középkor","The Middle Ages"],"id":"kozepkor","groups":[{"name":"","lessons":[["Hűbéresek és jobbágyok egy középkori birtokon","Vassals and serfs on a medieval estate"],["Kié a püspöki gyűrű? A pápa és a császár harca","Who gives the bishop his ring? The pope and the emperor"],["Inasból mester – a céhes város mindennapjai","From apprentice to master – daily life in a guild town"]]}],"art":["tortenelem",4,2]},
+  {"subject":"tortenelem","grade":9,"title":["Árpád-kor","The Árpád dynasty"],"id":"arpad-kor","groups":[{"name":"","lessons":[["A honfoglalás útvonalai és forrásai","Tracing the Magyar conquest of the Carpathian Basin"],["Hogyan szervezte meg országát István király?","How did King Stephen organise his kingdom?"],["IV. Béla és az ország újjáépítése a tatárjárás után","Béla IV and the rebuilding of Hungary after the Mongol invasion"]]}],"art":["tortenelem",4,3]},
+  {"subject":"tortenelem","grade":9,"title":["Vegyesháziak kora","Hungary’s successive royal dynasties"],"id":"vegyeshaziak-kora","groups":[{"name":"","lessons":[["Aranyforint és kapuadó – I. Károly bevételei","Gold florins and the gate tax – the revenues of Charles I"],["Hunyadi János és Nándorfehérvár védelme","Hunyadi János and the defence of Belgrade"],["Mennyibe került Mátyás király hadserege?","How much did King Matthias’s army cost?"]]}],"art":["tortenelem",4,4]},
+  {"subject":"tortenelem","grade":10,"title":["Kora újkor","The early modern era"],"id":"kora-ujkor","groups":[{"name":"","lessons":[["Új tengeri útvonalak és az atlanti kereskedelem","New sea routes and the Atlantic trade"],["Luther tanai a nyomdától a templomig","Luther’s teachings from printing press to pulpit"],["Ki dönt az adókról? Anglia és Franciaország","Who decides on taxes in England and France?"]]}],"art":["tortenelem",4,5]},
+  {"subject":"tortenelem","grade":10,"title":["Török hódoltság","Hungary under Ottoman rule"],"id":"torok-hodoltsag","groups":[{"name":"","lessons":[["Mohácstól Buda elfoglalásáig","From the Battle of Mohács to the capture of Buda"],["Élet két adószedő között a hódoltságban","Living under two tax collectors in Ottoman Hungary"],["Hogyan működött a végvárrendszer?","How did the frontier fortresses work together?"]]}],"art":["tortenelem",4,6]},
+  {"subject":"tortenelem","grade":10,"title":["Felvilágosodás és ipari forradalmak","The Enlightenment and the Industrial Revolutions"],"id":"felvilagosodas-es-ipari-forradalmak","groups":[{"name":"","lessons":[["Hogyan lehet korlátozni az államhatalmat?","How can the power of the state be limited?"],["A fonógéptől a gőzzel hajtott gyárig","From the spinning machine to the steam-powered factory"],["Acél, villany és benzin a második ipari forradalomban","Steel, electricity and petrol in the Second Industrial Revolution"]]}],"art":["tortenelem",4,7]},
+  {"subject":"tortenelem","grade":10,"title":["Magyarország a XVIII. században","Hungary in the 18th century"],"id":"magyarorszag-18-szazad","groups":[{"name":"","lessons":[["Kik népesítették be újra az elhagyott falvakat?","Who resettled the abandoned villages?"],["Mária Terézia és a jobbágyi terhek szabályozása","Maria Theresa and the duties of serfs"],["II. József rendeletei a vármegyék szemével","The decrees of Joseph II as seen by the counties"]]}],"art":["tortenelem",4,8]},
+  {"subject":"tortenelem","grade":10,"title":["Reformkor, forradalom és szabadságharc","The Reform Era, Revolution and War of Independence"],"id":"reformkor-forradalom-szabadsagharc","groups":[{"name":"","lessons":[["Széchenyi és Kossuth vitája a változás üteméről","Széchenyi and Kossuth debate the pace of reform"],["A tizenkét ponttól az áprilisi törvényekig","From the Twelve Points to the April Laws"],["A tavaszi hadjárat a haditérképen","Mapping the Spring Campaign"]]}],"art":["tortenelem",4,9]},
+  {"subject":"tortenelem","grade":11,"title":["Nemzetállamok kora","The age of nation states"],"id":"nemzetallamok-kora","groups":[{"name":"","lessons":[["Mi tart össze egy nemzetet a XIX. században?","What held a nation together in the 19th century?"],["Garibaldi vörösingesei és az olasz egység","Garibaldi’s Redshirts and the unification of Italy"],["Három háború a német egységért","Three wars for German unification"]]}],"art":["tortenelem",4,10]},
+  {"subject":"tortenelem","grade":11,"title":["Dualizmus","The Dual Monarchy"],"id":"dualizmus","groups":[{"name":"","lessons":[["Két állam, közös ügyek – az 1867-es kiegyezés","Two states, shared affairs – the Compromise of 1867"],["Hogyan lett Budapestből nagyváros?","How did Budapest become a metropolis?"],["Anyanyelv és iskola a soknemzetiségű Magyarországon","Mother tongue and schooling in multi-ethnic Hungary"]]}],"art":["tortenelem",4,11]},
+  {"subject":"tortenelem","grade":11,"title":["I. világháború","The First World War"],"id":"elso-vilaghaboru","groups":[{"name":"","lessons":[["A szarajevói merénylettől a hadüzenetekig","From the Sarajevo assassination to the declarations of war"],["Egy katona levelei a lövészárokból","A soldier’s letters from the trenches"],["Jegyrendszer és női munka a hátországban","Rationing and women’s work on the home front"]]}],"art":["tortenelem",4,12]},
+  {"subject":"tortenelem","grade":11,"title":["A két világháború közötti időszak","The interwar years"],"id":"ket-haboru-kozott","groups":[{"name":"","lessons":[["Új határok Európa térképén","Redrawing the map of Europe"],["Hogyan lett a tőzsdekrachból világválság?","How did a stock market crash become a global depression?"],["A sztálini és a hitleri diktatúra eszközei","How Stalin and Hitler maintained their dictatorships"]]}],"art":["tortenelem",4,13]},
+  {"subject":"tortenelem","grade":11,"title":["Horthy-korszak","The Horthy era"],"id":"horthy-korszak","groups":[{"name":"","lessons":[["Trianon következményei egy határ menti városban","The impact of the Treaty of Trianon on a border town"],["Bethlen István és a politikai konszolidáció","Bethlen István and the return to political stability"],["A revíziós politika és a német befolyás erősödése","Revising the borders and the rise of German influence"]]}],"art":["tortenelem",4,14]},
+  {"subject":"tortenelem","grade":11,"title":["II. világháború","The Second World War"],"id":"masodik-vilaghaboru","groups":[{"name":"","lessons":[["A villámháború sikerei és korlátai","The successes and limits of Blitzkrieg"],["Miért fordult meg a háború menete?","What turned the tide of the war?"],["A magyarországi holokauszt személyes források tükrében","The Holocaust in Hungary through personal accounts"]]}],"art":["tortenelem",4,15]},
+  {"subject":"tortenelem","grade":12,"title":["Klasszikus hidegháború","The early Cold War"],"id":"klasszikus-hideghaboru","groups":[{"name":"","lessons":[["Hogyan szakadt ketté Európa?","How did Europe split into two blocs?"],["Berlin a blokádtól a fal felépítéséig","Berlin from the blockade to the building of the Wall"],["Döntések az atomháború küszöbén – a kubai válság","On the brink of nuclear war – the Cuban Missile Crisis"]]}],"art":["jelenkor",3,0]},
+  {"subject":"tortenelem","grade":12,"title":["A hidegháború vége","The end of the Cold War"],"id":"hideghaboru-vege","groups":[{"name":"","lessons":[["Fegyverkezés és enyhülés a két világrendszer között","The arms race and détente between East and West"],["Gorbacsov reformjai és a Szovjetunió válsága","Gorbachev’s reforms and the Soviet crisis"],["A berlini fal leomlásától a német újraegyesítésig","From the fall of the Berlin Wall to German reunification"]]}],"art":["jelenkor",3,1]},
+  {"subject":"tortenelem","grade":12,"title":["Rákosi-rendszer","The Rákosi regime"],"id":"rakosi-rendszer","groups":[{"name":"","lessons":[["Hogyan számolták fel a többpártrendszert?","How was Hungary’s multi-party system dismantled?"],["Tervgazdaság és áruhiány a mindennapokban","Central planning and everyday shortages"],["Koncepciós perek és a félelem légköre","Show trials and the climate of fear"]]}],"art":["jelenkor",3,2]},
+  {"subject":"tortenelem","grade":12,"title":["1956","The Hungarian Revolution of 1956"],"id":"1956","groups":[{"name":"","lessons":[["Az egyetemisták követelései és október 23.","The students’ demands and the events of 23 October"],["Vidéki forradalom – a munkástanácsok szerepe","Revolution beyond Budapest – the role of workers’ councils"],["November 4. és a magyar menekültek útjai","4 November and the routes taken by Hungarian refugees"]]}],"art":["jelenkor",3,3]},
+  {"subject":"tortenelem","grade":12,"title":["Kádár-rendszer","The Kádár regime"],"id":"kadar-rendszer","groups":[{"name":"","lessons":[["A megtorlástól az amnesztiáig","From reprisals to amnesty"],["Mit engedett meg a hatalom? A három T","The three Ts of cultural policy – support, tolerate or ban?"],["Frizsider, autó és hitel – a gulyáskommunizmus ára","Fridges, cars and credit – the cost of goulash communism"]]}],"art":["jelenkor",3,4]},
+  {"subject":"tortenelem","grade":12,"title":["Magyar rendszerváltozás","Hungary’s transition to democracy"],"id":"magyar-rendszervaltozas","groups":[{"name":"","lessons":[["Ellenzéki mozgalmak a nyolcvanas években","Opposition movements in the 1980s"],["Kik ültek a Nemzeti Kerekasztalnál?","Who took part in the National Round Table talks?"],["Az 1990-es választás és az új Országgyűlés","The 1990 election and the new parliament"]]}],"art":["jelenkor",3,5]},
+  {"subject":"tortenelem","grade":12,"title":["EU","The European Union"],"id":"eu","groups":[{"name":"","lessons":[["A szén- és acélközösségtől az Európai Unióig","From the Coal and Steel Community to the European Union"],["Ki hozza az uniós jogszabályokat?","Who makes EU law?"],["Magyarország útja a 2004-es csatlakozásig","Hungary’s path to EU membership in 2004"]]}],"art":["jelenkor",3,6]},
+  {"subject":"tortenelem","grade":12,"title":["Globalizáció","Globalisation"],"id":"globalizacio","groups":[{"name":"","lessons":[["Egy póló útja a gyapotföldtől a boltig","A T-shirt’s journey from cotton field to shop"],["Miért költöznek másik országba a gyárak?","Why do factories move abroad?"],["Világmárkák és helyi kultúrák találkozása","Where global brands meet local customs"]]}],"art":["jelenkor",3,7]},
+  {"subject":"tortenelem","grade":12,"title":["Állampolgári ismeretek","Citizenship"],"id":"allampolgari-ismeretek","groups":[{"name":"","lessons":[["Ki dönt a településünk költségvetéséről?","Who decides how our local council spends its money?"],["A választópolgár útja a szavazófülkéig","From the electoral register to the ballot box"],["Az első munkaszerződés apró betűs részei","The small print in your first employment contract"]]}],"art":["jelenkor",3,8]},
+  {"subject":"nyelv","grade":9,"title":["Kommunikáció","Communication"],"id":"kommunikacio","groups":[{"name":"","lessons":[["Egy üzenet két címzettnek – a beszédhelyzet","One message, two audiences – how context matters"],["Amikor a testbeszéd mást mond, mint a szavak","When body language contradicts words"],["Miért hat sértésnek egy pont a cseten?","Why can a full stop in a chat sound rude?"]]}],"art":["beszed",3,2]},
+  {"subject":"nyelv","grade":9,"title":["Nyelvi rendszer","The language system"],"id":"nyelvi-rendszer","groups":[{"name":"","lessons":[["Mit hallunk és mit írunk? A mássalhangzótörvények","What we hear and what we write – Hungarian consonant rules"],["Szótő, képző, jel és rag egyetlen szóban","Stem, derivational suffix, marker and case ending in one word"],["Ki mit csinál? Mondatrészek és ágrajzok","Who does what? Sentence elements and tree diagrams"]]}],"art":["nyelv",3,0]},
+  {"subject":"nyelv","grade":10,"title":["Szövegtan","Text linguistics"],"id":"szovegtan","groups":[{"name":"","lessons":[["Mikor lesz a mondatokból szöveg?","When do sentences form a text?"],["A hiányzó előzmény nyomában – szövegkohézió","Tracking down the missing context – cohesion"],["Ismerős sorok új helyzetben – intertextualitás","Familiar lines in new settings – intertextuality"]]}],"art":["nyelv",3,1]},
+  {"subject":"nyelv","grade":10,"title":["Stilisztika","Stylistics"],"id":"stilisztika","groups":[{"name":"","lessons":[["Egy hír három stílusban","One news story in three styles"],["Hétköznapi metaforák a sportközvetítésben","Everyday metaphors in sports commentary"],["Mitől hatásos az ismétlés? Alakzatok a reklámban","Why does repetition work? Rhetorical devices in adverts"]]}],"art":["nyelv",3,2]},
+  {"subject":"nyelv","grade":10,"title":["Helyesírás","Spelling and punctuation"],"id":"helyesiras","groups":[{"name":"","lessons":[["Egybe vagy külön? Amikor a jelentés dönt","One word or two? When meaning decides"],["Utcák, hidak és intézmények nevének írása","How to write the names of streets, bridges and institutions"],["Vessző az „és” előtt – tagmondat vagy felsorolás?","A comma before ‘és’? Clauses and lists"]]}],"art":["nyelv",3,3]},
+  {"subject":"nyelv","grade":11,"title":["Nyelv","Language"],"id":"nyelv","groups":[{"name":"","lessons":[["Hogyan lesz egy hangalakból nyelvi jel?","How does a sequence of sounds become a linguistic sign?"],["Miért mondja a kisgyerek, hogy „lót”? A nyelvelsajátítás","Why might a child say ‘lót’? Learning a language"],["Hogyan jelölik a nyelvek a többes számot?","How do languages mark the plural?"]]}],"art":["nyelv",3,4]},
+  {"subject":"nyelv","grade":11,"title":["Nyelvtörténet","Language history"],"id":"nyelvtortenet","groups":[{"name":"","lessons":[["A nyelvrokonság nyomai a szabályos hangmegfelelésekben","Tracing language families through regular sound correspondences"],["Magyar szórványok a tihanyi alapítólevélben","Hungarian words in the founding charter of Tihany Abbey"],["Mit őriznek a szavaink a régi nyelvi kapcsolatokból?","What can words reveal about past contact between languages?"]]}],"art":["nyelv",3,5]},
+  {"subject":"nyelv","grade":11,"title":["A nyelv rétegei","Varieties of language"],"id":"nyelv-retegei","groups":[{"name":"","lessons":[["Egy szó több vidéken – nyelvjárások a térképen","One word across regions – mapping dialects"],["A diáknyelv és a csoporthoz tartozás","Student slang and the language of belonging"],["Hogyan lesz a szakszövegből közérthető tájékoztató?","Making specialist writing clear to a general audience"]]}],"art":["nyelv",3,6]},
+  {"subject":"nyelv","grade":12,"title":["Retorika","Rhetoric"],"id":"retorika","groups":[{"name":"","lessons":[["Beszédnyitás egy figyelmetlen közönség előtt","Opening a speech when no one is listening"],["Állítás, indoklás és példa egy vitában","Claim, evidence and example in a debate"],["Mi a hiba az érvelésben? A személyeskedéstől a hamis dilemmáig","Spotting personal attacks and false dilemmas"]]}],"art":["nyelv",3,7]},
+  {"subject":"nyelv","grade":12,"title":["Pragmatika","Pragmatics"],"id":"pragmatika","groups":[{"name":"","lessons":[["„Nyitva van az ablak.” Megállapítás vagy kérés?","‘The window is open.’ A statement or a request?"],["Mit jelent az „itt” és a „most”? A deixis","What do ‘here’ and ‘now’ mean? Exploring deixis"],["Honnan tudjuk, hogy a beszélő ironizál?","How do we know when a speaker is being ironic?"]]}],"art":["nyelv",3,8]},
+  {"id":"dc","subject":"kepregenyek","grade":0,"art":["kepregeny",2,0],"title":["DC Comics","DC Comics"],"groups":[{"name":"","lessons":[["Batman: A gyilkos tréfa","Batman: The Killing Joke"],["Batman: Arkham Elmegyógyintézet – Komor ház komoly talajon","Batman: Arkham Asylum – A Serious House on Serious Earth"],["Batman: Hosszú halloween","Batman: The Long Halloween"],["Batman: Hush","Batman: Hush"],["A képregény határain - Egy bohóc éjfélkor és Batman: Baglyok bírósága #5","The Boundaries of Comics – The Clown at Midnight and Batman: The Court of Owls #5"],["Watchmen: Az Őrzők","Watchmen"],["A Sötét lovag visszatér","Batman: The Dark Knight Returns"],["V mint vérbosszú","V for Vendetta"],["Kingdom Come","Kingdom Come"],["Fordulópont","Flashpoint"],["Batman: Karácsonyi ének","Batman: Noël"],["Batman: Fehér lovag","Batman: White Knight"]]}]},
+  {"id":"marvel","subject":"kepregenyek","grade":0,"art":["kepregeny",2,1],"title":["Marvel Comics","Marvel Comics"],"groups":[{"name":"","lessons":[["A Hihetetlen Pókember: Vörös hajú idegen","The Amazing Spider-Man: Red-Headed Stranger"],["Te vagy Deadpool","You Are Deadpool"],["Fenegyerek: Az évszázad pere","Daredevil: The Trial of the Century"],["Végtelen hatalom","The Infinity Gauntlet"],["Holdlovag: vol 7 v. 8","Moon Knight: Vol. 7 or 8"],["Alias","Alias"],["Loki: Asgard ügynöke","Loki: Agent of Asgard"],["A Vízió","The Vision"],["Csodák kora","Marvels"],["Mutánsvilág","House of M"],["Marvel: Zombik","Marvel Zombies"],["Polgárháború","Civil War"],["Ölégia, avagy Deadpool kinyírja a Marvel-univerzumot és mindenki mást","The Deadpool Killogy – Deadpool Kills the Marvel Universe, Deadpool Killustrated and Deadpool Kills Deadpool"],["Pókember: Életút","Spider-Man: Life Story"]]}]},
+  {"id":"fuggetlen-kiadok","subject":"kepregenyek","grade":0,"art":["kepregeny",2,2],"title":["Független kiadók","Independent publishers"],"groups":[{"name":"","lessons":[["Ha/ver","Kick-Ass"],["Smaragdzöld tanulmány","A Study in Emerald"],["Maus","Maus"],["Fekete lyuk","Black Hole"],["Scott Pilgrim","Scott Pilgrim"],["A Pokolból","From Hell"]]}]},
+  {"id":"europa-es-japan","subject":"kepregenyek","grade":0,"art":["kepregeny",2,3],"title":["Európa és Japán","Europe and Japan"],"groups":[{"name":"","lessons":[["Asterix és Kleopátra","Asterix and Cleopatra"],["Persepolis","Persepolis"],["Ghost in the Shell","The Ghost in the Shell"]]}]}
+];
+const books = [
+  {"grade":5,"author":"Petőfi Sándor","choose":1,"options":[{"author":"","title":["János vitéz","John the Valiant"],"note":["",""]}]},
+  {"grade":5,"author":"Molnár Ferenc","choose":1,"options":[{"author":"","title":["A Pál utcai fiúk","The Paul Street Boys"],"note":["",""]}]},
+  {"grade":6,"author":"Arany János","choose":1,"options":[{"author":"","title":["Toldi","Toldi"],"note":["",""]}]},
+  {"grade":6,"author":"Gárdonyi Géza","choose":1,"options":[{"author":"","title":["Egri csillagok","Eclipse of the Crescent Moon"],"note":["",""]}]},
+  {"grade":7,"author":"Jókai Mór","choose":1,"options":[{"author":"","title":["A huszti beteglátogatók","Visiting the Sick in Huszt"],"note":["",""]}]},
+  {"grade":7,"author":"Jókai Mór","choose":1,"options":[{"author":"","title":["A nagyenyedi két fűzfa","The Two Willows of Nagyenyed"],"note":["",""]}]},
+  {"grade":7,"author":"Mikszáth Kálmán","choose":1,"options":[{"author":"","title":["A jó palócok: A néhai bárány","The Good Palóc – The Late Lamb"],"note":["",""]}]},
+  {"grade":7,"author":"Mikszáth Kálmán","choose":1,"options":[{"author":"","title":["Szent Péter esernyője","St Peter’s Umbrella"],"note":["",""]},{"author":"","title":["A két koldusdiák","The Two Beggar Students"],"note":["",""]}]},
+  {"grade":8,"author":"Móricz Zsigmond","choose":1,"options":[{"author":"","title":["Légy jó mindhalálig","Be Faithful unto Death"],"note":["",""]},{"author":"","title":["Pillangó","The Butterfly"],"note":["",""]}]},
+  {"grade":8,"author":"Szabó Magda","choose":1,"options":[{"author":"","title":["Abigél","Abigail"],"note":["",""]}]},
+  {"grade":9,"author":"Homérosz","choose":1,"options":[{"author":"","title":["Odüsszeia","The Odyssey"],"note":["részletek","excerpts"]}]},
+  {"grade":9,"author":"Szophoklész","choose":1,"options":[{"author":"","title":["Antigoné","Antigone"],"note":["",""]}]},
+  {"grade":9,"author":"","choose":1,"options":[{"author":"","title":["Biblia","The Bible"],"note":["részletek az Ószövetségből és az Újszövetségből","excerpts from the Old and New Testaments"]}]},
+  {"grade":9,"author":"Dante Alighieri","choose":1,"options":[{"author":"","title":["Isteni színjáték – Pokol","The Divine Comedy – Inferno"],"note":["részletek","excerpts"]}]},
+  {"grade":9,"author":"François Villon","choose":1,"options":[{"author":"","title":["A Nagy Testamentum","The Great Testament"],"note":["részletek","excerpts"]}]},
+  {"grade":9,"author":"Boccaccio","choose":1,"options":[{"author":"","title":["Dekameron","The Decameron"],"note":["Első nap 3. novella (Szaladin és Melkizedek) és Ötödik nap 9. novella","Day 1, Tale 3 (Saladin and Melchizedek) and Day 5, Tale 9"]}]},
+  {"grade":10,"author":"William Shakespeare","choose":2,"options":[{"author":"","title":["Romeo és Júlia","Romeo and Juliet"],"note":["",""]},{"author":"","title":["Hamlet","Hamlet"],"note":["",""]},{"author":"","title":["Szentivánéji álom","A Midsummer Night’s Dream"],"note":["",""]}]},
+  {"grade":10,"author":"Zrínyi Miklós","choose":1,"options":[{"author":"","title":["Szigeti veszedelem","The Siege of Sziget"],"note":["részletek","excerpts"]}]},
+  {"grade":10,"author":"Mikes Kelemen","choose":1,"options":[{"author":"","title":["Törökországi levelek","Letters from Turkey"],"note":["1., 37., 112.","Letters 1, 37 and 112"]}]},
+  {"grade":10,"author":"Molière","choose":1,"options":[{"author":"","title":["A képzelt beteg","The Imaginary Invalid"],"note":["",""]}]},
+  {"grade":10,"author":"Molière","choose":1,"options":[{"author":"","title":["A fösvény","The Miser"],"note":["",""]},{"author":"","title":["Tartuffe","Tartuffe"],"note":["",""]}]},
+  {"grade":10,"author":"Katona József","choose":1,"options":[{"author":"","title":["Bánk bán","The Viceroy Bánk"],"note":["",""]}]},
+  {"grade":10,"author":"Vörösmarty Mihály","choose":1,"options":[{"author":"","title":["Csongor és Tünde","Csongor and Tünde"],"note":["",""]}]},
+  {"grade":10,"author":"Petőfi Sándor","choose":1,"options":[{"author":"","title":["A helység kalapácsa","The Hammer of the Village"],"note":["részlet","excerpt"]}]},
+  {"grade":10,"author":"Jókai Mór","choose":1,"options":[{"author":"","title":["Az arany ember","The Man with the Golden Touch"],"note":["",""]}]},
+  {"grade":11,"author":"","choose":1,"options":[{"author":"Honoré de Balzac","title":["Goriot apó","Father Goriot"],"note":["részletek","excerpts"]},{"author":"Stendhal","title":["Vörös és fekete","The Red and the Black"],"note":["részletek","excerpts"]}]},
+  {"grade":11,"author":"Lev Nyikolajevics Tolsztoj","choose":1,"options":[{"author":"","title":["Ivan Iljics halála","The Death of Ivan Ilyich"],"note":["",""]}]},
+  {"grade":11,"author":"","choose":1,"options":[{"author":"Henrik Ibsen","title":["A vadkacsa","The Wild Duck"],"note":["",""]},{"author":"Henrik Ibsen","title":["Nóra / Babaszoba","Nora / A Doll’s House"],"note":["",""]},{"author":"Anton Pavlovics Csehov","title":["Sirály","The Seagull"],"note":["",""]},{"author":"Anton Pavlovics Csehov","title":["Ványa bácsi","Uncle Vanya"],"note":["",""]}]},
+  {"grade":11,"author":"Arany János","choose":1,"options":[{"author":"","title":["Toldi estéje","Toldi’s Evening"],"note":["",""]}]},
+  {"grade":11,"author":"Madách Imre","choose":1,"options":[{"author":"","title":["Az ember tragédiája","The Tragedy of Man"],"note":["",""]}]},
+  {"grade":11,"author":"Mikszáth Kálmán","choose":1,"options":[{"author":"","title":["A tót atyafiak: Az a fekete folt","Slovak Relations – That Black Spot"],"note":["",""]}]},
+  {"grade":11,"author":"Mikszáth Kálmán","choose":1,"options":[{"author":"","title":["A jó palócok","The Good Palóc"],"note":["Bede Anna tartozása, A bágyi csoda","Anna Bede’s Debt and The Miracle at Bágy"]}]},
+  {"grade":11,"author":"Mikszáth Kálmán","choose":1,"options":[{"author":"","title":["Beszterce ostroma","The Siege of Beszterce"],"note":["",""]}]},
+  {"grade":11,"author":"Herczeg Ferenc","choose":1,"options":[{"author":"","title":["Az élet kapuja","The Gate of Life"],"note":["",""]}]},
+  {"grade":11,"author":"Kosztolányi Dezső","choose":1,"options":[{"author":"","title":["Édes Anna","Anna Édes"],"note":["",""]}]},
+  {"grade":11,"author":"Móricz Zsigmond","choose":1,"options":[{"author":"","title":["Úri muri","The Gentlemen’s Spree"],"note":["",""]}]},
+  {"grade":11,"author":"Móricz Zsigmond","choose":1,"options":[{"author":"","title":["Tragédia","Tragedy"],"note":["",""]}]},
+  {"grade":12,"author":"","choose":1,"options":[{"author":"Friedrich Dürrenmatt","title":["A fizikusok","The Physicists"],"note":["",""]},{"author":"Friedrich Dürrenmatt","title":["A nagy Romulus","Romulus the Great"],"note":["",""]},{"author":"Samuel B. Beckett","title":["Godot-ra várva","Waiting for Godot"],"note":["",""]}]},
+  {"grade":12,"author":"Wass Albert","choose":1,"options":[{"author":"","title":["Adjátok vissza a hegyeimet!","Give Me Back My Mountains!"],"note":["",""]}]},
+  {"grade":12,"author":"Örkény István","choose":1,"options":[{"author":"","title":["Tóték","The Tót Family"],"note":["",""]}]},
+  {"grade":12,"author":"Szabó Magda","choose":1,"options":[{"author":"","title":["Az ajtó","The Door"],"note":["",""]}]}
+];
+const poems = [
+  {"id":"odusszeia","grade":9,"author":"Homérosz","title":["Odüsszeia (részlet)","The Odyssey (excerpt)"]},
+  {"id":"gyulolom-azt","grade":9,"author":"Anakreón","title":["Gyűlölöm azt…","I Hate the Man Who…"]},
+  {"id":"gyulolok-es-szeretek","grade":9,"author":"Catullus","title":["Gyűlölök és szeretek","I Hate and I Love"]},
+  {"id":"halotti-beszed-es-konyorges","grade":9,"author":"","title":["Halotti beszéd és könyörgés (részlet)","Funeral Sermon and Prayer (excerpt)"]},
+  {"id":"omagyar-maria-siralom","grade":9,"author":"","title":["Ómagyar Mária-siralom (részlet)","Old Hungarian Lament of the Virgin Mary (excerpt)"]},
+  {"id":"pannonia-dicserete","grade":9,"author":"Janus Pannonius","title":["Pannónia dicsérete","In Praise of Pannonia"]},
+  {"id":"egy-katonaenek","grade":10,"author":"Balassi Bálint","title":["Egy katonaének (részlet)","A Soldier’s Song (excerpt)"]},
+  {"id":"adj-mar-csendesseget","grade":10,"author":"Balassi Bálint","title":["Adj már csendességet… (részlet)","Grant Me Peace at Last… (excerpt)"]},
+  {"id":"tartozkodo-kerelem","grade":10,"author":"Csokonai Vitéz Mihály","title":["Tartózkodó kérelem","A Modest Request"]},
+  {"id":"a-remenyhez","grade":10,"author":"Csokonai Vitéz Mihály","title":["A Reményhez","To Hope"]},
+  {"id":"osztalyreszem","grade":10,"author":"Berzsenyi Dániel","title":["Osztályrészem","My Lot"]},
+  {"id":"a-kozelito-tel","grade":10,"author":"Berzsenyi Dániel","title":["A közelítő tél (1. versszak)","Approaching Winter (first stanza)"]},
+  {"id":"a-magyarokhoz","grade":10,"author":"Berzsenyi Dániel","title":["A magyarokhoz (I.) (1. versszak)","To the Hungarians I (first stanza)"]},
+  {"id":"hymnus","grade":10,"author":"Kölcsey Ferenc","title":["Hymnus","Hymn"]},
+  {"id":"zrinyi-masodik-eneke","grade":10,"author":"Kölcsey Ferenc","title":["Zrínyi második éneke (részlet)","Zrínyi’s Second Song (excerpt)"]},
+  {"id":"emleklapra","grade":10,"author":"Kölcsey Ferenc","title":["Emléklapra","For an Autograph Album"]},
+  {"id":"huszt","grade":10,"author":"Kölcsey Ferenc","title":["Huszt","Huszt"]},
+  {"id":"szozat","grade":10,"author":"Vörösmarty Mihály","title":["Szózat","Appeal"]},
+  {"id":"gondolatok-a-konyvtarban","grade":10,"author":"Vörösmarty Mihály","title":["Gondolatok a könyvtárban (részlet)","Thoughts in a Library (excerpt)"]},
+  {"id":"eloszo","grade":10,"author":"Vörösmarty Mihály","title":["Előszó (részlet)","Preface (excerpt)"]},
+  {"id":"a-banat-egy-nagy-ocean","grade":10,"author":"Petőfi Sándor","title":["A bánat? egy nagy oceán…","Sorrow? A Vast Ocean…"]},
+  {"id":"fa-leszek-ha","grade":10,"author":"Petőfi Sándor","title":["Fa leszek, ha…","I’ll Be a Tree If…"]},
+  {"id":"a-xix-szazad-koltoi","grade":10,"author":"Petőfi Sándor","title":["A XIX. század költői (részlet)","The Poets of the Nineteenth Century (excerpt)"]},
+  {"id":"szeptember-vegen","grade":10,"author":"Petőfi Sándor","title":["Szeptember végén","At the End of September"]},
+  {"id":"szabadsag-szerelem","grade":10,"author":"Petőfi Sándor","title":["Szabadság, szerelem","Freedom and Love"]},
+  {"id":"nemzeti-dal","grade":10,"author":"Petőfi Sándor","title":["Nemzeti dal","National Song"]},
+  {"id":"toldi-esteje","grade":11,"author":"Arany János","title":["Toldi estéje (I. 1., VI. 28. versszak)","Toldi’s Evening (Canto I, stanza 1 and Canto VI, stanza 28)"]},
+  {"id":"agnes-asszony","grade":11,"author":"Arany János","title":["Ágnes asszony","Mistress Agnes"]},
+  {"id":"v-laszlo","grade":11,"author":"Arany János","title":["V. László","Ladislaus V"]},
+  {"id":"a-walesi-bardok","grade":11,"author":"Arany János","title":["A walesi bárdok","The Bards of Wales"]},
+  {"id":"szondi-ket-aprodja","grade":11,"author":"Arany János","title":["Szondi két apródja","Szondi’s Two Pages"]},
+  {"id":"epilogus","grade":11,"author":"Arany János","title":["Epilógus (részlet)","Epilogue (excerpt)"]},
+  {"id":"gog-es-magog-fia-vagyok-en","grade":11,"author":"Ady Endre","title":["Góg és Magóg fia vagyok én…","I Am the Son of Gog and Magog…"]},
+  {"id":"kocsi-ut-az-ejszakaban","grade":11,"author":"Ady Endre","title":["Kocsi-út az éjszakában","A Carriage Ride at Night"]},
+  {"id":"orizem-a-szemed","grade":11,"author":"Ady Endre","title":["Őrizem a szemed","I Watch over Your Eyes"]},
+  {"id":"a-lirikus-epilogja","grade":11,"author":"Babits Mihály","title":["A lírikus epilógja (részlet)","The Lyric Poet’s Epilogue (excerpt)"]},
+  {"id":"jonas-imaja","grade":11,"author":"Babits Mihály","title":["Jónás imája","Jonah’s Prayer"]},
+  {"id":"hajnali-reszegseg","grade":11,"author":"Kosztolányi Dezső","title":["Hajnali részegség (részlet)","Drunk at Dawn (excerpt)"]},
+  {"id":"halotti-vers-a-hullo-leveleknek","grade":12,"author":"Reményik Sándor","title":["Halotti vers a hulló leveleknek (részlet)","Elegy for the Falling Leaves (excerpt)"]},
+  {"id":"templom-es-iskola","grade":12,"author":"Reményik Sándor","title":["Templom és iskola (részlet)","Church and School (excerpt)"]},
+  {"id":"marcius","grade":12,"author":"Áprily Lajos","title":["Március (részlet)","March (excerpt)"]},
+  {"id":"remenytelenul","grade":12,"author":"József Attila","title":["Reménytelenül (Lassan, tűnődve) (részlet)","Without Hope (Slowly, Pensively) (excerpt)"]},
+  {"id":"oda","grade":12,"author":"József Attila","title":["Óda (részlet)","Ode (excerpt)"]},
+  {"id":"szuletesnapomra","grade":12,"author":"József Attila","title":["Születésnapomra (részlet)","On My Birthday (excerpt)"]},
+  {"id":"mama","grade":12,"author":"József Attila","title":["Mama","Mother"]},
+  {"id":"hetedik-ecloga","grade":12,"author":"Radnóti Miklós","title":["Hetedik ecloga (részlet)","Seventh Eclogue (excerpt)"]},
+  {"id":"nem-tudhatom","grade":12,"author":"Radnóti Miklós","title":["Nem tudhatom… (részlet)","I Cannot Know… (excerpt)"]},
+  {"id":"ki-viszi-at-a-szerelmet","grade":12,"author":"Nagy László","title":["Ki viszi át a Szerelmet","Who Will Carry Love Across?"]},
+  {"id":"valaki-jar-a-fak-hegyen","grade":12,"author":"Kányádi Sándor","title":["Valaki jár a fák hegyén","Someone Walks on the Treetops"]},
+  {"id":"ket-nyarfa","grade":12,"author":"Kányádi Sándor","title":["Két nyárfa (részlet)","Two Poplars (excerpt)"]}
+];
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const el={main:$('#content'),shelf:$('#shelf'),grades:$('#grades'),subjects:$('#subjects'),search:$('#search'),menu:$('#menu-toggle'),lang:$('#lang')};
+const icon=id=>'<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=s=>String(s).toLocaleLowerCase('hu').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const subjects={
+  tortenelem:[['Történelem','History'],'history'],
+  irodalom:[['Irodalom','Literature'],'literature'],
+  nyelv:[['Magyar nyelv','Hungarian language'],'language'],
+  kepregenyek:[['Képregények','Comics'],'comics']
+};
+const tools=[
+  ['kronologia','tortenelem',['Kronológia','Timeline'],'clock',['A magyar és az egyetemes történelem interaktív idővonala ide kerül majd.','An interactive timeline of Hungarian and world history will appear here.']],
+  ['uralkodok','tortenelem',['Uralkodók','Rulers'],'crown',['Itt kereshetsz majd uralkodókat, elnököket és miniszterelnököket. A magyar névsor részletesebb lesz.','Browse monarchs, presidents and prime ministers, with a more detailed list for Hungary.']],
+  ['tortenelmi-atlasz','tortenelem',['Atlasz','Atlas'],'atlas',['A történelmi térképek később kerülnek ide.','Historical maps will appear here.']],
+  ['tortenelmi-adattar','tortenelem',['Adattár','Reference'],'files',['Itt lesznek a történelmi személyek, fogalmak és helyszínek adatai.','This section will cover historical figures, terms and places.']],
+  ['szoveggyujtemeny','irodalom',['Szöveggyűjtemény','Anthology'],'text',['A művek és a szemelvények később kerülnek ide.','Literary works and excerpts will be added here.']],
+  ['kotelezo-olvasmanyok','irodalom',['Kötelező olvasmányok','Required reading'],'bookmark'],
+  ['memoriterek','irodalom',['Memoriterek','Recitations'],'poem'],
+  ['irodalmi-atlasz','irodalom',['Irodalmi atlasz','Literary atlas'],'atlas',['Az írókhoz és a művekhez kapcsolódó helyszíneket itt keresheted majd meg.','Explore places connected to writers and their works.']],
+  ['irodalmi-adattar','irodalom',['Adattár','Reference'],'files',['Itt lesznek az irodalmi fogalmak, szerzők és művek adatai.','This section will cover literary terms, authors and works.']],
+  ['nyelvi-atlasz','nyelv',['Nyelvi atlasz','Linguistic atlas'],'atlas',['A nyelvi jelenségek térképeit itt találod majd meg.','Maps of linguistic features will appear here.']],
+  ['nyelvi-adattar','nyelv',['Adattár','Reference'],'files',['Itt lesznek a nyelvészeti fogalmak és a hozzájuk tartozó példák.','Linguistic terms and examples will appear here.']]
+];
+const core=[9,10,11,12], allGrades=[5,6,7,8,...core];
+const BALLADS=['agnes-asszony','v-laszlo','a-walesi-bardok','szondi-ket-aprodja'];
+const defaultPath='irodalom-9';
+let lastGrade=9,layout='grid',activePath='',opened=null,noticeTime,lang='hu';
+try{
+  if(localStorage.getItem('tar-view')==='list')layout='list';
+  if(localStorage.getItem('tar-lang')==='en')lang='en';
+}catch{}
+const requestedLang=new URLSearchParams(location.search).get('lang');
+if(['hu','en'].includes(requestedLang))lang=requestedLang;
+const tr=(hu,en)=>lang==='en'?en:hu;
+const tx=pair=>tr(...pair);
+const subjectName=s=>s==='osszes'?tr('Összes tantárgy','All subjects'):tx(subjects[s][0]);
+const gradeName=y=>y?tr(y+'. évfolyam','Grade '+y):tr('Minden évfolyam','All grades');
+const catalogue=()=>tr('Tartalomtár','Catalogue');
+const label=(s,g)=>subjectName(s)+(s==='kepregenyek'?'':' · '+gradeName(g));
+const subjectPath=(s,g)=>s==='kepregenyek'?s:s+'-'+(g||'mind');
+const topicList=new Map(topics.map(t=>[t.id,t]));
+// Attach numbers once, before filtering by search, language, grade or layout.
+const order=new Map();
+for(const t of topics){
+  const key=subjectPath(t.subject,t.grade);
+  const seq=order.get(key)||{chapter:0,lesson:0};
+  order.set(key,seq);
+  t.roman=['I','II','III','IV','V','VI','VII','VIII','IX','X'][seq.chapter++]+'.';
+  if(!t.grade)seq.lesson=0;
+  t.first=seq.lesson+1;
+  for(const group of t.groups){
+    group.items=group.lessons.map(([hu,en,children=[]])=>{
+      const num=++seq.lesson;
+      const parts=children.map(([a,b,examples=[]],i)=>({num:num+'.'+(i+1),title:[a,b],examples}));
+      return {num,title:[hu,en],children:parts};
+    });
+  }
+  t.last=seq.lesson;
+}
+function current(){return location.hash.slice(1)||defaultPath}
+function makeLink(route,name,on,attrs=''){
+  return '<a href="#'+route+'" '+(on?'aria-current="page" ':'')+attrs+'>'+name+'</a>';
+}
+function parse(path){
+  if(path==='kepregenyek')return {subject:path,grade:0};
+  const found=path.match(/^(irodalom|tortenelem|nyelv|osszes)-(9|10|11|12|mind)$/);
+  if(found) return {subject:found[1],grade:Number(found[2])||0};
+  for(const tool of tools){
+    if(path===tool[0])return {subject:tool[1],grade:0,tool};
+    const year=Number(path.slice(tool[0].length+1));
+    if(!tool[4]&&path.startsWith(tool[0]+'-')&&(tool[0]==='memoriterek'?core:allGrades).includes(year))
+      return {subject:tool[1],grade:year,tool};
+  }
+  return {subject:'irodalom',grade:9};
+}
+function menuOpen(open){
+  el.menu.setAttribute('aria-expanded',String(open));
+  el.shelf.classList.toggle('expanded',open);
+}
+const guideButton=$('#guide-toggle'),guide=$('#guide');
+function toggleGuide(open,focus=false){
+  guideButton.setAttribute('aria-expanded',String(open));
+  guide.hidden=!open;
+  if(focus)guideButton.focus({preventScroll:true});
+}
+const shortHeader=matchMedia('(max-width: 470px), (min-width: 701px) and (max-width: 940px)');
+function searchPrompt(){
+  el.search.placeholder=shortHeader.matches?tr('Keresés…','Search…'):tr('Keresés címre, témára, szerzőre…','Search by title, topic or author…');
+}
+shortHeader.addEventListener('change',searchPrompt);
+function translateGuide(){
+  guideButton.querySelector('span').textContent=tr('Iránytű','Quick guide');
+  guideButton.title=tr('Hogyan működik a tartalomtár?','How does the catalogue work?');
+  $('#guide-close').setAttribute('aria-label',tr('Az útmutató bezárása','Close the guide'));
+  $('#guide-title').textContent=tr('Hogyan találsz meg egy leckét?','How do I find a lesson?');
+  const steps=[
+    ['shelves',tr('Válassz tantárgyat','Choose a subject'),
+      tr('Felül válassz évfolyamot is. Az olvasmányokat és a memoritereket az Irodalom segédletei között találod.',
+         'Select your grade at the top. For reading lists and recitations, see Resources under Literature.')],
+    ['book',tr('Nyiss ki egy témakört','Open a topic'),
+      tr('Kattints egy kártyára. A római szám a témakört, az arab a leckét jelöli. A 10.2. a 10. lecke második része.',
+         'Select a card. Roman numerals mark topics, Arabic numerals mark lessons. Section 10.2 is the second part of lesson 10.')],
+    ['lookup',tr('Keress két nyelven','Search in either language'),
+      tr('Keress címre, szerzőre vagy sorszámra (pl. 10.2.). Az ékezeteket elhagyhatod. A zászlóval válthatsz nyelvet.',
+         'Search by title, author or number (e.g. 10.2). Accents are optional. Use the flag to switch languages.')],
+    ['chain',tr('Mentsd el a linket','Save the link'),
+      tr('Kattints a nyitott témakör címe melletti láncszemre. Illeszd a linket a OneNote-ba, és legközelebb egyből ide jutsz.',
+         'Select the chain icon in an open topic to copy its link. Paste it into OneNote to come straight back here.')]
+  ];
+  $('#guide-steps').innerHTML=steps.map(([svg,title,tip])=>'<div><h3>'+icon(svg)+esc(title)+'</h3><p>'+esc(tip)+'</p></div>').join('');
+  $('#guide-note').textContent=tr('A leckék egyelőre csak címként szerepelnek. Az elkészült leckék új lapon nyílnak majd meg.','Only lesson titles are available for now. Completed lessons will open in a new tab.');
+}
+function translateShell(){
+  document.documentElement.lang=lang;
+  $('#brand').textContent=catalogue();
+  $('.identity').setAttribute('aria-label',tr('Tartalomtár – nyitólap','Catalogue – home'));
+  searchPrompt();
+  translateGuide();
+  el.search.setAttribute('aria-label',tr('Keresés a teljes tartalomtárban','Search the entire catalogue'));
+  $('#clear').setAttribute('aria-label',tr('Keresés törlése','Clear search'));
+  el.subjects.setAttribute('aria-label',tr('Tantárgyak','Subjects'));
+  el.grades.setAttribute('aria-label',tr('Évfolyamok','Grades'));
+  el.shelf.setAttribute('aria-label',tr('Témakörök és segédletek','Topics and resources'));
+  el.lang.title=tr('Váltás angolra','Switch to Hungarian');
+  el.lang.lang=tr('en','hu');
+  el.lang.setAttribute('aria-label',tr('Switch to English','Váltás magyarra'));
+  el.lang.innerHTML='<svg class="flag" aria-hidden="true"><use href="#flag-'+tr('gb','hu')+'"/></svg>'+tr('EN','HU');
+  $('#manual label').textContent=tr('Közvetlen link','Direct link');
+  $('#dismiss').setAttribute('aria-label',tr('Bezárás','Close'));
+}
+function navigation({subject,grade,tool}){
+  if(grade>=9)lastGrade=grade;
+  const g=tool||subject==='kepregenyek'?lastGrade:grade;
+  const base=tool?tool[0]:subject;
+  el.subjects.innerHTML=Object.entries(subjects).map(([k,[name,svg]])=>makeLink(subjectPath(k,g),icon(svg)+tx(name),subject===k,'data-filter="'+k+'"')).join('');
+  const years=tool&&tool[0]==='kotelezo-olvasmanyok'?allGrades:core;
+  el.grades.hidden=!!tool?.[4]||subject==='kepregenyek';
+  el.grades.innerHTML=el.grades.hidden?'':'<span>'+tr('Évfolyam','Grade')+'</span>'+[...years,0].map(y=>makeLink(base+(y?'-'+y:tool?'':'-mind'),y?y+tr('.',''):tr('Mind','All'),grade===y,'aria-label="'+gradeName(y)+'"')).join('');
+  const links=Object.keys(subjects).filter(s=>s!=='kepregenyek'&&(subject==='osszes'||s===subject)).map(s=>{
+    const heading=subject==='osszes'?subjectName(s):tr('Segédletek','Resources');
+    return '<div class="shelf-label">'+heading+'</div>'+tools.filter(t=>s===t[1]).map(t=>makeLink(t[0],icon(t[3])+'<span>'+tx(t[2])+'</span>'+(t[4]?'<span class="later" title="'+tr('Előkészületben','Coming soon')+'"></span>':''),tool===t)).join('');
+  }).join('');
+  const comics=subject==='kepregenyek';
+  const all=tr('Összes tantárgy','All subjects');
+  el.shelf.innerHTML=makeLink(subjectPath(subject,g),icon('shelves')+(comics?tr('Gyűjtemények','Collections'):tr('Témakörök','Topics')),!tool)+links+
+    (comics?'<div class="shelf-label">'+tr('Csoportok','Groups')+'</div>'+topics.filter(t=>t.subject===subject).map(t=>makeLink('tema/'+t.id,'<span class="nav-roman">'+t.roman+'</span>'+tx(t.title),false,'data-target="'+t.id+'"')).join(''):'')+
+    makeLink(subjectPath('osszes',g),icon('grid')+all,false,'class="all-subjects"');
+  menuOpen(false);
+  el.menu.querySelector('span').textContent=tool?tx(tool[2]):comics?tr('Képregénycsoportok','Comic collections'):tr('Témakörök és segédletek','Topics and resources');
+}
+function picture(t){
+  const [key,n,num]=t.art;
+  const x=(num%n)*100/(n-1),y=Math.floor(num/n)*100/(n-1);
+  return '<span class="picture '+key+'" aria-hidden="true" style="--n:'+n+';--x:'+x+'%;--y:'+y+'%"></span>';
+}
+function chapterTitle(t){
+  return '<span class="roman">'+t.roman+'</span>&nbsp;'+esc(tx(t.title));
+}
+function rangeText(t){
+  if(!t.grade)return t.last+tr(' cím',' titles');
+  const numbers=t.first===t.last?String(t.first):t.first+'–'+t.last;
+  const unit=t.first===t.last?'lesson':'lessons';
+  return t.planned?tr(numbers+'. lecke',(unit==='lesson'?'Lesson ':'Lessons ')+numbers):tr(numbers+'. mintalecke','Sample '+unit+' '+numbers);
+}
+function topicCard(t){
+  const named=t.groups.filter(g=>g.name).map(g=>g.name).join(' · ');
+  return '<a class="topic-card" data-id="'+t.id+'" href="#tema/'+t.id+'" aria-expanded="false">'+picture(t)+
+   '<span class="card-info"><span class="card-title">'+chapterTitle(t)+'</span>'+(named?'<span class="authors">'+esc(named)+'</span>':'')+
+   '<span class="number">'+rangeText(t)+icon('down')+'</span></span></a>';
+}
+function head(title,mode=false){
+  const copy=tr('Az oldal linkjének másolása','Copy page link');
+  return '<div class="heading"><h1>'+esc(title)+'</h1><div class="actions">'+
+    (mode?'<div class="views" role="group" aria-label="'+tr('Nézet','View')+'">'+['grid','list'].map((m,i)=>{
+      const name=i?tr('Listanézet','List view'):tr('Rácsnézet','Grid view');
+      return '<button data-view="'+m+'" aria-pressed="'+(layout===m)+'" title="'+name+'" aria-label="'+name+'">'+icon(m)+'</button>'
+    }).join('')+'</div>':'')+
+    '<button class="copy" data-copy="base" title="'+copy+'" aria-label="'+copy+'">'+icon('chain')+'</button></div></div>';
+}
+function groupHeading(name,path,n){
+  return '<h2 class="group">'+makeLink(path,esc(name),false)+(n?'<span>'+n+'</span>':'')+'</h2>';
+}
+function showTopics(subject,grade){
+  const many=subject==='osszes'||(!grade&&subject!=='kepregenyek');
+  let out=head(label(subject,grade),true);
+  function block(s,y){
+    const rows=topics.filter(t=>t.subject===s&&t.grade===y);
+    if(many)out+=groupHeading(label(s,y),subjectPath(s,y),rows.length);
+    out+='<div class="cards '+layout+' size-'+rows.length+(rows.length%2?' odd':'')+'">'+rows.map(topicCard).join('')+'</div>';
+  }
+  for(const y of core){
+    if(grade&&grade!==y)continue;
+    for(const s of Object.keys(subjects)){
+      if(s!=='kepregenyek'&&(s===subject||subject==='osszes'))block(s,y);
+    }
+  }
+  if(subject==='kepregenyek'||(subject==='osszes'&&!grade))block('kepregenyek',0);
+  return out;
+}
+function workTitle(pair){
+  return '<span class="work">'+esc(tx(pair))+'</span>'+(lang==='en'&&pair[0]!==pair[1]?'<span class="original" lang="hu">'+esc(pair[0])+'</span>':'');
+}
+function bookRow(b){
+  const multiple=b.options.length>1;
+  return '<div class="record book-row"><div class="author">'+esc(b.author||(!multiple?tr('Szentírás','Scripture'):tr('Választható szerző','Choice of author')))+'</div>'+
+    '<div class="titles">'+(multiple?'<div class="choice">'+(b.choose===2?tr('A három műből kettő','Choose two of the three works'):tr('Egy mű választható','Choose one work'))+'</div>':'')+
+    b.options.map(o=>'<div class="book-option">'+(o.author?'<span class="by">'+esc(o.author)+'</span>':'')+workTitle(o.title)+
+     (tx(o.note)?'<span class="annotation">'+esc(tx(o.note))+'</span>':'')+'</div>').join(b.choose>1?'<span class="division"></span>':'<span class="or">'+tr('vagy','or')+'</span>')+'</div></div>';
+}
+function poemRows(rows){
+  const groups=[];
+  for(const p of rows){
+    const ballad=BALLADS.includes(p.id);
+    let g=groups[groups.length-1];
+    if(!g||g.author!==p.author||g.ballad!==ballad||!p.author){
+      g={author:p.author,ballad,works:[]};groups.push(g);
+    }
+    g.works.push(p.title);
+  }
+  return groups.map(g=>'<div class="record poem-row"><div class="author">'+esc(g.author||tr('Nyelvemlék','Early Hungarian text'))+'</div><div class="titles">'+
+    (g.ballad?'<div class="choice">'+tr('A négy nagykőrösi balladából egy választható','Choose one of the four ballads from the Nagykőrös period')+'</div>':'')+
+    g.works.map(workTitle).join('')+'</div></div>').join('');
+}
+function resourceRows(id,rows){
+  return '<div class="records">'+(id==='memoriterek'?poemRows(rows):rows.map(bookRow).join(''))+'</div>';
+}
+function showResource(tool,grade){
+  const [id,s,name,svg,msg]=tool;
+  let out=head(tx(name)+(grade?' · '+gradeName(grade):''));
+  if(msg)return out+'<div class="pending">'+icon(svg)+'<h2>'+tr('Előkészületben','Coming soon')+'</h2><p>'+esc(tx(msg))+'</p>'+makeLink(s+'-'+lastGrade,icon('arrow')+tr('Vissza a témakörökhöz','Back to topics'),false)+'</div>';
+  if(id==='memoriterek')out+='<p class="note">'+tr('A teljes szövegek a külön, offline memoritergyűjteményben olvashatók.','The texts are available in the separate offline recitation reader.')+'</p>';
+  const entries=id==='memoriterek'?poems:books;
+  for(const y of allGrades){
+    const group=entries.filter(b=>b.grade===y);
+    if(!group.length||grade&&y!==grade)continue;
+    if(!grade)out+=groupHeading(gradeName(y),id+'-'+y);
+    out+=resourceRows(id,group);
+  }
+  return out;
+}
+function pageTitle(name){document.title=name+' · '+catalogue()+' v6'}
+function renderBase(path){
+  const state=parse(path);
+  navigation(state);
+  el.main.innerHTML=state.tool?showResource(state.tool,state.grade):showTopics(state.subject,state.grade);
+  pageTitle(el.main.querySelector('h1').textContent);
+  activePath=path;
+}
+function searchPage(){
+  const q=el.search.value.trim();
+  $('#clear').hidden=!el.search.value;
+  $('.search kbd').hidden=!!el.search.value;
+  if(!q){renderBase(activePath||defaultPath);return}
+  // Keep plain grade searches ("9") distinct from lesson references ("9.", "9. lecke").
+  const ref=/^\d+$/.test(q)?null:q.match(/^(?:(?:lesson|section)\s+)?(\d{1,2}(?:\.\d{1,2})?)\.?(?:\s*(?:lecke|pont))?$/i)?.[1];
+  const words=ref?[]:clean(q).split(' ').filter(Boolean);
+  const hits=(...str)=>{if(!words.length)return false;const a=clean(str.flat(Infinity).join(' '));return words.every(w=>a.includes(w))};
+  const subjectText=s=>[subjects[s][0],s==='nyelv'?'nyelvtan grammar':''];
+  let content='',n=0;
+  let topicHits='';
+  for(const t of topics){
+    if(ref&&!t.grade)continue;
+    const context=[subjectText(t.subject),t.grade?t.grade+'. évfolyam grade '+t.grade:'',t.title,t.id==='avantgarde'?'avantgárd':'',t.id==='magyar-irodalom-19-szazad'?'19. század XIX. század':'',t.id==='magyarorszag-18-szazad'?'18. század':''];
+    const matched=[];
+    for(const g of t.groups){
+      for(const row of g.items){
+        const terms=[context,g.name,row.title];
+        if(ref===String(row.num)||hits(terms))matched.push(row);
+        else for(const child of row.children){
+          if(ref===child.num||hits(terms,child.title))matched.push(child);
+          else for(const example of child.examples)if(hits(terms,child.title,example)){
+            matched.push({num:child.num,title:example});
+          }
+        }
+      }
+    }
+    if(!matched.length&&!hits(context))continue;
+    n++;
+    const desc=hits(context)?[]:matched;
+    topicHits+='<a href="#tema/'+t.id+'" class="result" data-id="'+t.id+'" aria-expanded="false">'+picture(t)+'<span><small>'+label(t.subject,t.grade)+'</small><strong>'+chapterTitle(t)+'</strong>'+desc.map(l=>'<span class="match">'+l.num+'. '+esc(tx(l.title))+'</span>').join('')+'</span>'+icon('down')+'</a>';
+  }
+  if(topicHits)content+='<h2 class="group">'+tr('Témakörök és leckék','Topics and lessons')+'</h2><div class="records results">'+topicHits+'</div>';
+  for(const [id,items] of [['kotelezo-olvasmanyok',books],['memoriterek',poems]]){
+    const title=tools.find(t=>t[0]===id)[2];
+    for(const y of allGrades){
+      const filtered=items.filter(i=>i.grade===y&&hits('irodalom literature',title,y+'. évfolyam grade '+y,i.author,i.title||'',i.options?.map(o=>[o.author,o.title,o.note])||[],BALLADS.includes(i.id)?'ballada nagykőrösi ballad':'',i.id==='hymnus'?'himnusz':''));
+      if(!filtered.length)continue;
+      n+=filtered.length;
+      content+=groupHeading(tx(title)+' · '+gradeName(y),id+'-'+y)+resourceRows(id,filtered);
+    }
+  }
+  const found=tools.filter(t=>hits(t[2],subjectText(t[1]),t[4]||''));
+  if(found.length){
+    content+='<h2 class="group">'+tr('Segédletek','Resources')+'</h2><div class="records">'+found.map(t=>makeLink(t[0],icon(t[3])+'<span>'+subjectName(t[1])+' · '+tx(t[2])+'</span>'+icon('right'),false,'class="result"')).join('')+'</div>';
+    n+=found.length;
+  }
+  const heading=tr('Keresés a teljes tárban','Search the catalogue');
+  const status=n?tr(n+' találat',n+(n===1?' result':' results')):tr('Nincs találat. Próbálj rövidebb keresőszót!','No matches. Try a shorter search term.');
+  el.main.innerHTML='<div class="heading"><h1>'+heading+'</h1><button class="reset" data-reset>'+icon('x')+tr('Törlés','Clear')+'</button></div><p class="note" role="status">'+status+'</p>'+content;
+  pageTitle(heading);
+}
+function clearSearch(){
+  el.search.value='';$('#clear').hidden=true;$('.search kbd').hidden=false;
+}
+function cardFor(topic){return el.main.querySelector('[data-id="'+topic.id+'"]')}
+function placeExpansion(){
+  if(!opened)return;
+  const card=cardFor(opened),body=$('.expansion');
+  if(!card||!body)return;
+  const parent=card.parentElement;
+  let last=card;
+  if(parent.classList.contains('grid')){
+    const top=card.offsetTop;
+    for(const peer of parent.querySelectorAll('.topic-card'))if(Math.abs(peer.offsetTop-top)<3)last=peer;
+  }
+  if(last.nextElementSibling!==body)last.after(body);
+  const a=card.getBoundingClientRect(),b=body.getBoundingClientRect();
+  body.style.setProperty('--pin',Math.round(a.x+a.width/2-b.x)+'px');
+}
+function reveal(){
+  if(!opened)return;
+  const a=cardFor(opened).getBoundingClientRect(),b=$('.expansion').getBoundingClientRect();
+  const margin=18,limit=innerHeight-42;
+  if(a.top<0||b.bottom>limit){
+    const height=limit-margin;
+    let offset=b.bottom-a.top<=height?a.top-margin:Math.max(a.top-margin,b.top-Math.min(104,innerHeight*.23));
+    if(a.top>margin&&b.bottom-a.top<=height)offset=b.bottom-limit;
+    window.scrollBy(0,offset);
+  }
+}
+function collapse(focus=false){
+  if(!opened)return;
+  const card=cardFor(opened);
+  if(card){
+    card.setAttribute('aria-expanded','false');
+    card.removeAttribute('aria-controls');
+    if(focus)card.focus({preventScroll:true});
+  }
+  $('.expansion')?.remove();
+  $$('#shelf a[data-target]').forEach(a=>a.removeAttribute('aria-current'));
+  opened=null;
+  pageTitle(el.main.querySelector('h1').textContent);
+}
+function expand(t,scroll=true){
+  if(opened)collapse();
+  let card=cardFor(t);
+  if(!card){
+    clearSearch();renderBase(subjectPath(t.subject,t.grade));
+    card=cardFor(t);
+  }
+  opened=t;
+  card.setAttribute('aria-expanded','true');
+  card.setAttribute('aria-controls','open-topic');
+  const nav=$('#shelf a[data-target="'+t.id+'"]');
+  if(nav)nav.setAttribute('aria-current','page');
+  const section=document.createElement('section');
+  section.className='expansion';section.id='open-topic';
+  section.setAttribute('aria-labelledby','topic-heading');
+  const groups=t.groups.map(group=>{
+    const start=group.items[0]?.num||1;
+    const rows=group.items.map(({num,title,children})=>{
+      const sub=children.length?'<ol class="sublessons">'+children.map(c=>{
+        const examples=c.examples.length?'<ul class="examples">'+c.examples.map(pair=>'<li>'+esc(tx(pair))+'</li>').join('')+'</ul>':'';
+        return '<li class="sublesson"><span class="subnum">'+c.num+'.</span><div>'+esc(tx(c.title))+examples+'</div></li>';
+      }).join('')+'</ol>':'';
+      return '<li class="lesson-row"><span class="arabic" aria-hidden="true">'+num+'.</span><div class="lesson-title"><span>'+esc(tx(title))+'</span>'+sub+'</div></li>';
+    });
+    return '<div class="lesson-group">'+(group.name?'<h3>'+esc(group.name)+'</h3>':'')+'<ol start="'+start+'" class="lessons">'+rows.join('')+'</ol></div>';
+  }).join('');
+  const copy=tr('Témakör linkjének másolása','Copy topic link');
+  const close=tr('Összecsukás','Collapse');
+  section.innerHTML='<div class="topic-top"><h2 id="topic-heading">'+chapterTitle(t)+'</h2>'+
+    '<button data-copy="topic" class="copy" aria-label="'+copy+'" title="'+copy+'">'+icon('chain')+'<span>'+tr('Link másolása','Copy link')+'</span></button>'+
+    '<button data-collapse title="'+close+'" aria-label="'+close+'">'+icon('down')+'</button></div>'+
+    '<div class="lesson-groups'+(t.groups.length>1?' paired':'')+'">'+groups+'</div>';
+  card.parentElement.append(section);placeExpansion();
+  pageTitle(tx(t.title)+' · '+label(t.subject,t.grade));
+  if(scroll)reveal();
+}
+function route(){
+  const path=current();
+  const t=path.startsWith('tema/')?topicList.get(path.slice(5)):null;
+  $('#manual').hidden=true;menuOpen(false);
+  if(t){
+    if(!activePath){renderBase(subjectPath(t.subject,t.grade))}
+    if(t!==opened)expand(t);
+    return;
+  }
+  const returning=opened&&activePath===path;
+  collapse();
+  if(returning)return;
+  clearSearch();renderBase(path);
+  window.scrollTo(0,0);
+}
+function closeTopic(focus=true){
+  const card=opened&&cardFor(opened);
+  collapse(focus);
+  history.replaceState(null,'','#'+activePath);
+  if(focus&&card&&card.getBoundingClientRect().bottom<0)card.scrollIntoView({block:'center'});
+}
+function newSelection(t){
+  if(opened===t){closeTopic();return}
+  menuOpen(false);
+  history[opened?'replaceState':'pushState'](null,'','#tema/'+t.id);
+  expand(t);
+}
+function copyLink(base){
+  const target=new URL('./',location.protocol==='file:'?'https://athoshu.github.io/tankonyv/':location.href);
+  if(lang==='en')target.searchParams.set('lang','en');
+  target.hash=base?activePath:current();
+  const txt=target.href;
+  function fallback(){
+    $('#manual').hidden=false;$('#url').value=txt;$('#url').focus();$('#url').select();
+  }
+  if(!navigator.clipboard?.writeText){fallback();return}
+  navigator.clipboard.writeText(txt).then(()=>{
+    const msg=$('#message');
+    msg.textContent=tr('Link kimásolva','Link copied');msg.hidden=false;
+    clearTimeout(noticeTime);noticeTime=setTimeout(()=>{msg.hidden=true},2000);
+  }).catch(fallback);
+}
+function switchLanguage(){
+  const chosen=opened,offset=chosen?$('.expansion').getBoundingClientRect().top:0;
+  const menu=el.menu.getAttribute('aria-expanded')==='true';
+  lang=tr('en','hu');
+  try{localStorage.setItem('tar-lang',lang)}catch{}
+  const dest=new URL(location.href);
+  if(lang==='en')dest.searchParams.set('lang','en');else dest.searchParams.delete('lang');
+  try{history.replaceState(null,'',dest.href)}catch{}
+  $('#manual').hidden=true;$('#message').hidden=true;
+  opened=null;translateShell();renderBase(activePath);
+  if(el.search.value)searchPage();
+  if(menu)menuOpen(true);
+  if(chosen){
+    expand(chosen,false);
+    window.scrollBy(0,$('.expansion').getBoundingClientRect().top-offset);
+  }
+}
+document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
+  const a=e.target.closest('a[href^="#"]');
+  if(a){
+    const href=a.getAttribute('href');
+    if(href.startsWith('#tema/')){
+      e.preventDefault();newSelection(topicList.get(href.slice(6)));
+    }else if(href.slice(1)===current()){
+      e.preventDefault();route();
+    }
+    return;
+  }
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b===guideButton)toggleGuide(guide.hidden);
+  else if(b.id==='guide-close')toggleGuide(false,true);
+  else if(b===el.lang)switchLanguage();
+  else if(b.matches('[data-view]')){
+    layout=b.dataset.view;
+    try{localStorage.setItem('tar-view',layout)}catch{}
+    $$('.cards').forEach(g=>{g.classList.remove('list','grid');g.classList.add(layout)});
+    $$('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===layout)));
+    if(opened){const t=opened;collapse();expand(t,false)}
+  }else if(b.matches('[data-collapse]'))closeTopic();
+  else if(b.matches('[data-reset],#clear')){
+    if(opened)closeTopic(false);
+    clearSearch();renderBase(activePath);el.search.focus();
+  }else if(b===el.menu)menuOpen(el.menu.getAttribute('aria-expanded')!=='true');
+  else if(b.matches('.copy'))copyLink(b.dataset.copy==='base');
+  else if(b.id==='dismiss')$('#manual').hidden=true;
+});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='/'&&e.target!==el.search&&e.target!==$('#url')){e.preventDefault();el.search.focus()}
+  if(e.key==='Escape'){
+    if(!$('#manual').hidden){$('#manual').hidden=true;return}
+    if(!guide.hidden){e.preventDefault();toggleGuide(false,true);return}
+    if(opened){e.preventDefault();closeTopic();return}
+    if(el.search.value){clearSearch();renderBase(activePath)}
+    menuOpen(false);
+  }
+});
+el.search.addEventListener('input',()=>{
+  if(opened)closeTopic(false);
+  menuOpen(false);searchPage();
+});
+let resizePending;
+window.addEventListener('resize',()=>{
+  cancelAnimationFrame(resizePending);
+  resizePending=requestAnimationFrame(()=>{
+    if(!opened)return;
+    const t=opened;collapse();expand(t,false);
+  });
+});
+window.addEventListener('hashchange',route);
+window.addEventListener('pageshow',e=>{if(e.persisted&&!opened&&el.search.value)searchPage()});
+if(location.protocol==='file:')$('.identity').href='#'+defaultPath;
+translateShell();
+route();
+if(document.fonts)document.fonts.ready.then(placeExpansion);
+
+</script>
+</body>
+</html>
