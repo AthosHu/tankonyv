@@ -1,0 +1,19 @@
+{% comment %}
+Csak a gyökérben lévő, pontosan Név_vSZÁM.html nevű, önálló HTML-fájlokat vizsgáljuk.
+A verziószám egész szám, így a v10 újabb a v9-nél. A piszkozatokat más néven mentsük.
+{% endcomment %}
+{% assign prefix = include.alap | append: '_v' %}
+{% assign highest = 0 %}
+{% assign selected_file = '' %}
+{% for entry in site.static_files %}
+  {% if entry.extname == '.html' and entry.name contains prefix %}
+    {% assign number = entry.name | remove_first: prefix | remove_first: '.html' | plus: 0 %}
+    {% assign filename = prefix | append: number | append: '.html' %}
+    {% assign root_path = '/' | append: filename %}
+    {% if entry.path == root_path and number > highest %}
+      {% assign highest = number %}
+      {% assign selected_file = filename %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+{{ selected_file }}

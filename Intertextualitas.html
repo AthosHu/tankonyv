@@ -1,0 +1,10 @@
+---
+layout: none
+---
+{% capture target %}{% include legfrissebb.html alap="Intertextualitas" %}{% endcapture %}
+{% assign target = target | strip %}
+{% if target != empty %}
+{% include_relative {{ target }} %}
+{% else %}
+<!doctype html><html lang="hu"><meta charset="utf-8"><title>Intertextualitás</title><p>A lecke jelenleg nem érhető el.</p><a href="./">Vissza a Tartalomtárba</a></html>
+{% endif %}

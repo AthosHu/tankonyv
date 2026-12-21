@@ -1,4 +1,15 @@
 ---
 layout: none
 ---
-{% include_relative Tartalomtar_v1.html %}
+{% capture target %}{% include legfrissebb.html alap="Intertextualitas" %}{% endcapture %}
+{% assign target = target | strip %}
+{% capture catalogue %}{% include_relative Tartalomtar_v2.html %}{% endcapture %}
+{% if target != empty %}
+  {% capture lesson %}{% include_relative {{ target }} %}{% endcapture %}
+  {% assign page_count = lesson | split: '<section' | size | minus: 1 %}
+  {% if page_count > 0 %}
+    {% assign length_label = page_count | append: ' oldal' %}
+    {% assign catalogue = catalogue | replace_first: 'Próbalecke', length_label %}
+  {% endif %}
+{% endif %}
+{{ catalogue }}
