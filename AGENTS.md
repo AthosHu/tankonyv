@@ -9,3 +9,15 @@
 
 - A nyilvános memoriterjegyzékben csak a szerzők, címek, évfolyamok és választási útmutatók szerepeljenek. A szövegeket tartalmazó önálló, offline olvasót és forrását tartsd a nyilvános táron kívül.
 - Őrizd meg a már megosztott hivatkozásokban szereplő témakör-azonosítókat. A mintacím helyét a kész leckének szánt, verziófüggetlen link vegye át.
+
+## Két nyelv és navigáció
+
+- Minden új vagy frissített anyag magyarul és angolul is használható legyen. A fejlécben egyetlen, kis zászlóikonnal és HU vagy EN felirattal ellátott gomb váltson nyelvet. A gomb a célnyelvet jelezze. Nyelvváltáskor maradjon meg az aktuális témakör, keresés, illetve feladatállapot. A felület, szöveg, ábrafeliratok és feladatok is legyenek kétnyelvűek. Az eredetiben tanulandó szövegeket őrizd meg. Az angol címek mellett a magyar műcím is legyen azonosítható.
+- A nyelvet a `tar-lang` helyi beállítás őrizze meg, az explicit `?lang=en` vagy `?lang=hu` hivatkozás élvezzen elsőbbséget. A leckére és a tartalomtárra mutató link a kiválasztott nyelven nyíljon meg. Mindkét nyelven, telefonon és asztali böngészőben is próbáld ki.
+- A tantárgyak sorrendje Történelem, Irodalom, Magyar nyelv, Képregények. A tartalomtár háttere legyen papírszerű. A kis képekhez ne kerüljön külön magyarázat vagy nyitókérdés. A nagy témakörök a helyükön nyíljanak le, felugró ablak nélkül. A római számozást tantárgyanként és évfolyamonként, a leckék arab számozását témakörönként kezdd újra.
+
+## Leckék és terjedelem
+
+- A kész lecke a tartalomtárból új böngészőlapon nyíljon meg (`target="_blank" rel="noopener"`). A lefelé görgethető szöveg rövid, összefüggő magyarázatokat kapcsoljon áttekinthető vázlatpontokhoz. Kerüld a diavetítést. A háttér és az ábrázolás igazodjon a korszakhoz és a témához.
+- Használj bőségesen képeket, ábrákat és interaktív feladatokat. Ha segíti a megértést, javasolj a konkrét leckéhez kipróbálható minijátékot vagy animációt.
+- Frissítés előtt mérd fel a fájlméreteket és a közzétett webhely várható méretét. Jelezd előre, ha a kérés megközelíti az ingyenes szolgáltatás korlátait vagy jelentősen növelheti a forgalmat. Javasolj kisebb megoldást, például közösen használt, tömörített képeket vagy külön elérhető videót. Az aktuális értékeket a [GitHub Pages korlátai](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) és a [GitHub fájlméretei](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) alapján ellenőrizd.
