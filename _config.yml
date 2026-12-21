@@ -1,0 +1,6 @@
+# A próba hivatkozásait tartalmazó kiadások a Git-tárban maradnak.
+exclude:
+  - AGENTS.md
+  - Tartalomtar_v1.html
+  - Tartalomtar_v2.html
+  - Tartalomtar_v3.html

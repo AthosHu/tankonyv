@@ -6,3 +6,6 @@
 - Minden interaktív HTML-felületen szerepeljen diszkréten, a jobb alsó sarokban a következő vízjel pontosan ebben a formában.
 
   Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.
+
+- A nyilvános memoriterjegyzékben csak a szerzők, címek, évfolyamok és választási útmutatók szerepeljenek. A szövegeket tartalmazó önálló, offline olvasót és forrását tartsd a nyilvános táron kívül.
+- Őrizd meg a már megosztott hivatkozásokban szereplő témakör-azonosítókat. A mintacím helyét a kész leckének szánt, verziófüggetlen link vegye át.
