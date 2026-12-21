@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intertextualitás · Magyar nyelv 10. · v3</title>
+<style>
+:root{--p:#faf6ec;--g:#123d37;--v:#a13b28;--a:#eeca7f;--l:#c9c4b5;--s:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--p);color:var(--g);font:clamp(17px,1.52vw,24px)/1.5 'Segoe UI',Arial,sans-serif}
+#book{width:min(90%,1440px);margin:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding-bottom:32px}
+header,footer,.brand,.controls,.steps,.choices{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:18px 0;gap:12px}
+header{border-bottom:1px solid var(--g)}
+.brand{gap:.65em;font:bold 1.13em var(--s)}.logo{width:1.55em}
+.meta,.label,.tag,.counter{font:bold .68em/1.35 'Segoe UI',Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em}
+.meta{margin-left:auto}.version{font-size:.76em;letter-spacing:0;border-left:1px solid var(--l);padding-left:12px}
+main{flex:1;display:grid;align-items:center;grid-template-columns:1.12fr 1fr;gap:6%;padding:clamp(24px,5vh,72px) 0}
+article,aside{min-width:0}
+.label{color:var(--v);display:flex;gap:.8em;align-items:center}
+.label:before{content:'';width:2.6em;height:2px;background:var(--v)}
+h1{font:normal clamp(38px,4.7vw,74px)/1.03 var(--s);letter-spacing:-.043em;margin:.36em 0;outline:none;text-wrap:balance}
+h1 em{color:var(--v)}p{margin:.78em 0;max-width:42ch}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{border:1px solid var(--g);border-radius:5px;background:none;padding:.62em 1em;font-size:.86em;font-weight:600;min-height:44px}
+button:disabled{opacity:.42;cursor:default}
+button:hover:enabled,button[aria-pressed=true],.solid{background:var(--g);color:var(--p)}
+.solid:hover:enabled{background:#23594c}
+:focus-visible{outline:3px solid #ca6712;outline-offset:4px}
+summary{font-weight:bold;font-size:.88em;color:var(--v);width:fit-content;padding:.45em 0}
+details p,.small{font-size:.86em;margin:.4em 0}
+aside{background:var(--g);color:var(--p);padding:12px;box-shadow:6px 6px 0 #d9cdb6;display:grid;min-height:clamp(340px,54vh,630px);container-type:inline-size}
+.panel{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:space-between;border:1px solid #bca975;padding:clamp(18px,3vw,54px) 4%;position:relative;gap:1em}
+.panel:before,.panel:after{content:"✦";position:absolute;background:var(--g);color:var(--a);font-size:1.15em;line-height:1}
+.panel:before{top:-.5em;left:-.5em}.panel:after{right:-.5em;bottom:-.5em}
+.tag{color:var(--a);letter-spacing:.18em}
+#quote{font:normal 13cqw/1.06 var(--s);width:100%;letter-spacing:-.035em;overflow-wrap:anywhere}
+#quote i{font-size:.7em;color:var(--a);display:block;margin-top:.38em;letter-spacing:-.01em}
+#quote mark{background:transparent;color:var(--a);text-decoration:underline;text-underline-offset:.1em}
+#quote.prose{font-size:7.6cqw;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+#quote.long{font-size:9cqw}#quote.xlong{font-size:6.8cqw}
+#source{font-size:.77em;max-width:34ch;line-height:1.4;color:#f4e3bf;white-space:pre-line}
+#source:before{content:'◆';display:block;color:var(--a);font-size:.86em;margin-bottom:.6em}
+.choices{gap:.45em;flex-wrap:wrap;margin:1em 0}
+.quiz{display:grid;gap:.48em}
+.quiz button{text-align:left;line-height:1.35;border-color:#94a299}
+.quiz button[aria-pressed=true]{background:#923d2b;color:white}
+.quiz button.correct[aria-pressed=true]{background:var(--g)}
+#feedback{font-size:.9em;font-weight:600}
+input{display:block;width:100%;padding:.55em;background:#fffdf6;border:1px solid var(--g);border-radius:4px;margin:.45em 0}
+label{font-weight:600;font-size:.9em}
+footer{border-top:1px solid var(--g);padding-bottom:8px}
+.counter{letter-spacing:.07em;color:var(--v)}
+.steps{gap:.15em}
+.steps button{border:none;min-width:42px;width:3vw;padding:0;position:relative;background:transparent}
+.steps button:before{content:'';display:block;height:5px;background:var(--l)}
+.steps button:hover:before{background:#899b8c}
+.steps button[aria-current=step]:before{background:var(--v)}
+.controls{gap:.55em}
+.watermark{position:fixed;bottom:0;right:0;font:11px/1.4 Arial,sans-serif;color:#586965;background:var(--p);padding:4px 10px;text-align:right}
+@media (max-width:760px){
+#book{width:89%}header{gap:6px}.brand{font-size:1em}.meta{font-size:.61em;letter-spacing:.05em}.version{font-size:.7em;padding-left:7px}
+main{grid-template-columns:1fr;gap:22px;padding:24px 0}aside{min-height:270px;padding:10px}.panel{padding:21px 5%;gap:16px}
+#quote{font-size:min(12.5cqw,56px)}#quote.prose{font-size:min(7.5cqw,36px)}h1{font-size:clamp(34px,9vw,50px)}
+footer{display:grid;grid-template-columns:auto 1fr;gap:5px;padding-top:5px}.steps{justify-self:end}.controls{grid-column:span 2;justify-content:space-between}
+.watermark{font-size:clamp(8px,2.4vw,11px)}.steps button{min-width:36px}.quiz button{font-size:.96em}
+}
+@media(max-width:420px){.brand .logo{display:none}.brand{font-size:.94em}.meta{letter-spacing:0;font-size:clamp(8px,2.4vw,11px)}.choices button{padding:.52em .65em}}
+@media(min-width:761px) and (max-height:740px){main{padding:19px 0}header,footer{padding:12px 0}h1{font-size:min(4.5vw,8vh)}body{font-size:clamp(17px,2.78vh,22px)}.panel{padding:22px 4%}aside{min-height:58vh}}
+@media (max-width:760px){
+#book{padding-bottom:0}footer{position:sticky;bottom:0;gap:6px;z-index:2;padding:9px 0 25px;background:var(--p)}
+.watermark{z-index:4;pointer-events:none}.controls{grid-column:2;justify-content:end}.steps{display:none}.controls button{padding:.5em .8em}
+header{padding:14px 0}main{padding:19px 0}aside{min-height:245px}.panel{padding:18px 5%}
+html{scroll-padding-bottom:85px}
+}
+@media (max-width:355px){.brand{font-size:.83em}.controls button{font-size:.8em}.version{font-size:10px;padding-left:4px}}
+.quiz button[aria-pressed=false]:hover:enabled{background:#eeeadd;color:var(--g);border-color:var(--g)}
+.quiz button[aria-pressed=true]:not(.correct):enabled{background:#923d2b;color:white}
+#exit-feedback{font-size:.89em;font-weight:600;line-height:1.4;margin-bottom:.3em}
+#exit-feedback:empty{display:none}
+#exit .quiz{gap:.42em}
+#exit .quiz button{padding:.51em .9em}
+#exit h1{font-size:clamp(36px,4.1vw,66px)}
+#exit .backlink{display:inline-flex;align-items:center;min-height:44px;gap:8px;color:var(--g);font-weight:600;font-size:.81em;text-underline-offset:.2em}
+#exit .backlink:hover{color:var(--v)}
+#exit .backlink svg{width:1.24em;flex:none}
+#quote.poster{font-size:min(12cqw,76px);line-height:1.11}
+#quote.poster.both{font-size:min(10.3cqw,65px)}
+#quote.poster i{border-top:1px solid #bca97599;margin:.48em auto 0;padding-top:.45em;width:92%;font-size:.85em}
+#book.last .panel{justify-content:space-evenly}
+@media(min-width:761px) and (max-width:950px){.steps button{min-width:36px}.controls button{padding-inline:.75em}}
+@media(max-width:760px){
+#book.last aside{grid-row:1;min-height:190px}
+#book.last .panel{padding-block:15px;gap:12px}
+#exit h1{font-size:clamp(32px,8.5vw,47px);margin:.3em 0}
+#exit>p{margin:.65em 0}
+#quote.poster{font-size:min(11.5cqw,44px)}
+#quote.poster.both{font-size:min(9.5cqw,34px)}
+}
+@media(min-width:761px) and (max-height:740px){#exit h1{font-size:min(4vw,7.2vh)}#exit>p{margin:.6em 0}}
+</style>
+<body>
+<div id="book">
+<header><div class="brand"><svg class="logo" viewBox="0 0 42 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 32Q14 26 2 28V6Q14 4 21 10Q28 4 40 6V28Q28 26 21 32V10M8 1Q15 1 21 6Q27 1 34 1" /></svg>Magyar nyelv · 10.</div><div class="meta">Intertextualitás</div><div class="version">v3</div></header>
+<main>
+<article>
+<section>
+<div class="label">Ráhangolódás</div><h1 tabindex="-1">Ismerős ez <br>a <em>mondat?</em></h1>
+<p>Az iskolai büfében új tábla fogad. A sorban előtted álló magyartanár felnevet. Vajon mit ismert fel?</p>
+<p>Próbáld meg visszaállítani az eredeti sort, mielőtt lapozol!</p>
+<details><summary>Kérek egy tippet</summary><p>Egy dán királyfi két helyen is hiányolna egy-egy <b>l</b> betűt.</p></details>
+</section>
+<section hidden>
+<div class="label">Összehasonlítás</div><h1 tabindex="-1">Két betűn múlik <em>a tét.</em></h1>
+<p>Hamlet az életről és a halálról töpreng. A büfé előtt egy kakaós csiga sorsáról kell döntened.</p>
+<p>Válts a két szöveg között! Mi maradt meg a szavakon kívül az eredeti sorból?</p>
+<div class="choices" id="swap"><button aria-pressed="true">Hamlet monológja</button><button aria-pressed="false">A büfé táblája</button></div>
+<details><summary>Mutasd a magyarázatot</summary><p>Megmaradt a mondat ritmusa és a választás szerkezete. A két lehetőség most is egymás ellentéte.</p></details>
+</section>
+<section hidden>
+<div class="label">Fogalom</div><h1 tabindex="-1">Egy felirat, <br><em>két olvasat.</em></h1>
+<p>Az <strong>intertextualitás</strong> szövegek közötti kapcsolat. Egy szöveg felidézhet egy másikat, és ezzel új jelentést kaphat.</p>
+<p>A büfé felirata átírja Hamlet szavait. Mit ért belőle, aki még sosem hallotta a monológot?</p>
+<div id="read" class="choices"><button aria-pressed="true">Nem ismerem a sort</button><button aria-pressed="false">Ismerem a sort</button></div>
+</section>
+<section hidden>
+<div class="label">Önellenőrzés</div><h1 tabindex="-1">Mitől működik <em>a poén?</em></h1>
+<p>Válaszd ki a legpontosabb magyarázatot!</p>
+<div class="quiz">
+<button aria-pressed="false">A · A büfés szó szerint idéz egy tragédiából.</button>
+<button aria-pressed="false" class="correct">B · A komoly kérdés formája megmarad, de a tét hétköznapivá válik.</button>
+<button aria-pressed="false">C · A felirat régies szavakkal nevez meg egy mai ételt.</button>
+</div>
+<p id="feedback" aria-live="polite"></p>
+</section>
+<section hidden>
+<div class="label">Saját átirat</div><h1 tabindex="-1">Most te írod <em>a feliratot.</em></h1>
+<p>Írj be egy főnévi igenevet, vagy válassz a példák közül! Hol tennéd ki ezt a feliratot, hogy igazán találó legyen?</p>
+<label for="word">Mi legyen a „lenni” helyén?</label>
+<input id="word" type="text" autocomplete="off" maxlength="24" placeholder="Például aludni" value="Visszaírni">
+<div class="choices" id="examples"><button>Aludni</button><button>Felelni</button><button>Visszaírni</button></div>
+<p class="small">Az átirat csak ezen az oldalon látszik. Ha megőriznéd, másold át a füzetedbe!</p>
+</section>
+<section hidden id="exit">
+<div class="label">Kilépőkártya</div>
+<h1 tabindex="-1">Melyik verset <em>hallod benne?</em></h1>
+<p>A büfés új plakátot készített. Mondd ki az eredeti verssort, majd válaszd ki a mű címét!</p>
+<div class="quiz" id="poems" role="group" aria-label="Melyik verset idézi fel a plakát?">
+<button aria-pressed="false">A · Szózat</button>
+<button aria-pressed="false">B · Himnusz</button>
+<button aria-pressed="false" class="correct">C · Nemzeti dal</button>
+</div>
+<p id="exit-feedback" aria-live="polite"></p>
+<a class="backlink" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4.5 6 4 2 4v14q5 0 10 2 5-2 10-2V4c-4 0-7 .5-10 2Zm0 0v14"/></svg>Vissza a Tartalomtárba</a>
+</section>
+</article>
+<aside aria-label="Példaszöveg" aria-live="polite" aria-atomic="true"><div class="panel"><div class="tag" id="tag">Iskolai büfé</div><div id="quote">Enni vagy<br>nem enni:<i>az itt a kérdés.</i></div><div id="source">Nagyszünet · 10:45</div></div></aside>
+</main>
+<footer><span class="counter" id="counter">01 / 06</span><nav class="steps" aria-label="Ugrás a lecke egyik oldalára"></nav><div class="controls"><button id="prev" disabled>← Vissza</button><button id="next" class="solid">Tovább →</button></div></footer>
+</div>
+<div class="watermark">Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),pages=[...document.querySelectorAll('section')],steps=$('.steps'),word=$('#word'),quote=$('#quote');
+let page=0,original=true,known=false,poem=-1;
+if(location.protocol==='file:') $('#exit .backlink').href='https://athoshu.github.io/tankonyv/';
+function board(tag,html,source,style=''){
+ $('#tag').textContent=tag;quote.className=style;quote.innerHTML=html;$('#source').textContent=source;
+}
+function buffet(){board('Iskolai büfé','Enni vagy<br>nem enni:<i>az itt a kérdés.</i>','Nagyszünet · 10:45')}
+function rewrite(){
+ const v=word.value.trim().toLocaleLowerCase('hu')||'…';
+ const capital=v.slice(0,1).toLocaleUpperCase('hu')+v.slice(1);
+ board('Saját átirat','','A helyszínt te választod.',v.length>13?'xlong':v.length>6?'long':'');
+ const end=document.createElement('i');end.textContent='az itt a kérdés.';
+ quote.replaceChildren(capital+' vagy',document.createElement('br'),'nem '+v+':',end);
+}
+function poster(){
+ const matched=poem===2;
+ board('A büfé új plakátja','Talpra, diák,<br>hív a büfé!'+(matched?'<i>Talpra magyar,<br>hí a haza!</i>':''),
+   matched?'Petőfi Sándor · Nemzeti dal':'Iskolai büfé · Nagyszünet',matched?'poster both':'poster');
+}
+function display(){
+ $('#book').classList.toggle('last',pages[page].id==='exit');
+ if(page===1 && original)board('Hamlet','<mark>L</mark>enni vagy<br>nem <mark>l</mark>enni:<i>az itt a kérdés.</i>','William Shakespeare · Hamlet, III. felvonás, 1. szín\nArany János fordítása');
+ else if(page===2)board('Egy diák gondolatai',known?'„Szegény Hamlet! Az én nagy tragédiám, hogy mire sorra kerülök, elfogy a kakaós csiga.”':'„Tényleg, vegyek valamit? Nemsokára úgyis ebédelünk.”',known?'Az eredeti sor felidézése felnagyítja az apró dilemmát.':'A felirat így is érthető.','prose');
+ else if(page===4)rewrite();
+ else if(pages[page].id==='exit')poster();
+ else buffet();
+}
+function go(n,focus=true){
+ page=Math.max(0,Math.min(pages.length-1,n));
+ pages.forEach((s,i)=>{s.hidden=i!==page;steps.children[i].setAttribute('aria-current',i===page?'step':'false')});
+ $('#counter').textContent=[page+1,pages.length].map(n=>String(n).padStart(2,'0')).join(' / ');
+ $('#prev').disabled=page===0;
+ $('#next').textContent=page===pages.length-1?'Az elejére ↺':'Tovább →';
+ display();
+ if(focus){pages[page].querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+pages.forEach((s,i)=>{const b=document.createElement('button');b.title=(i+1)+'. '+s.querySelector('.label').textContent;b.setAttribute('aria-label',b.title);b.onclick=()=>go(i);steps.append(b)});
+$('#next').onclick=()=>go((page+1)%pages.length);$('#prev').onclick=()=>go(page-1);
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target===word)return;if(e.key==='ArrowRight'&&page<pages.length-1)go(page+1);if(e.key==='ArrowLeft'&&page>0)go(page-1)});
+function choose(selector,action){const buttons=[...$(selector).querySelectorAll('button')];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));action(i);display()})}
+choose('#swap',i=>original=i===0);choose('#read',i=>known=i===1);
+choose('#poems',i=>{
+ poem=i;
+ $('#exit-feedback').textContent=[
+   'A Szózat hűségre int. Itt a legelső szó rögtön mozdulásra szólít fel. Próbáld újra!',
+   'A Himnuszban a beszélő Istenhez fordul. Gondolj inkább egy március 15-én gyakran szavalt versre!',
+   'Talált! Egy mondatban magyarázd el, hogyan lesz a forradalmi felhívásból büféreklám.'
+ ][i];
+});
+choose('section:not(#exit) .quiz',i=>$('#feedback').textContent=['Nézd meg még egyszer a két l betű helyét! A szó szerinti idézet minden szót megőrizne.','Pontosan! Aki felismeri Hamlet kérdését, egy pillanatra a büfében is egy tragédia súlyát érzi.','Melyik ételt nevezi meg a tábla? Egyet sem. Gondolj inkább arra, mekkora döntés előtt áll Hamlet!'][i]);
+word.addEventListener('input',rewrite);
+document.querySelectorAll('#examples button').forEach(b=>b.onclick=()=>{word.value=b.textContent;rewrite()});
+go(0,false);
+</script>
+</body></html>
