@@ -20,6 +20,7 @@
 
 - Az angol nézetben minden szerző, történelmi személy és egyéb személy neve az angolban használatos alakban szerepeljen. A magyar neveknél a keresztnév kerüljön a családnév elé, ékezetekkel. Az összetett családneveket kezeld együtt. Mindkét névalakra lehessen keresni mindkét nyelven. A forrásként közölt eredeti szöveg és az eredeti műcím maradjon hű a forráshoz.
 - A Magyar nyelv Adattárában a kétnyelvű fogalmakat a megadott évfolyam és témakör szerint őrizd meg. A különböző témákban visszatérő címszavak maradjanak a megfelelő helyeken. A témakörök azonosítóit és az Adattár megosztott hivatkozásait frissítéskor tartsd meg.
+- Az Adattár alapértelmezett sorrendje a megadott tananyag sorrendje. Témakörönként először a bal, majd a jobb hasábot töltsd fel fentről lefelé. Ez a keresési találatokra és a választható betűrendre is érvényes. A magyarázatok kinyitásakor ne kerüljenek át címszavak a másik hasábba. Telefonon a két hasáb tartalma egymás alatt, folyamatos listaként jelenjen meg.
 
 ## Leckék és terjedelem
 
