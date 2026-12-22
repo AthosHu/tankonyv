@@ -18,6 +18,9 @@
 - A témakörök római és a leckék arab számozása tantárgyanként minden évfolyam elején újraindul. Egy évfolyamon belül az arab sorszámok folytatódjanak a következő témakörben és szerzőcsoportban is. Az egyes leckék belső alcímei a lecke számához kapcsolódjanak, például a 10. lecke két része 10.1. és 10.2. Az évfolyam nélküli képregénycsoportoknak önálló címlistájuk van. A számozás a teljes adatsorból készüljön, szűrés és nyelvváltás közben is maradjon azonos. A kártyán szerepeljen a benne található leckék számtartománya.
 - A fejezetcímek legyenek rövidek és egyértelműek diákok és tanárok számára is. A Használati útmutató (User guide) gombbal elérhető rövid, kétnyelvű leírást tartsd naprakészen, különösen az első megnyitható leckék hozzáadásakor.
 
+- Az angol nézetben minden szerző, történelmi személy és egyéb személy neve az angolban használatos alakban szerepeljen. A magyar neveknél a keresztnév kerüljön a családnév elé, ékezetekkel. Az összetett családneveket kezeld együtt. Mindkét névalakra lehessen keresni mindkét nyelven. A forrásként közölt eredeti szöveg és az eredeti műcím maradjon hű a forráshoz.
+- A Magyar nyelv Adattárában a kétnyelvű fogalmakat a megadott évfolyam és témakör szerint őrizd meg. A különböző témákban visszatérő címszavak maradjanak a megfelelő helyeken. A témakörök azonosítóit és az Adattár megosztott hivatkozásait frissítéskor tartsd meg.
+
 ## Leckék és terjedelem
 
 - A kész lecke a tartalomtárból új böngészőlapon nyíljon meg (`target="_blank" rel="noopener"`). A lefelé görgethető szöveg rövid, összefüggő magyarázatokat kapcsoljon áttekinthető vázlatpontokhoz. Kerüld a diavetítést. A háttér és az ábrázolás igazodjon a korszakhoz és a témához.
