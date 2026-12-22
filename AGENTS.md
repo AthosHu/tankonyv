@@ -20,6 +20,8 @@
 
 - Az angol nézetben minden szerző, történelmi személy és egyéb személy neve az angolban használatos alakban szerepeljen. A magyar neveknél a keresztnév kerüljön a családnév elé, ékezetekkel. Az összetett családneveket kezeld együtt. Mindkét névalakra lehessen keresni mindkét nyelven. A forrásként közölt eredeti szöveg és az eredeti műcím maradjon hű a forráshoz.
 - A Magyar nyelv Adattárában a kétnyelvű fogalmakat a megadott évfolyam és témakör szerint őrizd meg. A különböző témákban visszatérő címszavak maradjanak a megfelelő helyeken. A témakörök azonosítóit és az Adattár megosztott hivatkozásait frissítéskor tartsd meg.
+- Magyar nézetben a Nyelvi adattárban és a keresési találatokban csak a magyar címszó és a magyar magyarázat jelenjen meg. Angol nézetben az angol címszó mellett a lenyitott magyarázatban a magyar megfelelő is szerepeljen. Mindkét nézetben mindkét nyelv címszavaira lehessen keresni.
+- A Nyelvi atlasz választóoldalának címe `#nyelvi-atlasz`. A két térképet a választóoldalról és a keresőből új lapon, a `./Nyelvi_atlasz.html` állandó címen nyisd meg. Mindig add meg a kiválasztott nyelvet (`?lang=hu` vagy `?lang=en`) és a térkép azonosítóját (`#vilag` vagy `#nyelvjarasok`). A magyar nyelvjárások leírásait a tanár adja meg. Ezeket külön kérés nélkül ne egészítsd ki és ne írd át.
 - Az Adattár alapértelmezett sorrendje a megadott tananyag sorrendje. Témakörönként először a bal, majd a jobb hasábot töltsd fel fentről lefelé. Ez a keresési találatokra és a választható betűrendre is érvényes. A magyarázatok kinyitásakor ne kerüljenek át címszavak a másik hasábba. Telefonon a két hasáb tartalma egymás alatt, folyamatos listaként jelenjen meg.
 
 ## Leckék és terjedelem
