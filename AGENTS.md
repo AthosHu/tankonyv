@@ -29,3 +29,11 @@
 - A kész lecke a tartalomtárból új böngészőlapon nyíljon meg (`target="_blank" rel="noopener"`). A lefelé görgethető szöveg rövid, összefüggő magyarázatokat kapcsoljon áttekinthető vázlatpontokhoz. Kerüld a diavetítést. A háttér és az ábrázolás igazodjon a korszakhoz és a témához.
 - Használj bőségesen képeket, ábrákat és interaktív feladatokat. Ha segíti a megértést, javasolj a konkrét leckéhez kipróbálható minijátékot vagy animációt.
 - Frissítés előtt mérd fel a fájlméreteket és a közzétett webhely várható méretét. Jelezd előre, ha a kérés megközelíti az ingyenes szolgáltatás korlátait vagy jelentősen növelheti a forgalmat. Javasolj kisebb megoldást, például közösen használt, tömörített képeket vagy külön elérhető videót. Az aktuális értékeket a [GitHub Pages korlátai](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) és a [GitHub fájlméretei](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) alapján ellenőrizd.
+
+## Történelmi atlasz
+
+- A nem latin betűs helyneveknél a latin betűs átírás mellett a helyi írásmódot is add meg. A korabeli és a mai névalakot különítsd el.
+- Az ókori városrajzokon a hangulatot idéző házakat és mellékutcákat jelöld szemléltetőnek. Az újabb korok városait az ábrázolt időponthoz tartozó térképek és ellenőrizhető helyadatok alapján rajzold meg. A hiányokat és a bizonytalanságokat jelezd.
+- A városrajz visszalépés gombja a helyszínlista fölé kerüljön. A tanári vaktérképről a szemléltető részletek maradjanak le.
+
+A Magyar rendszerváltozás leckéinek kidolgozásakor az Antall-kormány leckéjében a Boross-kormányt, a Medgyessy- és Gyurcsány-kormányok leckéjében a Bajnai-kormányt is tárgyald. A leckék számozása ettől nem változik.
