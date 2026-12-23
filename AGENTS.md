@@ -1,8 +1,8 @@
 # Az interaktív tankönyv szerkesztési szabályai
 
-- Minden új vagy frissített lecke minden oldalán legyen jól olvasható, görgetés közben is elérhető **Tartalomtár** gomb. Közvetlenül a projekt nyitólapjára vezessen akkor is, ha a tanuló a OneNote-ból érkezett. A gyökérben lévő leckék webes hivatkozása `./`, önálló fájlként megnyitva a cél a [Tartalomtár](https://athoshu.github.io/tankonyv/). Mobilon is ellenőrizd a gomb működését.
+- Minden új vagy frissített lecke minden oldalán legyen jól olvasható, görgetés közben is elérhető **Tankönyv** gomb. Közvetlenül a projekt nyitólapjára vezessen akkor is, ha a tanuló a OneNote-ból érkezett. A gyökérben lévő leckék webes hivatkozása `./`, önálló fájlként megnyitva a cél a [Tankönyv](https://athoshu.github.io/tankonyv/). Mobilon is ellenőrizd a gomb működését.
 - A leckék és a tartalomtár illusztrációi az adott kor és kultúra jellemző ábrázolásmódját kövessék. Több korszak esetén az egyes példákhoz külön válassz stílust. A mai rekonstrukciókat különböztesd meg az eredeti forrásoktól.
-- Új anyag v1-gyel indul. Módosításkor a következő egész verziószám kerüljön a fájlnévbe, a felületre és az esetleges ZIP nevébe. A korábbi változatokat őrizd meg. A tartalomtár és a megosztott hivatkozások a verziószám nélküli, mindenkori legfrissebb kiadást megnyitó címre mutassanak. A tartalomtár frissítésekor az `index.html` hivatkozását is igazítsd az új kiadáshoz.
+- Új anyag v1-gyel indul. Módosításkor a következő egész verziószám kerüljön a fájlnévbe, a felületre és az esetleges ZIP nevébe. A korábbi változatokat őrizd meg. A Tankönyv és a megosztott hivatkozások a verziószám nélküli, mindenkori legfrissebb kiadást megnyitó címre mutassanak. A tartalomtár frissítésekor az `index.html` hivatkozását is igazítsd az új kiadáshoz.
 - Minden interaktív HTML-felületen szerepeljen diszkréten, a jobb alsó sarokban a következő vízjel pontosan ebben a formában.
 
   Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.
@@ -11,6 +11,8 @@
 - Őrizd meg a már megosztott hivatkozásokban szereplő témakör-azonosítókat. A mintacím helyét a kész leckének szánt, verziófüggetlen link vegye át.
 
 ## Két nyelv és navigáció
+
+- A Tankönyv nyitólapján a négy illusztrált tantárgyi csempe jelenjen meg. A tantárgy kiválasztása után a felső fülekkel lehessen váltani. A tantárgyakhoz ne tegyél külön visszagombot. A közvetlen hivatkozások hagyják ki a kezdőlapot.
 
 - Minden új vagy frissített anyag magyarul és angolul is használható legyen. A fejlécben egyetlen, kis zászlóikonnal és HU vagy EN felirattal ellátott gomb váltson nyelvet. A gomb a célnyelvet jelezze. Nyelvváltáskor maradjon meg az aktuális témakör, keresés, illetve feladatállapot. A felület, szöveg, ábrafeliratok és feladatok is legyenek kétnyelvűek. Az eredetiben tanulandó szövegeket őrizd meg. Az angol címek mellett a magyar műcím is legyen azonosítható.
 - A nyelvet a `tar-lang` helyi beállítás őrizze meg, az explicit `?lang=en` vagy `?lang=hu` hivatkozás élvezzen elsőbbséget. A leckére és a tartalomtárra mutató link a kiválasztott nyelven nyíljon meg. Mindkét nyelven, telefonon és asztali böngészőben is próbáld ki.
