@@ -39,3 +39,9 @@
 - A városrajz visszalépés gombja a helyszínlista fölé kerüljön. A tanári vaktérképről a szemléltető részletek maradjanak le.
 
 A Magyar rendszerváltozás leckéinek kidolgozásakor az Antall-kormány leckéjében a Boross-kormányt, a Medgyessy- és Gyurcsány-kormányok leckéjében a Bajnai-kormányt is tárgyald. A leckék számozása ettől nem változik.
+
+## Olvasási beállítások és képregényelemzések
+
+- A hosszabb magyar és angol folyószövegek alapértelmezésben sorkizártak, az utolsó soruk balra zárt. Címeket, rövid feliratokat, verssorokat, gombokat és felsorolásokat ne nyújts szét. Az Aa gombbal választható balra zárást tartsd meg, az olvasó beállítása mindig élvezzen elsőbbséget.
+- A Tankönyvben és a hosszabb leckékben tartsd meg az Aa olvasási beállításokat. A gyengénlátó mód és a szellős szöveg gyorsbeállítás, a méret, az Atkinson Hyperlegible betűtípus, az erős kontraszt, a térköz és az igazítás külön is változtatható. A kiválasztott beállításokat a böngészőben a tankonyv-reading-1 kulccsal tárold. A szöveg és a háttér színét együtt add meg. Ellenőrizd a tördelést telefonon, 200%-os betűmérettel is.
+- Az elemzések az olvasás után készülnek. A befejezést és az értelmezéseket ne rejtsd spoilerzár mögé. A lecke nyíljon meg közvetlenül a Képregények fül Elemzések listájából, a kiadón belül és a keresőből is. A képelemzéshez szükséges részleteket azonosítható forrással és alkotói adatokkal közöld. A jelöléseket mindig a ténylegesen megjelenő képhez igazítsd, és ellenőrizd őket nagyításban is.
