@@ -360,7 +360,7 @@ function landing(){
  `<div class="toc works">${card('pal',2,t('Molnár Ferenc · Pest, 1889','Ferenc Molnár · Pest, 1889'))}${card('pokol',3,t('Dante Alighieri · Az Isteni színjáték első része','Dante Alighieri · Part one of the Divine Comedy'))}${card('odusszeia',4,t('Homérosz · Odüsszeusz bolyongásai','Homer · The wanderings of Odysseus'),true)}${card('candide',5,t('Voltaire · Candide utazásai','Voltaire · The journeys of Candide'),true)}</div>`;
 }
 function drawHead(){
- const toggle=k=>op('layer:'+k,`<i class="${{birth:'dot',death:'dot red',historic:'line',post:'line after'}[k]}"></i>${tx(shapes[k])}`,'btn',`aria-pressed="${layer[k]}"`);
+ const toggle=k=>op('layer:'+k,`<i class="${({birth:'dot',death:'dot red',historic:'line',post:'line after'})[k]}"></i>${tx(shapes[k])}`,'btn',`aria-pressed="${layer[k]}"`);
  let caption='';
  if(mode==='magyar')caption=Object.keys(layer).map(toggle).join('');
  if(mode==='radnoti')caption=['walk','rail','unknown'].map(k=>`<span class="routekey"><i class="line ${k}"></i>${tx(ways[k])}</span>`).join('');
