@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="72 62 302 403" width="302" height="403"><title>TARS</title><defs>
+ <linearGradient id="metal" x1="0" x2=".42" y1="0" y2="1"><stop stop-color="#ecedde"/><stop offset=".18" stop-color="#90a5a9"/><stop offset=".33" stop-color="#506671"/><stop offset=".68" stop-color="#39515c"/><stop offset="1" stop-color="#172e39"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#476575"/><stop offset=".4" stop-color="#152e3b"/><stop offset=".88" stop-color="#08161e"/><stop offset="1" stop-color="#2b464c"/></linearGradient>
+
+ <pattern id="brushed" width="30" height="11" patternUnits="userSpaceOnUse"><path d="M0 2H30M0 4H30M0 9H30" stroke="#e1dfc7" stroke-width=".9" opacity=".17"/><path d="M0 3H30M0 8H30" stroke="#0f2432" stroke-width=".54"/></pattern>
+ <g id="block" stroke="#071a21" stroke-width="2.6" stroke-linejoin="round">
+  <path d="M0 0L42 -19H102L60 0Z" fill="#c6d1c9"/>
+  <path d="M60 0L102 -19V334L60 353Z" fill="url(#side)"/>
+  <path d="M0 0H60V353H0Z" fill="url(#metal)"/>
+  <path d="M0 0H60V353H0Z" fill="url(#brushed)" stroke="none"/>
+  <path d="M2 350V2H58L99 -16M4 35H16M56 2V351M60 2V351" fill="none" stroke="#d7e3d8" stroke-width="1.4" opacity=".75"/>
+  <path d="M4 5H55M4 14H55M4 345H55M4 340H55M10 336V320M5 336V320M49 10H52M47 10H50" stroke="#0e2931" stroke-width="1.6"/>
+  <path d="M60 176L101 158M60 72L101 54M60 287L101 269" fill="none" stroke-width="1.5"/>
+  <ellipse cx="81" cy="167" rx="14" ry="15" fill="#16292f" stroke="#607780" stroke-width="1.6"/><ellipse cx="81" cy="167" rx="6" ry="7" fill="#49646e"/>
+ </g>
+</defs>
+ <g transform="translate(78 87) skewY(4)">
+
+  <use xlink:href="#block" y="2"/>
+  <use xlink:href="#block" x="62"/>
+  <use xlink:href="#block" x="124"/>
+  <use xlink:href="#block" x="186" y="-2"/>
+  <path d="M69 64H179V101H69Z" fill="#061820" stroke="#d5dacd" stroke-width="1.8"/>
+  <path d="M75 71H108M87 76H114M75 81H95M152 95V85M157 95V82M162 95V87M167 95V77M172 95V80" stroke="#91d9d3" stroke-width="2.5"/>
+  <path d="M76 94H82M86 94H100M134 71H148M151 71H174" stroke="#ffc366" stroke-width="3"/>
+
+ </g>
+</svg>
