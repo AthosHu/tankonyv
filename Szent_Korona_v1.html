@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>A Szent Korona · v1</title>
+<style>
+:root{--ink:#163e3c;--green:#21675f;--gold:#ab7630;--soft:#667671;--line:#dfded0;--white:#fffdf6;--serif:Georgia,'Times New Roman',serif;color:var(--ink);font:16px Arial,Helvetica,sans-serif;background:#f7f4e9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 10%,#fffdf7,transparent 90%);min-height:100vh}
+button,a,select{color:inherit;font:inherit;touch-action:manipulation;cursor:pointer}
+a{color:var(--green)}button{border:0;background:none;padding:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #c18629;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:normal;text-wrap:balance}
+.wrap{width:min(94%,1500px);margin:auto}
+header{background:#fffcf5f7;box-shadow:0 1px 0 #20382f19;position:sticky;top:0;z-index:11}
+header .wrap,.tools,.brand,.btn,.book,.lang,.box,.pager,.title,.meta,.mid,.foot,.views,.row,.introLink,.tag{display:flex;align-items:center}
+header .wrap{height:70px;justify-content:space-between}
+.brand{gap:12px}
+.brand>span:first-child{width:40px;height:44px;background:var(--ink);border-radius:13px 13px 6px 13px;transform:rotate(-4deg);display:grid;place-items:center}
+.brand svg{height:36px;width:36px;stroke:#f5d47c;stroke-width:2}
+.brand b{font:bold 28px/1 var(--serif);letter-spacing:-.9px}
+.brand b i{font-style:normal;color:var(--gold)}
+.brand small,.cap,.kicker{display:block;font:700 11px/1.35 Arial,sans-serif;letter-spacing:1.65px;text-transform:uppercase}
+.brand small{font-size:9px;margin-top:3px}
+.ver{padding:3px 6px;border:1px solid #dadccf;color:#5a706b;border-radius:6px;align-self:flex-start;font:bold 11px/1 Arial;margin-top:3px}
+.tools{gap:9px}
+.btn,.book,.lang,.box,.views{min-height:39px;background:#fffdf6eb;border:1px solid #d5dacd;justify-content:center;gap:8px;border-radius:10px;font-size:14px;font-weight:600;transition:background .15s,box-shadow .15s}
+.btn,.book,.lang{padding:8px 13px;text-decoration:none;color:var(--ink)}
+.lang svg{width:22px;height:15px;stroke:none;border-radius:2px;box-shadow:0 0 0 1px #0001}
+.box{width:40px}
+
+body{background:radial-gradient(ellipse at 50% 20%,#fffef9,#f8f6ec 85%);--a:#904721;--b:#1b625d;--ln:#dbd9cc}
+button,a{-webkit-tap-highlight-color:transparent}
+header .wrap{height:62px}header{box-shadow:0 1px 0 #20382f19}
+.brand,.btn,.book,.lang,.tools{gap:0}
+.brand>span:first-child{margin-right:11px;width:37px;height:40px}
+.brand b{font-size:26px}.brand small{font-size:9px}
+.ver{margin-left:10px}
+.btn svg,.book svg,.lang svg,.tools .btn svg,#info svg,#hint svg{margin-right:7px}
+.tools>*+*{margin-left:8px}
+.btn,.book,.lang,.box{min-height:37px}
+.book{background:#fffcf4}
+.btn:hover,.book:hover,.lang:hover,.box:hover,#topics button:hover,.choice:hover:not(:disabled),#reveal:hover{background:#e8efe7}
+.btn[aria-pressed=true],#topics button[aria-pressed=true],.primary,.primary:hover{color:#fffdf6;background:var(--ink);border-color:var(--ink)}
+#quiz{background:#f9f2d9;border:1px solid #e1cc91;color:#744719;white-space:nowrap;min-height:38px}
+#quiz:hover,#quiz[aria-pressed=true]{background:#85511f;border-color:#85511f;color:white}
+main.wrap{padding:0 0 31px;max-width:1530px}
+.lane,.command,.who,.footline,.sheet .row,.grade,.after,.answerbar{display:flex;align-items:center;justify-content:space-between}
+.lane{padding:14px 0;border-bottom:1px solid var(--ln)}
+#topics,#toggles{display:flex;align-items:center}
+#topics button{display:flex;align-items:center;justify-content:center;min-height:38px;font:600 14px/1.26 Arial,sans-serif;padding:6px clamp(8px,1vw,17px);border-radius:11px;white-space:nowrap;color:#405751}
+#topics button:first-child svg{margin-right:7px}
+#topics button+button{margin-left:4px}
+#topics button span,.note .num{display:inline-grid;place-items:center;min-width:21px;height:21px;border-radius:20px;margin-right:7px;background:#e6ebe2;color:#24504b;font-size:12px}
+#topics button[aria-pressed=true] span{background:#fcf8df;color:var(--ink)}
+.command{padding:14px 0 15px;min-height:65px}
+h1{font-size:clamp(21px,1.97vw,33px);letter-spacing:-.7px;line-height:1.16}
+#toggles{margin-left:12px}
+#toggles .btn{min-height:34px;padding:7px 10px;white-space:nowrap;border-radius:9px;font-size:13px;font-weight:600}
+#toggles svg{width:17px;height:17px}
+#toggles button+button{margin-left:7px}
+#toggles button[aria-pressed=true],#timeline[aria-pressed=true]{background:#e2eee6;color:#184d45;border-color:#b4ccc0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{min-width:0;background:#fffdf6;border:1px solid var(--ln);border-radius:21px;box-shadow:0 7px 22px #3c443508;overflow:hidden;display:flex;flex-direction:column}
+.brick{--accent:#934525;--pale:#f4e3d3;--grid:#855b3b0a;--paper:#f0e2d0;--bright:#fff9ee;--ring:#b587581d}
+.azure{--accent:#19615e;--pale:#dcece7;--grid:#275a6209;--paper:#dce8e7;--bright:#fcfbef;--ring:#6d95921d}
+.who{padding:15px 21px 13px;background:#fffdf7;position:relative;min-height:84px;border-bottom:1px solid var(--ln)}
+.who h2{font-size:clamp(24px,2.38vw,38px);letter-spacing:-1.1px;line-height:1.05}
+.cap{color:var(--accent);font-size:11px;margin-bottom:4px;display:flex;align-items:center}
+.cap svg{height:18px;width:18px;margin-right:6px;stroke-width:2.5}
+.date{font-size:14px;text-align:right;color:#5a645f;line-height:1.5;margin-left:10px}
+.date strong{display:block;color:var(--accent);font-size:15px}.date svg{width:15px;height:15px;margin-right:3px;vertical-align:-2px}
+.stage{height:clamp(331px,calc(100vh - 436px),52vw);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(0deg,var(--grid) 1px,transparent 1px),radial-gradient(ellipse at 50% 42%,var(--bright) 0%,var(--bright) 20%,var(--paper) 125%);background-size:35px 35px,35px 35px,auto}
+.stage:before{content:'';position:absolute;top:50%;left:50%;height:min(98%,38vw);width:min(38vw,calc(100vh - 440px));transform:translate(-50%,-50%);border:4px double var(--ring);border-radius:50%;z-index:-1}
+.stage:after{content:'';position:absolute;width:72%;height:28%;border-radius:50%;background:radial-gradient(ellipse,#61472f22 0%,transparent 69%);bottom:4%;left:13%;z-index:-1}
+.duo.detail .stage:after,.duo.real .stage:after,.duo.detail .stage:before{display:none}
+canvas{display:block;width:100%;height:100%;outline-offset:-3px!important;cursor:grab;touch-action:none;user-select:none}canvas.drag{cursor:grabbing}
+.expand,.zoom{position:absolute;top:12px;right:12px}
+.expand{width:33px;min-height:33px}
+.zoom{top:50%;transform:translateY(-50%)}
+.zoom button,.expand{box-shadow:0 2px 6px #44381c09;color:#284e47}
+.zoom button{width:33px;min-height:34px}
+.zoom .box:first-child{border-radius:10px 10px 0 0}
+.zoom .box:nth-child(2){border-radius:0 0 10px 10px;border-top:0}
+.zoom .box:last-child{margin-top:7px}
+.zoom svg,.expand svg{width:18px;height:18px}
+.note{flex:1;padding:15px 21px 17px;border-top:1px solid var(--ln);font-size:clamp(14.5px,1.13vw,18px);line-height:1.48;color:#38514e}
+.note h3{margin-bottom:5px;font-size:clamp(21px,1.54vw,26px);color:var(--accent);letter-spacing:-.4px}
+.note b{color:#213f3c}.note h3:before{content:"";display:inline-block;width:7px;height:7px;transform:rotate(45deg);background:var(--accent);margin:0 10px 4px 1px}
+.real .stage{height:clamp(270px,calc(100vh - 483px),36vw)}
+.duo.solo{grid-template-columns:minmax(0,1fr);max-width:1200px;margin:auto}
+.solo .stage{height:clamp(380px,calc(100vh - 389px),72vw)}
+.ruler{position:absolute;bottom:15px;left:15px;font-weight:bold;font-size:12px;border:solid currentColor;border-width:0 1px 2px;text-align:center;background:#fffcf3c9;color:var(--accent);pointer-events:none}
+.load{position:absolute;top:49%;left:25%;width:50%;text-align:center}
+.footline{padding:14px 3px 4px;font-size:12px;color:#516b65;text-align:center}
+#info{font-size:13px}#info:hover{text-decoration:underline}
+#info svg,#hint svg{height:17px;width:17px}
+#copyright{position:fixed;bottom:0;right:0;font:10px/1.45 Arial,sans-serif;color:#63706a;background:#faf9f0e8;padding:1px 10px;border-radius:5px 0 0 0;z-index:10;pointer-events:none}
+.dot{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff9e8;background:var(--accent);box-shadow:0 0 0 .8px var(--accent),0 3px 10px #33250a42;color:#fff;font:bold 14px/1 Arial}
+.dot:hover,.dot:focus-visible{background:#fffbef;color:var(--accent);z-index:3}
+.dot:before{content:'';position:absolute;width:var(--len);height:1.4px;transform:rotate(var(--angle)) translateX(14px);transform-origin:0 50%;background:var(--accent);left:50%;top:calc(50% - .7px);box-shadow:0 0 0 .6px #fff3da;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;background:var(--accent);border:1.6px solid #fff7da;box-shadow:0 0 0 .5px var(--accent);border-radius:100%;pointer-events:none}
+#time{margin-top:14px;background:#fffdf6;border:1px solid var(--ln);padding:16px 3%;border-radius:17px}
+.dates{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#5c7067;position:relative;z-index:1}
+.years{margin:0 14px 10px;position:relative;background:repeating-linear-gradient(90deg,#d9d3be96,#d9d3be96 1px,transparent 1px,transparent calc(100% / 6));border-right:1px solid #d9d3be96;border-top:1px solid #d6cebb;padding:6px 0 9px}
+.years button{font-size:13px;background:var(--a);color:white;display:block;width:48%;min-height:30px;border-radius:9px;font-weight:bold}
+.years button+button{background:var(--b);margin:5px 0 0 25%;width:58%}
+.years b{margin-left:9px;font-size:12px;font-weight:normal}
+#time p{font-size:14px;line-height:1.4}
+#under:not(:empty){border-radius:16px;background:#fffdf6;padding:14px 20px;margin:12px 0 0;border:1px solid var(--ln)}
+.midtext{text-align:center;font-size:15px;color:#3c5851;line-height:1.45}
+.answerbar,.grade,.after{font-size:15px}
+.task{font-weight:bold;font-size:14px;color:#94481d;text-transform:uppercase;letter-spacing:1.4px}
+.choice{padding:10px 19px;border:1px solid #c5cdc5;border-radius:11px;font-weight:600;color:var(--ink);margin-left:8px}
+.choice.ok,.choice.bad{opacity:1}.ok{color:#0a5b43;background:#d9efe3;border-color:#9bbcac}.bad{color:#852e16;background:#f8e6d9;border-color:#c09378}
+.after{margin-top:14px;line-height:1.4}.after .btn{white-space:nowrap;margin-left:18px}.after b{display:block}.after .btn svg{margin:0 0 0 6px}
+.sheet{position:fixed;left:0;top:0;width:100%;height:100%;z-index:20;background:#143a38a6;display:grid;place-items:center;padding:14px}
+#about{background:#fffdf5;width:min(710px,100%);max-height:90vh;overflow:auto;padding:0 28px 28px;border-radius:20px;color:#304d47;line-height:1.47;box-shadow:0 15px 60px #102e335c}
+#about .row{position:sticky;top:0;margin:0 0 10px;background:#fffdf5;border-bottom:1px solid var(--ln);padding:20px 0 14px}
+#about h3{font-size:22px;margin-top:18px;color:var(--a)}
+#about p{margin:8px 0}
+#about ul{padding-left:17px;font-size:14px}
+#about .btn{display:inline-flex;margin:5px 5px 0 0}
+@media(min-height:1030px){.stage{height:min(56vh,40vw)}}
+@media(max-width:1140px){#topics button{font-size:13px;padding:6px 8px}#topics button+button{margin-left:2px}.wrap{width:96%}.who,.note{padding:13px 15px}.date,.date strong{font-size:13px}.duo{gap:12px}#toggles .btn{font-size:12px;padding:7px}.lane{padding:10px 0}.command{padding:11px 0;min-height:58px}.stage{max-height:43vw}.footline span:last-child{display:none}}
+@media(max-width:955px){.lane{display:block;position:relative}#topics{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#topics button{margin:0!important}#quiz{position:absolute;bottom:10px;right:0;width:24%;font-size:13px}.command{flex-direction:column;text-align:center}#toggles{margin:10px 0 0}#toggles .btn{font-size:13px}.date{font-size:12px;margin:0}.date strong{font-size:13px}.who h2{font-size:23px}.cap{font-size:10px;letter-spacing:1.3px}.stage{height:37vw}.note,.who{padding:13px}.dot{width:25px;height:25px;font-size:12px}.expand,.zoom{right:7px}.expand{top:7px}.zoom .box,.expand{width:30px;min-height:31px}.who{min-height:94px}.who h2{letter-spacing:-.6px}.zoom button{background:#fffdf6c9}.note{font-size:14px}.choice{padding:10px}.answerbar,.after{flex-wrap:wrap;justify-content:center}.answerbar>div+div{margin-top:5px}}
+@media(max-width:740px){
+ header .wrap{height:53px}.tools>*+*{margin-left:5px}.brand>span:first-child{display:none}.brand b{font-size:21px}.brand small{font-size:8px}.ver{font-size:10px;margin-left:4px;padding:2px 4px}
+ .tools .btn,.book,.lang,.tools .box{font-size:12px;min-height:34px;padding:6px 8px;border-radius:8px}.tools .box{width:34px}.tools svg{width:18px;height:18px}.book svg,.lang svg{margin-right:4px}#timeline{width:35px}#timeline svg{margin:0}#timeline span{display:none}
+ .lane{padding:8px 0}.duo{gap:8px}.who{display:block;padding:11px 10px 9px;min-height:0}.who h2{font-size:21px}.date{text-align:left;margin-top:4px;font-size:11.5px}.date strong{display:inline;font-size:11.5px}.date strong:after{content:' · '}.date svg{display:none}
+ #topics button,#quiz{padding:4px 1px;font-size:12px;min-height:34px}#quiz{bottom:8px}#topics button span{min-width:16px;height:16px;font-size:10px;margin-right:3px}
+ #quiz svg,#topics button:first-child svg{width:16px;margin-right:4px}.footline{display:block}.footline #hint{display:block;padding:10px 0 0}
+ .cap{font-size:9.5px;letter-spacing:.8px}.cap svg{width:14px;height:14px;margin-right:4px}#under:not(:empty){padding:12px}
+ .note{padding:11px;font-size:13px;line-height:1.44}.note h3{font-size:17px}.note h3:before{display:none}.stage,.real .stage{height:42vw;min-height:0}.zoom{top:auto;bottom:6px;right:7px;transform:none;display:flex}.expand{top:6px}.zoom .box,.expand{min-height:28px;width:28px}.zoom .box:first-child,.zoom .box:nth-child(2),.zoom .box:last-child{border-radius:7px;border:1px solid #ccc9b8;margin:0 0 0 3px}
+ .zoom svg,.expand svg{width:15px;height:15px}
+ .ruler{left:6px;top:9px;bottom:auto;font-size:10px}
+ .solo .stage{max-height:none;min-height:0;height:85vw}.stage:before{width:80%;height:80%}.solo .stage:before{width:73%}
+ .command{padding:8px 0 10px}h1{font-size:20px;letter-spacing:-.35px}#toggles{margin-top:8px}#toggles .btn{font-size:12px;min-height:32px;padding:6px 9px}
+ .choice{margin:4px 3px 0;font-size:14px;padding:9px}.answerbar{text-align:center;display:block}
+ #time{padding:11px 2%}.years button{font-size:11px;padding:6px}.years b{display:block;font-size:10px;margin-left:0}.dates{font-size:10px}#time p{font-size:13px}.midtext{font-size:14px}
+ .after{font-size:14px}.after .btn{margin:12px 0 0}.after div{width:100%}#about{padding:0 16px 16px;font-size:14px}#about h2{font-size:22px}#about .row{padding:14px 0 10px}
+}
+@media(max-width:560px){
+ .wrap{width:96%}.tools .book svg{display:none}.brand b{font-size:19px}.ver{padding:2px 3px;font-size:9px}
+ .who{min-height:101px;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;padding:10px}
+ .who h2{font-size:20px;line-height:1.03}.cap{font-size:9px}.date{margin-top:auto;padding-top:5px}.date,.date strong{font-size:11px}
+ article{border-radius:14px}.stage,.real .stage{height:54vw;max-height:none}.solo .stage{height:89vw}.note{padding:10px}.note h3{font-size:17px}
+ .solo .who{min-height:0}.stage:before{height:66%;width:80%}
+ #topics button,#quiz{font-size:11.5px;white-space:normal;line-height:1.2}.lane #topics button span{display:none}#topics button:first-child svg,#quiz svg{display:none}
+ #toggles .btn{font-size:11px;padding:6px}.command #toggles button+button{margin-left:4px}#toggles svg{margin-right:4px;width:15px;height:15px}
+ .footline{font-size:11px;padding-left:4px;padding-right:4px}#copyright{font-size:8.5px}
+ .note{font-size:13px;overflow-wrap:anywhere;hyphens:auto}.hint{display:none}
+ .task{font-size:12px}.choice{font-size:12px;padding:9px 8px}
+}
+@media(max-width:380px){header .wrap{width:98%}.brand b{font-size:16px}.brand small{font-size:7px}.lang svg{width:17px}.tools>*+*{margin-left:3px}.tools .btn,.tools .box,.book,.lang{padding:6px;font-size:11px}.tools .box,#timeline{width:29px}#toggles .btn{font-size:10.5px;padding:6px 5px}.who{min-height:106px}.who h2{font-size:18px}.cap{font-size:8.5px}.date{font-size:11px}.note{padding:8px;font-size:12.5px}.note h3{font-size:16px}#topics button,#quiz{font-size:11px}}
+
+.ruler{white-space:nowrap;line-height:1.55}
+@media(min-width:956px) and (max-height:1029px){
+.duo:not(.solo):not(.real) .stage{height:clamp(308px,calc(100vh - 469px),50vw)}
+.duo:not(.solo):not(.real) .stage:before{width:min(38vw,calc(100vh - 460px));height:98%}
+.duo:not(.solo).real .stage{height:clamp(265px,calc(100vh - 497px),36vw)}
+}
+@media(max-width:740px){.ruler{height:17px}.who{min-height:91px}.cap{letter-spacing:.7px}}
+@media(max-width:560px){.who{min-height:105px}html[lang="en"] .who{min-height:109px}.solo .who{min-height:0}}
+@media(max-width:380px){html[lang="en"] .who{min-height:118px}.solo .who{min-height:0}.date strong{display:block}.date strong:after{content:''}}
+.note .roundArc,.note .pointArc{font-weight:bold;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+.note .roundArc{color:#075c85}.note .pointArc{color:#a53611}
+@media(max-width:355px){#toggles .btn svg{display:none}.who,html[lang="en"] .who{min-height:119px}.solo .who,html[lang="en"] .solo .who{min-height:0}#toggles .btn{font-size:11px}}
+
+
+:root{--ink:#4c2323;--green:#713634;--a:#913d29;--gold:#ab7227}
+header .wrap{height:65px}.brand>span:first-child{background:#622333}.brand>span svg{width:29px;height:29px}.opening{padding:21px 0;display:flex;align-items:center;justify-content:space-between}
+.opening h1{font-size:clamp(35px,3.8vw,60px);letter-spacing:-1.6px}.opening .cap{color:#87542b}
+main.wrap{max-width:1390px}
+.relic{display:grid;grid-template-columns:55% 45%;border:1px solid #d5c8ae;border-radius:22px;overflow:hidden;background:#fffcf3;box-shadow:0 6px 25px #59271f0e}
+#object{display:flex;flex-direction:column;background:#2c111b}
+#field{isolation:isolate;position:relative;min-height:510px;height:calc(100vh - 295px);max-height:750px;flex:1;background:repeating-radial-gradient(circle at center,transparent 0,transparent 58px,#e6a84c12 59px,transparent 60px),radial-gradient(ellipse at 50% 40%,#793948,#3a1424 65%,#230f1b);overflow:hidden}
+#field:before{content:'';position:absolute;left:6%;top:6%;right:6%;bottom:6%;z-index:-1;border:1px solid #e8ba6e24;outline:4px double #e7ae4c35;outline-offset:8px;border-radius:50%}
+canvas{position:absolute;top:0;left:0}
+#split{position:absolute;top:14px;left:14px;font-size:13px;border:1px solid #f4cd8259;background:#33121cdd;color:#ffdd97;min-height:35px}
+#split[aria-pressed=true]{color:#522324;background:#ffdc95}
+.tip{text-align:center;background:#350e1b;color:#f6dfa6;font-size:13px;padding:12px}
+.notes{padding:clamp(18px,2.4vw,36px);align-self:center;color:#47252b}
+#stages{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#stages button{padding:10px 6px;font-size:14px;background:#f8edd9;border:1px solid #e2d4b8;border-radius:9px;color:#693428;font-weight:bold;min-height:42px}
+#stages button[aria-pressed=true]{background:#602337;color:#fff4d8;border-color:#602337}
+#reading{padding-top:22px;line-height:1.55;font-size:17px}
+#reading .cap{color:#965624;display:block;font:600 11px/1.5 Arial}
+#reading h2{font-size:clamp(25px,2.15vw,36px);line-height:1.09;margin:5px 0 11px}
+#reading p{margin:8px 0}
+#reading p:last-child{padding-left:13px;border-left:3px solid #cc9b42;color:#644430;font-size:15px}
+#task{padding-top:17px;border-top:1px solid #ead8b4;margin-top:19px;font-size:16px;line-height:1.4}
+#task button{margin:8px 7px 0 0;padding:8px 13px;border-radius:8px;border:1px solid #bba67e;font-weight:bold;font-size:14px}
+#task p{margin:8px 0;font-size:14px}
+#sources{font-size:15px;line-height:1.55;max-width:900px;margin:12px 0}
+#srcs{padding:10px 0}#srcs p{margin-bottom:10px}
+#sources summary{cursor:pointer;color:#754112}
+#copyright{color:#714c47}
+@media(max-width:970px){.relic{grid-template-columns:50% 50%}#field{min-height:466px}.tip{font-size:12px}.notes{padding:16px}#reading{font-size:16px}.opening{padding:14px 0}}
+@media(max-width:760px){.relic{display:block}#field{height:clamp(327px,93vw,470px);min-height:0;flex:auto}#split{font-size:11px;top:7px;left:7px;min-height:30px;padding:6px 8px}#split svg{display:none}.opening{align-items:flex-start}.opening h1{font-size:31px}.opening .cap{font-size:9px}.opening .btn{font-size:12px;white-space:nowrap;min-height:32px;padding:6px 8px}#stages button{min-height:38px;font-size:13px}#reading{padding-top:14px}header .wrap{height:53px}.tools .btn{font-size:11px}.tip{font-size:11px;padding:9px}.notes{padding:15px}.footline span:last-child{display:block;padding:9px 0}}
+
+
+
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><div class="brand"><span><svg viewBox="0 0 40 40"><path d="M10 7h20M10 33h20M13 8c0 8 3 8 7 12-4 4-7 4-7 12M27 8c0 8-3 8-7 12 4 4 7 4 7 12"/><path d="m14 30 6-6 6 6Z" fill="#f5d47c"/></svg></span>
+<div><b id="brandName">Időutazó<i>.</i></b><small id="sub">Építészet</small></div><span class="ver">v1</span></div>
+<nav class="tools"><a class="book" target="_top" id="book" href="https://athoshu.github.io/tankonyv/?lang=hu"></a><button class="lang" id="lang"></button><button class="box" id="help"></button></nav>
+</div></header>
+<main class="wrap">
+<div class="opening"><div><p class="cap" id="cap"></p><h1 id="h"></h1></div><a id="lesson" class="btn" target="_top"></a></div>
+<section class="relic">
+<div id="object">
+<div id="field"><canvas id="cv" tabindex="0"></canvas>
+<div class="zoom"><button class="box" id="plus"></button><button class="box" id="minus"></button><button class="box" id="reset"></button></div>
+<button id="split" class="btn"></button></div>
+<div class="tip" id="tip"></div></div>
+<div class="notes">
+<div id="stages"></div><div id="reading" aria-live="polite"></div>
+<div id="task"></div></div>
+</section>
+<div class="footline"><button id="info"></button><span id="kind"></span></div>
+<details id="sources"><summary id="sTitle"></summary><div id="srcs"></div></details>
+</main><div id="copyright">Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.</div>
+
+
+<script>
+"use strict";
+// Coordinates are in approximate metres. The west façade faces +Z.
+const PI=Math.PI,TAU=PI*2, sin=Math.sin,cos=Math.cos,clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+const stone=0xe6d4b8,face=0xf3e3c9,light=0xffefd2,cream=0xefe0c5,trim=0xc6b397,shade=0x988369,shadow=0x635951,dark=0x353544,
+ slate=0x587189,cap=0x849ca9,metal=0x40576b,edge=0xa9bbc0,wood=0x644337,gold=0xd9a044,copper=0x509084;
+function makeModel(canvas,key,mode=0){
+const isJak=key==="jak";
+let data=new Float32Array(12*135000),pointer=0,origin=[0,0,0],ca=1,sa=0,tier=0,part=0;
+function at(x,y,z,angle,fn){
+ const o=origin,u=ca,v=sa;
+ origin=world(x,y,z);ca=cos(angle)*u-sin(angle)*v;sa=sin(angle)*u+cos(angle)*v; fn();origin=o;ca=u;sa=v;
+}
+function world(x,y,z){return [origin[0]+x*ca+z*sa,origin[1]+y,origin[2]-x*sa+z*ca]}
+function tri(a,b,c,k){
+ let d=data,i=pointer;
+ for(const p of [a,b,c]){d[i++]=origin[0]+p[0]*ca+p[2]*sa;d[i++]=origin[1]+p[1];d[i++]=origin[2]-p[0]*sa+p[2]*ca}
+ d[i++]=k;d[i++]=tier;d[i++]=part;pointer=i;
+}
+function quad(a,b,c,d,k){tri(a,b,c,k);tri(a,c,d,k)}
+function fine(f){let o=tier;tier=1;f();tier=o}
+function detail(n,f){let o=part;part=n;f();part=o}
+function flat(x,y,z,w,h,k){quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],k)}
+function solid(a,b,k,base=true){
+ let n=a.length;
+ for(let i=0;i<n;i++){let j=(i+1)%n;quad(a[i],a[j],b[j],b[i],k)}
+ for(let i=2;i<n;i++){tri(b[0],b[i-1],b[i],k);if(base)tri(a[0],a[i-1],a[i],k)}
+}
+function box(x,y,z,w,h,d,k=stone,bevel=0){
+ const corners=(X,Y,Z)=>[[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
+ solid(corners(w/2,y,d/2),corners(w/2-bevel,y+h,d/2-bevel),k);
+}
+function cone(x,y,z,r,h,R,n=8,k=stone,ang=PI/n){
+ let a=[],b=[];
+ for(let i=0;i<n;i++){
+ let u=sin(TAU*i/n+ang),v=cos(TAU*i/n+ang);
+ a.push([x+r*u,y,z+r*v]);b.push([x+R*u,y+h,z+R*v]);}
+ solid(a,b,k,false)
+}
+function beam(a,b,w,k,depth=w){
+ let dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz);if(len<.0001)return;
+ dx/=len;dy/=len;dz/=len;let f=Math.hypot(dx,dy),u=f?-dy/f:1,v=f?dx/f:0;
+ let corners=(p)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[p[0]+(i*w*u-j*depth*v*dz)/2,p[1]+(i*w*v+j*depth*u*dz)/2,p[2]+j*depth*f/2]);
+ solid(corners(a),corners(b),k,false)
+}
+function stick(x,y,z,X,Y,w,k){let u=y-Y,v=X-x,a=.5*w/Math.hypot(u,v);u*=a;v*=a;quad([x+u,y+v,z],[X+u,Y+v,z],[X-u,Y-v,z],[x-u,y-v,z],k)}
+function arcPts(x,y,z,r,h,rise,n=7){
+ const t=[[x-r,y,z],[x-r,y+h,z]],c=(rise*rise-r*r)/(2*r),R=r+c,beta=Math.atan2(rise,c);
+ for(let i=1;i<=n;i++){let b=beta*i/n;t.push([x+c-R*cos(b),y+h+R*sin(b),z])}
+ for(let i=n-1;i>=0;i--){let b=beta*i/n;t.push([x-c+R*cos(b),y+h+R*sin(b),z])}
+ t.push([x+r,y,z]);return t
+}
+function arch(x,y,z,r,h,rise,k,n=7){
+ let t=arcPts(x,y,z,r,h,rise,n);for(let i=2;i<t.length;i++)tri(t[0],t[i-1],t[i],k)
+}
+function mould(x,y,z,r,h,rise,w,k,d=0,n=7) {
+ let a=arcPts(x,y,z,r,h,rise,n),b=arcPts(x,y,z+d,r+w,h,rise+w*1.14,n);
+ for(let i=1;i<b.length;i++)quad(a[i-1],a[i],b[i],b[i-1],k);
+}
+function disk(x,y,z,r,k,n=14){
+ for(let i=0;i<n;i++){let a=i*TAU/n,b=(i+1)*TAU/n;tri([x,y,z],[x+r*cos(a),y+r*sin(a),z],[x+r*cos(b),y+r*sin(b),z],k)}
+}
+function pinnacle(x,y,z,w,h,k=face){
+ box(x,y,z,w,h*.4,w,k,.07*w);
+ box(x,y+h*.38,z,w*1.2,h*.06,w*1.2,light,.12*w);
+ cone(x,y+.43*h,z,w*.74,h*.54,.06*w,4,k);
+ fine(()=>{for(let j=0;j<3;j++)cone(x,y+h*(.53+j*.14),z,w*(.72-j*.21),.05*h,w*(.53-j*.21),4,cream);cone(x,y+h*.96,z,w*.14,h*.09,0,6,light)})
+}
+function windowPair(x,y,z,w,H,special=false){
+ // paired lancets and an oculus, with fine leadwork
+ let r=w*.5,h=H-r*1.45,c=r*.445,top=y+h;
+ arch(x,y,z,r,h,r*1.45,dark,5);
+ mould(x,y,z+.01,r,h,r*1.45,.23,trim,.22,5);mould(x,y,z+.22,r+.23,h,r*1.45+.26,.12,light,.025,5);
+ for(let i of [-1,1]){
+ let m=x+i*r*.48,hr=h+c*.49;
+ arch(m,y+.12,z+.06,c,hr,c*1.44,special?0x315995:0x426283,5);
+ mould(m,y+.12,z+.07,c,hr,c*1.44,.115,cream,.08,5);
+ fine(()=>{flat(m,y+.12,z+.09,.052,hr+.75*c,0x293d53);
+ for(let j=1;j<=6;j++){let v=y+.12+hr*j/7;
+ flat(m,v,z+.11,c*2,.062,0x1b2d42);
+ if(special||j%2)quad([m,v,z+.105],[m+.48*c,v-hr/14,z+.105],[m,v-hr*.14,z+.105],[m-.48*c,v-hr/14,z+.105],j%2?0x86a9bc:0xb55847)}
+ })}
+ let ry=top+.96*r;
+ disk(x,ry,z+.112,r*.345,face,12);disk(x,ry,z+.14,r*.26,0x29466c,12);
+ fine(()=>{disk(x,ry,z+.16,r*.14,0xb14d40,8);flat(x,y-.33,z+.2,w+.85,.32,light)})
+}
+function smallStatue(x,y,z,w,h,col=face){
+ box(x,y,z,w*.72,h*.10,w*.66,trim);
+ cone(x,y+.1*h,z,w*.41,h*.55,w*.29,5,col);
+ cone(x,y+.65*h,z,w*.43,h*.15,w*.18,6,col);
+ cone(x,y+.8*h,z,w*.22,h*.14,w*.25,6,light);
+ cone(x,y+.94*h,z,w*.25,h*.06,w*.16,6,col);
+}
+// The Holy Crown. Idealised geometry in centimetres.
+function crown(){
+ const yellow=0xf2ba50,high=0xffda73,oak=0xb36a1c,red=0xb51b36,green=0x187470,blue=0x205891,cream=0xffffe5,lapis=0x193057,wine=0x732440,umber=0x513138;
+ const P=(u,r,y)=>[sin(u)*r,y,cos(u)*r];
+ function ring(r,Y,h,k,d=.18,n=112){
+ for(let j=0;j<n;j++){
+ let a=j*TAU/n,b=(j+1)*TAU/n;
+ for(let [r1,y1,r2,y2] of [[r,Y,r,Y+h],[r,Y+h,r-d,Y+h],[r-d,Y+h,r-d,Y],[r-d,Y,r,Y]])quad(P(a,r1,y1),P(b,r1,y1),P(b,r2,y2),P(a,r2,y2),k)
+ }}
+ function orb(x,y,z,r,h,d,k,n=8){
+ let p=(a,b)=>[x+r*cos(a)*sin(b),y+h*sin(a),z+d*cos(a)*cos(b)];
+ for(let j=0;j<4;j++)for(let i=0;i<n;i++){
+ let a=-PI/2+j*PI/4,b=a+PI/4,t=i*TAU/n,T=(i+1)*TAU/n;
+ quad(p(a,t),p(a,T),p(b,T),p(b,t),k)
+ }}
+ function stoneCut(x,y,z,r,k){
+ orb(x,y,z,r,r*1.03,r*.52,oak,12);
+ orb(x,y,z+.064,r*.948,r*.976,r*.59,high,12);
+ orb(x,y,z+r*.26,r*.79,r*.78,r*.593,k,12);
+ disk(x-r*.265,y+r*.333,z+r*.805,r*.116,cream,8)
+ }
+ function saint(x,y,z,r,h,pal,round=false){
+ let u=y+h*.66;
+ if(round){arch(x,y,z,r,h-.95*r,.95*r,oak);arch(x,y+.045,z+.025,r*.943,h-r*.97,.9*r,high);arch(x,y+.08,z+.04,r*.89,h-r,.85*r,0xecc467)}
+ else{flat(x,y,z,r*2,h,oak);flat(x,y+.05,z+.03,r*1.92,h-.1,high);flat(x,y+.135,z+.05,r*1.77,h-.27,0xd89a41)}
+ disk(x,u,z+.061,.536*r,pal,20);disk(x,u,z+.075,r*.452,high,18);
+ disk(x,u-.067*r,z+.092,.352*r,umber,13);
+ disk(x,u-.053*r,z+.114,r*.277,0xffcf8a,12);
+ for(let q of [-1,1]){
+ disk(x+q*.116*r,u,z+.135,r*.027,umber,5);
+ for(let j=0;j<3;j++)flat(x+q*.663*r,u+r*(.255-.21*j),z+.083,.14*r,.09*r,pal)
+ }
+ let bot=y+.178;
+ quad([x-.681*r,bot,z+.091],[x+.681*r,bot,z+.091],[x+.424*r,u-.36*r,z+.091],[x-.424*r,u-.36*r,z+.091],pal);
+ stick(x-.295*r,u-.36*r,z+.144,x+.384*r,bot+.058,r*.101,high);
+ stick(x+.51*r,bot+.1*r,z+.153,x-.46*r,bot+.57*r,r*.12,cream);
+ flat(x+.29*r,bot+.083,z+.161,.322*r,.52*r,high);flat(x+.29*r,bot+.134,z+.177,.223*r,.418*r,wine);
+ for(let j=0;j<4;j++)disk(x-.3*r,bot+.15*r+j*.15*r,z+.156,.053*r,yellow,7);
+ }
+ detail(1,()=>{
+ ring(10,0,4.55,yellow,.24);
+ for(let y of [0,.38,4.13,4.48])ring(10.13,y,.105,oak,.366);
+ for(let j=0;j<128;j++)at(0,0,0,j*TAU/128,()=>{
+ for(let y of [.239,4.31])orb(0,y,10.09,.204,.196,.183,cream,5)
+ });
+ for(let i=0;i<16;i++)at(0,0,0,i*TAU/16,()=>{
+ if(i%2===0){
+ let pal=[lapis,red,green,0x325791,wine,green,lapis,red][i/2];
+ box(0,.64,9.979,3.54,3.28,.196,oak,.04);
+ box(0,.713,10.07,3.399,3.139,.137,high);
+ stoneCut(0,2.29,10.102,1.52,pal)
+ }else{
+ box(0,.5,9.968,3.45,3.55,.208,oak);
+ saint(0,.56,10.09,1.64,3.45,i%4===1?blue:green)
+ }
+ for(let q of [-1,1])box(1.824*q,.47,9.947,.11,3.605,.144,high);
+ });
+ // Alternating gables and lobed enamel plaques along the front rim
+ for(let j=-4;j<=4;j++)at(0,0,0,j*.366,()=>{
+ if(!j){saint(0,4.58,10.26,1.984,4.56,lapis,true);return}
+ let triTop=Math.abs(j)%2===1,arc=triTop?2.36:1.324,h=.43,r=1.382;
+ if(triTop){
+ for(let t=0;t<3;t++){let y=4.54+.104*t,w=r-.166*t;tri([-w,y,9.97+t*.044],[w,y,9.97+t*.044],[0,7.597-t*.241,9.97+t*.044],[oak,high,wine][t])}
+ }else{
+ arch(0,4.45,10,r,h,arc,oak);arch(0,4.54,10.03,r-.124,h,arc-.124,green);
+ mould(0,4.56,10.05,r-.162,h,arc-.18,.11,high,.038)
+ }
+ let n=triTop?3:5;
+ for(let q=0;q<n;q++){
+ let x=(q-(n-1)/2)*(triTop?.431:.396);
+ stick(x,4.57,10.145,x*.38,triTop?6.74-.92*Math.abs(x):5.96-.3*Math.abs(x),.083,yellow);
+ disk(x*.38,triTop?6.74-.92*Math.abs(x):5.96-.3*Math.abs(x),10.174,.125,high,7)
+ }
+ let top=triTop?7.53:6.32;orb(0,top+.201,10,.225,.369,.194,high);orb(0,top+.239,10.088,.151,.241,.15,red)
+ });
+ for(let j=-10;j<=10;j++)at(0,0,0,PI+j*.141,()=>orb(0,4.849,9.91,.413,.48,.415,cream));
+ at(0,0,0,PI,()=>saint(0,4.41,10.22,1.97,3.86,wine,true));
+ for(let q of [-1,1])for(let n=0;n<4;n++){
+ let angle=q*(1.053+n*.348);chain(angle,6.12+n*1.03)
+ }
+ chain(PI,8.52);
+ function chain(angle,len){
+ at(0,0,0,angle,()=>{
+ const count=Math.floor(len/.4);
+ for(let i=0;i<count;i++){
+ let y=-i*len/count;
+ for(let k=0;k<8;k++){
+ let a=k*PI/4,b=a+PI/4,r=i%2?.089:.168;
+ stick(r*cos(a),y+.282*sin(a),10.03,r*cos(b),y+.282*sin(b),.078,i%2?oak:high)
+ }}
+ orb(0,-len+.183,10,.229,.278,.215,high);
+ for(let i=0;i<3;i++){
+ let a=TAU*i/3;stoneCut(.428*sin(a),-len-.644-.454*cos(a),10.019,.442,i===0?green:wine)
+ }
+ })
+ }
+ });
+ detail(2,()=>{
+ // Four arched straps. Enamels and gems follow the local surface.
+ const top=13.08;
+ for(let j=0;j<4;j++)at(0,0,0,j*PI/2,()=>{
+ let f=(x,t,d=0)=>[x,4.107+(8.992+d)*sin(t),(9.704+d)*cos(t)];
+ for(let i=0;i<38;i++){
+ let t=1.341*i/38,T=t+1.341/38;
+ for(let [l,r,d,k] of [[-2.27,2.27,-.18,oak],[-2.25,2.25,.04,0xd59031],[-2.28,-2.16,.093,high],[2.16,2.28,.093,high]])quad(f(l,t,d),f(r,t,d),f(r,T,d),f(l,T,d),k);
+ for(let q of [-1,1])quad(f(q*2.25,t,-.18),f(q*2.25,t,.09),f(q*2.25,T,.09),f(q*2.25,T,-.18),oak);
+ }
+ for(let i=0;i<19;i++)for(let q of [-1,1]){
+ let [x,y,z]=f(q*1.897,i*.071+.043,.195);
+ orb(x,y,z,.265,.255,.261,i%2===0?cream:i%4===1?red:lapis,6)
+ }
+ for(let k=0;k<2;k++){
+ // Rotate an enamel panel to the tangent of this strap.
+ let a=.38+k*.604,B=f(0,a,.172),start=pointer;
+ saint(0,-1.98,0,1.456,3.992,(k+j)%2?blue:wine);
+ for(let i=start;i<pointer;i+=12)for(let l=i;l<i+9;l+=3){
+ let X=data[l],Y=data[l+1],Z=data[l+2],z=X*sa+Z*ca,x=X*ca-Z*sa,D=B[2]-Y*sin(a)+z*cos(a);
+ data[l]=x*ca+D*sa;data[l+1]=B[1]+Y*cos(a)+z*sin(a);data[l+2]=D*ca-x*sa
+ }
+ }
+ });
+ box(0,12.72,0,5.1,.564,5.14,oak,.08);
+ box(0,13.245,0,4.919,.108,4.996,high);
+ let start=pointer;saint(0,-2.22,0,2.07,4.44,lapis);
+ for(let i=start;i<pointer;i+=12)for(let l=i;l<i+9;l+=3){
+ let y=data[l+1];data[l+1]=13.373+data[l+2];data[l+2]=-y
+ }
+ for(let j=0;j<4;j++)for(let i=-3;i<=3;i++)at(0,0,0,j*PI/2,()=>orb(i*.66,13.45,2.34,.265,.253,.264,i%2?cream:red,6));
+ });
+ detail(3,()=>{
+ const angle=-.41,cz=13.97,F=(x,y)=>[x*cos(angle)-y*sin(angle),cz+x*sin(angle)+y*cos(angle),0];
+ orb(0,13.72,0,.736,.62,.75,yellow);
+ for(let [a,b] of [[[0,0],[0,5.89]],[[-1.95,3.865],[1.95,3.865]]]){
+ let A=F(...a),B=F(...b);
+ beam(A,B,.48,yellow,.565);beam([A[0],A[1],.264],[B[0],B[1],.264],.137,high,.093);
+ for(let p of [A,B])orb(...p,.543,.541,.54,high,12)
+ }
+ })
+}
+
+crown();
+  let end=0;
+  for(let i=0;i<pointer;i+=12){
+   let tag=data[i+11];
+   if(mode===1&&tag!==1||mode===2&&tag!==2||mode===3&&tag===1)continue;
+   if(mode===4&&tag>1)for(let j of [1,4,7])data[i+j]+=(tag===3?10:6);
+   data.copyWithin(end,i,i+12);end+=12;
+  }
+  pointer=end;
+  if(pointer>data.length)throw Error(key+' '+pointer/12);
+ let low=[Infinity,Infinity,Infinity],high3=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<pointer;i+=12)for(let j=0;j<9;j++){let v=data[i+j],k=j%3;if(!Number.isFinite(v))throw Error(key+' NaN');low[k]=Math.min(low[k],v);high3[k]=Math.max(high3[k],v)}
+ const area=Math.max(16,high3[1]-low[1],high3[0]-low[0],high3[2]-low[2]),span3=area*1.52;
+ // A small orthographic renderer. A depth buffer resolves occlusion, including the open spaces under the flyers.
+// Cached sunlight depth, soft contact shading and supersampling are independent of browser GPU settings.
+let mesh=data.subarray(0,pointer);data=null;
+const count=mesh.length/12,normals=new Float32Array(count*3),sunSize=area<75?1100:1430;
+let cache={},sunDepth=null;
+function axes(a,b){
+ return [[cos(a),0,-sin(a)], [sin(a)*sin(b),-cos(b),cos(a)*sin(b)],[sin(a)*cos(b),sin(b),cos(a)*cos(b)]]
+}
+const sun=axes(.58,.87);
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+for(let i=0,j=0;i<mesh.length;i+=12,j+=3){
+ let u=mesh[i+3]-mesh[i],v=mesh[i+4]-mesh[i+1],w=mesh[i+5]-mesh[i+2],x=mesh[i+6]-mesh[i],y=mesh[i+7]-mesh[i+1],z=mesh[i+8]-mesh[i+2];
+ let A=v*z-w*y,B=w*x-u*z,C=u*y-v*x,F=1/(Math.sqrt(A*A+B*B+C*C)||1);
+ if(F>(15.5*(131/area)**2)&&!mesh[i+11])mesh[i+10]=1;
+ normals[j]=A*F;normals[j+1]=B*F;normals[j+2]=C*F;
+}
+function raster(basis,W,H,s,tx,ty,shadowOnly,fast=false){
+ let [X,Y,Z]=basis,L=W*H,M=mesh;
+ let depth,ids;
+ if(shadowOnly)depth=new Float32Array(L);
+ else{
+ if(!cache.depth||cache.depth.length<L){cache.depth=new Float32Array(L);cache.ids=new Int32Array(L)}
+ depth=cache.depth;ids=cache.ids;
+ }
+ depth.fill(-999,0,L);
+ for(let i=0;i<M.length;i+=12){
+ if(fast&&M[i+10])continue;
+ let x=M[i],y=M[i+1],z=M[i+2],x1=M[i+3],y1=M[i+4],z1=M[i+5],x2=M[i+6],y2=M[i+7],z2=M[i+8];
+ let a=(x*X[0]+z*X[2])*s+tx,b=(x1*X[0]+z1*X[2])*s+tx,c=(x2*X[0]+z2*X[2])*s+tx;
+ let left=Math.max(0,Math.ceil(Math.min(a,b,c))),right=Math.min(W-1,Math.floor(Math.max(a,b,c)));
+ if(left>right)continue;
+ let d=(x*Y[0]+y*Y[1]+z*Y[2])*s+ty,e=(x1*Y[0]+y1*Y[1]+z1*Y[2])*s+ty,f=(x2*Y[0]+y2*Y[1]+z2*Y[2])*s+ty;
+ let top=Math.max(0,Math.ceil(Math.min(d,e,f))),bot=Math.min(H-1,Math.floor(Math.max(d,e,f)));
+ if(top>bot)continue;
+ let g=x*Z[0]+y*Z[1]+z*Z[2],h=x1*Z[0]+y1*Z[1]+z1*Z[2]-g,k=x2*Z[0]+y2*Z[1]+z2*Z[2]-g;
+ b-=a;c-=a;e-=d;f-=d;
+ let det=b*f-c*e;
+ if(Math.abs(det)<.00001)continue;
+ let du=f/det,dv=-e/det,dt=-c/det,dw=b/det;
+ let U=(left-a)*du+(top-d)*dt,V=(left-a)*dv+(top-d)*dw;
+ for(let row=top;row<=bot;row++,U+=dt,V+=dw){
+ let p=row*W+left,u=U,v=V;
+ for(let col=left;col<=right;col++,p++,u+=du,v+=dv){
+ if(u<-.000001||v<-.000001||u+v>1.000001)continue;
+ let D=g+h*u+k*v;
+ if(D>depth[p]){depth[p]=D;if(!shadowOnly)ids[p]=i}
+ }
+ }
+ }
+ return depth
+}
+const sLight=sunSize/span3,tLight=sunSize*.5,oLight=tLight-sun[1][1]*sLight*(high3[1]+low[1])*.5;
+function prepareSun(){sunDepth=raster(sun,sunSize,sunSize,sLight,tLight,oLight,true)}
+const ctx=canvas.getContext('2d',{alpha:true});
+let mapping,frameW,frameH,pixelScale;
+function paint(view,fast=false,highlight=0){
+ let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ let ds=fast?Math.min(1,Math.sqrt(148000/(w*h))):Math.min(2.12,Math.sqrt(1610000/(w*h)));
+ let W=Math.round(w*ds),H=Math.round(h*ds);
+ if(W!==canvas.width||H!==canvas.height){canvas.width=W;canvas.height=H}
+ const [ang,elev,x,y,z,span,wide]=view,A=axes(ang,elev);
+ let s=Math.min(H/span,W/wide),tx=W*.5-dot(A[0],[x,y,z])*s,ty=H*.5-dot(A[1],[x,y,z])*s;
+ const map=P=>[(dot(A[0],P)*s+tx)*w/W,(dot(A[1],P)*s+ty)*h/H,dot(A[2],P)];
+ mapping=map;frameW=w;frameH=h;pixelScale=s/ds;
+ let depth=raster(A,W,H,s,tx,ty,false,fast),ids=cache.ids;
+ let frame=ctx.createImageData(W,H),pix=frame.data;
+ const [[a,b,c],[d,e,f],[u,v,l]]=sun.map(t=>[dot(t,A[0])/s,dot(t,A[1])/s,dot(t,A[2])]);
+ let sunX=sun[2][0],sunY=sun[2][1],sunZ=sun[2][2];
+ let radius=clamp(Math.round(s*area*.0042),3,18),n2=Math.max(1,radius>>1),near=[-n2,n2,W*n2,-W*n2],far=[radius*W+radius,radius*W-radius,-radius*W+radius,-radius*W-radius];
+ let offsets=near.concat(far);const ss=sunSize;
+ let last=-1,bright=0,amb=0,lit=0,base=0,tone=0,R=0,G=0,B=0,wall=false,ns=0,ns2=0,selected=false;
+ for(let j=0,p=0;j<H;j++){
+ let dy=j-ty;
+ for(let i=0;i<W;i++,p++){
+ let Z=depth[p];if(Z===-999)continue;
+ let id=ids[p];
+ if(id!==last){
+ last=id;
+ let q=id>>2,x=normals[q],y=normals[q+1],z=normals[q+2];
+ if(x*A[2][0]+y*A[2][1]+z*A[2][2]<0){x=-x;y=-y;z=-z}
+ ns=x*sunX+y*sunY+z*sunZ;
+ amb=.716+.097*y-.044*x+.049*z;
+ lit=.411*Math.max(0,ns);
+ let col=mesh[id+9];
+ R=col>>16;G=(col>>8)&255;B=col&255;
+ selected=highlight>0&&mesh[id+11]===highlight;
+ wall=false&&R>214&&B>152&&R>B+20&&Math.abs(y)<.08;
+ ns2=(.046+.069*(1-Math.max(0,ns)))*area/132;
+ }
+ let dx=i-tx;
+ let occ=0,visible=1;
+ if(sunDepth&&lit>.002){
+ let Lx=(a*dx+b*dy+c*Z)*sLight+tLight,Ly=(d*dx+e*dy+f*Z)*sLight+oLight;
+ let k=(Ly|0)*ss+(Lx|0),D=u*dx+v*dy+l*Z+ns2;
+ if(fast)visible=sunDepth[k]>D?.08:1;
+ else{
+ let m=Lx-(Lx|0),n=Ly-(Ly|0);
+ visible=1-.9*((sunDepth[k]>D?(1-m)*(1-n):0)+(sunDepth[k+1]>D?m*(1-n):0)+(sunDepth[k+ss]>D?(1-m)*n:0)+(sunDepth[k+ss+1]>D?m*n:0));
+ }
+ }
+ let grit=0;
+ if(!fast){
+ for(let f=0;f<8;f++){
+ let off=offsets[f],delta=depth[p+off]-Z,delta2=depth[p-off]-Z;
+ if(delta>.045&&delta<area*.125&&!(Math.abs(delta+delta2)<.065))occ+=1/(1+delta*.22);
+ }
+ grit=(((i*251+j*619+i*j*37)&31)-15.5)*.24;
+ if(wall){
+ let Y=dy*A[1][1]/s+A[2][1]*Z;
+ let X=dx*A[0][0]/s+dy*A[1][0]/s+A[2][0]*Z;
+ let T=dx*A[0][2]/s+dy*A[1][2]/s+A[2][2]*Z;
+ let row=Math.floor(Y*(isJak?3.12:1.78)),cell=Math.floor((X+T)*(isJak?1.52:.78)+(row%2)*.5);
+ grit+=(((row*11+cell*3+941)&7)-3.4)*(isJak?2.36:1);
+ if(Y*(isJak?3.12:1.78)-row<.047||(X+T)*(isJak?1.52:.78)+(row%2)*.5-cell<.024)grit-=9;
+ }
+ }
+ let t=amb+lit*visible-occ*.057,blue=(1-visible)*.054+(.2-ns)*.047;
+ let r=R*t+grit,g=G*(t+.25*blue)+grit,bl=B*(t+blue)+grit;
+ if(R>130&&G>75&&B<G*.82){let glow=Math.pow(Math.abs(xDot(normals,id>>2,A[2])),4);r+=17+glow*36;g+=6+glow*40;bl+=glow*33}if(selected){r=r*.79+49;g=g*.53+12;bl=bl*.26+5}
+ let pos=4*p;pix[pos]=r;pix[pos+1]=g;pix[pos+2]=bl;pix[pos+3]=255;
+ }
+ }
+ ctx.putImageData(frame,0,0);
+}
+function xDot(n,i,u){return u[0]*n[i]+u[1]*n[i+1]+u[2]*n[i+2]}
+prepareSun();
+
+return {depth:(x,y)=>cache.depth[Math.floor(y*canvas.height/frameH)*canvas.width+Math.floor(x*canvas.width/frameW)],paint,mesh,axes,area,low,high:high3,project:p=>mapping(p),unit:()=>pixelScale};
+}
+const $=id=>document.getElementById(id);
+let language='hu';
+try{if(localStorage.getItem('tar-lang')==='en')language='en'}catch(e){}
+const langArg=new URLSearchParams(location.search).get('lang');
+if(['hu','en'].includes(langArg))language=langArg;
+const T=(hu,en)=>language==='en'?en:hu;
+const icons={
+ book:'M12 6C9 4 5 4 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3 0-7 0-10 2Zm0 0v14',
+ pin:'M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Zm-5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+ right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',down:'m5 9 7 7 7-7',
+ next:'M4 12h16m-7-7 7 7-7 7',prev:'M20 12H4m7-7-7 7 7 7',close:'M5 5l14 14M5 19 19 5',
+ plus:'M4 12h16M12 4v16',minus:'M4 12h16',rotate:'M3.3 10a9 9 0 1 1 1.3 7M3.3 4v6H9',
+ expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',reduce:'M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3',
+ eye:'M2 12q10-15 20 0-10 15-20 0Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+ off:'M3 3l18 18M6 7q-3 2-4 5 4 7 10 7 3 0 5-2M9 5q8-2 13 7l-2 3M10 10q-2 5 4 4',
+ cube:'M12 2 2.9 7v10l9.1 5 9.1-5V7ZM3 7l9 5 9-5M12 12v10',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9.1 9a3 3 0 1 1 4.9 2.4c-1.6 1-2 1.6-2 2.6m0 3v.2',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.1',
+ move:'M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3M12 2v20m-3-3 3 3 3-3M9 5l3-3 3 3',
+ zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5M7 10h6m-3-3v6',
+ quiz:'M8 5H5v16h14V5h-3M8 3h8v4H8zM8 14l3 3 5-6',
+ list:'M4 6h1m0 6H4m0 6h1M9 6h11M9 12h11M9 18h11'
+};
+function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+function ornament(){
+ let text='<svg viewBox="-25 -25 50 50" aria-hidden="true"><circle r="23"/><circle r="20.5"/><circle r="4.3"/>';
+ for(let a=0;a<360;a+=30)text+='<path d="M0 -4.4Q-7 -14 0 -19.5Q7 -14 0 -4.4Z" transform="rotate('+a+')"/>';
+ return text+'</svg>'
+}
+const flag=()=>language==='en'?'<svg viewBox="0 0 30 18"><path fill="#cd3147" d="M0 0h30v6H0z"/><path fill="white" d="M0 6h30v6H0z"/><path fill="#477050" d="M0 12h30v6H0z"/></svg>':'<svg viewBox="0 0 30 18" style="stroke-linecap:butt"><path fill="#16417a" d="M0 0h30v18H0z"/><path stroke="white" stroke-width="4" d="m0 0 30 18M30 0 0 18"/><path stroke="#cd2743" stroke-width="1.5" d="m0 0 30 18M30 0 0 18"/><path stroke="#fff" stroke-width="6" d="M15 0v18M0 9h30"/><path stroke="#cd2743" stroke-width="3.5" d="M15 0v18M0 9h30"/></svg>';
+const $set=(key,h)=>$(key).innerHTML=h,cv=$('cv');
+let stage=0,index=0,scene,v,timer,frame,quizAnswers={},prior=0;
+const copy=()=>[
+ [T('Egész korona','Whole crown'),T('Királyi jelvény','Royal insignia'),T('Mit árul el egy felirat?','What can an inscription tell us?'),
+ T('Az alsó <b>abroncs</b> zománcképein görög, a felső <b>keresztpántok</b> apostolképein latin feliratok olvashatók. Innen ered a két rész hagyományos neve. Válaszd a szétbontott nézetet, és figyeld meg, hol találkoznak!','The enamel images on the lower <b>hoop</b> bear Greek inscriptions. The apostles on the upper <b>crossing bands</b> have Latin labels. These languages gave the parts their traditional names. Separate the parts to see how they meet.'),
+ T('A makett a képek helyét és szerkezetét mutatja. A feliratok betűit és a portrékat egyszerűsítettük.','The model shows the arrangement and structure of the plaques. Portraits and letter forms are simplified.')],
+ [T('Görög korona','Greek crown'),'Corona Graeca',T('Az alsó abroncs','The lower hoop'),
+ T('Kövesd az aranyabroncsot körben! A zománcképek és az ékkövek váltják egymást. Elöl, a nagy kő fölött Krisztus alakja látható. A görög feliratú képek között hátul <b>VII. Mihály bizánci császár</b> és <b>I. Géza magyar király</b> ábrázolása is szerepel.','Follow the alternating gems and enamels around the gold hoop. Christ appears above the large gem at the front. The Greek-inscribed plaques at the back include <b>Byzantine emperor Michael VII</b> and <b>King Géza I of Hungary</b>.'),
+ T('Az uralkodóképek a 11. századi kapcsolatok nyomai. Az egész tárgy összeállításának ideje külön kérdés.','The royal portraits point to 11th-century connections. Dating the assembly of the entire object is a separate question.')],
+ [T('Latin korona','Latin crown'),'Corona Latina',T('Négy pánt, nyolc apostol','Four bands, eight apostles'),
+ T('Nézz le felülről a korona boltozatára! Négy aranypánt fut össze egy négyszögletes lemeznél. Mindegyik pántra két apostol zománcképe került <b>latin nyelvű névfelirattal</b>. A középső lemezen Krisztus alakja látható.','Look down on the crown. Four gold bands meet at a square plate. Each bears two enamel portraits of apostles with <b>names in Latin</b>. Christ appears on the central plate.'),
+ T('A „latin” elnevezés a felirat nyelvét jelzi. A készítés helyét a szöveg nyelve önmagában nem dönti el.','The word “Latin” refers to the inscriptions. Their language alone cannot establish where the object was made.')],
+ [T('Ferde kereszt','Tilted cross'),T('A korona teteje','At the top'),T('Mikor ferdült el a kereszt?','When did the cross tilt?'),
+ T('A keresztet a pántok közötti középső zománclemezen keresztül rögzítették. Forgasd oldalra a makettet, és figyeld meg, hogyan változik a kereszt látszólagos dőlése!','The cross is fixed through the central enamel plaque between the bands. Turn the model to see how the apparent tilt changes with the viewing angle.'),
+ T('A mai ferdeség jól látható. A sérülés pontos körülményeiről több történet is fennmaradt, ezért egyiket sem tekinthetjük biztos magyarázatnak.','The tilt can be observed today. Several accounts of the damage survive, but the exact circumstances remain uncertain.')],
+ [T('Szétbontás','Separate parts'),T('Szemléltető nézet','Exploded view'),T('Mi illeszkedik mihez?','How do the pieces fit together?'),
+ T('Alul marad a <b>görög feliratú abroncs</b> a csüngőkkel. Fölötte láthatók a <b>latin feliratú pántok</b>. Legfelül a ferde keresztet látod. Fordítsd el az egészet, és keresd meg a négy pontot, ahol a pántok az abroncshoz érnek!','The <b>Greek-inscribed hoop</b> and pendants are at the bottom, the <b>Latin-inscribed bands</b> above, and the tilted cross at the top. Rotate the model to find the four places where the bands meet the hoop.'),
+ T('A részeket a szemléltetés kedvéért távolítottuk el egymástól. A nézetből nem olvasható ki a készítés sorrendje.','The components are separated for clarity. This view does not establish their order of manufacture.')],
+ [T('III. Béla','Béla III'),T('1172–1196 · Forráskritika','1172–1196 · Evidence'),T('Mi köti a koronát III. Bélához?','What links the crown to Béla III?'),
+ T('Béla fiatalon a bizánci császári udvarban élt. Uralkodóként a latin kereszténységhez tartozó Magyar Királyság élén állt. A korona kétféle felirata jó alkalom arra, hogy megvizsgáljuk e két kulturális közeg találkozását.','As a young man, Béla lived at the Byzantine imperial court. He later ruled Hungary, a kingdom of Latin Christendom. The two languages on the crown invite us to explore connections between these cultures.'),
+ T('<b>Feltételezés.</b> Egyes kutatók az ő uralkodásának idejére teszik a korona részeinek összeillesztését. Sem a pontos dátumot, sem a megrendelőt nem ismerjük biztosan. A hátoldalon ábrázolt magyar király I. Géza.','<b>Hypothesis.</b> Some scholars date the assembly of the crown to his reign. Neither the precise date nor the patron is certain. The Hungarian king depicted on the back is Géza I.')]];
+const qdata=()=>[
+ [T('Melyik részen vannak latin nevű apostolképek?','Where are the apostles with Latin name labels?'),T('Az abroncson','On the hoop'),T('A pántokon','On the bands'),1,T('Mind a négy pánton két-két apostol látható, összesen nyolc.','Each of the four bands bears two apostles.')],
+ [T('Biztosan III. Béla rendelte el az összeillesztést?','Did Béla III certainly order the assembly?'),T('Igen','Yes'),T('Nem tudjuk','We cannot tell'),1,T('A két nyelv jelenléte megfigyelés. Az uralkodó szerepe történészi feltevés.','The two languages are observable. The king’s role is a historical hypothesis.')],
+ [T('Kinek a képe segít keltezni a görög zománcokat?','Whose portrait helps date the Greek enamels?'),T('I. Gézáé','Géza I'),T('III. Béláé','Béla III'),0,T('A hátoldali képek egyike I. Gézát ábrázolja.','One of the portraits on the back depicts Géza I.')]];
+function task(){
+ let q=qdata()[index],a=quizAnswers[index],ans=a!==undefined;
+ $set('task','<small class="cap">'+T('Ellenőrizd magad','Quick check')+' · '+(index+1)+' / 3</small><b>'+q[0]+'</b><br>'+[0,1].map(j=>'<button id="a'+j+'" class="'+(ans?(q[3]===j?'ok':'bad'):'')+'">'+q[j+1]+'</button>').join('')+(ans?'<p role="status">'+(a===q[3]?T('Helyes! ','Correct! '):T('Gondold át! ','Think again. '))+q[4]+'</p><button id="next">'+(index===2?T('Újrakezdés','Repeat'):T('Következő','Next'))+' →</button>':''));
+ for(let j of [0,1])$('a'+j).onclick=()=>{quizAnswers[index]=j;task()};
+ if(ans)$('next').onclick=()=>{index=(index+1)%3;if(!index)quizAnswers={};task()}
+}
+function head(){
+ if(window.parent!==window)parent.postMessage('changed46','*');
+ document.documentElement.lang=language;document.title=T('A Szent Korona','The Holy Crown of Hungary')+' · v1';
+ try{localStorage.setItem('tar-lang',language)}catch(e){}
+ const book=(location.protocol==='file:'?'https://athoshu.github.io/tankonyv/':'./')+'?lang='+language;
+ $('book').href=book;$('lesson').href=book+'#tema/arpad-kor';$set('lesson','← '+T('Árpád-kor','Árpád era'));
+ $set('book',icon('book')+T('Tankönyv','Textbook'));$set('sub',T('Történelem','History'));$set('brandName',T('Tankönyv','Textbook')+'<i>.</i>');
+ document.querySelector('.brand span:first-child').innerHTML='<svg viewBox="0 0 32 32"><path d="M4 23v-6a12 11 0 0 1 24 0v6H4zm0-6h24M16 6Q10 10 12 17M16 6q6 4 4 11m-4-11 2-5m-4 1 6 2M4 23v6m4-6v4m16-4v4m4-4v6"/></svg>';
+ $set('lang',flag()+T('EN','HU'));$('lang').title=T('Switch to English','Váltás magyarra');
+ $set('help',icon('help'));$('help').title=T('Használat és források','Guide and sources');$('help').setAttribute('aria-label',$('help').title);
+ $set('cap',T('23. lecke · III. Béla uralkodása','Lesson 23 · The reign of Béla III'));$set('h',T('A Szent Korona','The Holy Crown of Hungary'));
+ $set('tip',T('Húzd a forgatáshoz · Görgővel vagy két ujjal nagyíthatsz','Drag to rotate · Scroll or pinch to zoom'));
+ $set('info',icon('info')+T('Használat és források','Guide and sources'));$set('kind',T('Szemléltető makett a mai állapotról','Study model of the crown as it appears today'));
+ $set('sTitle',T('Történeti háttér és a modell használata','Historical background and controls'));
+ $set('srcs','<p>'+T('Húzd a makettet, vagy kattints rá és használd a nyílbillentyűket. A + és − a nagyítást változtatja, a 0 az adott nézetet állítja vissza. A részek együtt és külön is forgathatók.','Drag or focus the model and use the arrow keys to rotate it. Zoom with + and −. Press 0 to reset the current view. The whole crown and the individual parts can all be rotated.')+'</p><p>'+T('A szimmetrikusra egyszerűsített ábrázolás nem műtárgyfelmérés. A modellezett drágakövek színe és a portrék rajza jelképes. Az uralkodóképek azonosításához az eredeti zománcok és feliratok vizsgálata szükséges.','The geometry is simplified and symmetrical. Gem colours and portraits are symbolic. Identifying the rulers requires examining the original enamels and inscriptions.')+'</p><ul>'+[
+ ['Magyar Nemzeti Levéltár','https://mnl.gov.hu/mnl/fml/hirek/szent_korona_hazaerkezesenek_emleknapja'],
+ ['ArchivNet · 1978','https://epa.oszk.hu/05000/05066/00041/pdf/EPA05066_archivnet_2008_03_05.pdf'],
+ [T('A korona eredetéről folyó vita','Debate on the origins of the crown'),'https://www.academia.edu/67873442/A_Szent_Korona_eredete_t%C3%B6rt%C3%A9n%C3%A9szi_szempontb%C3%B3l']
+ ].map(([t,u])=>'<li><a href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a></li>').join('')+'</ul>');
+ const data=copy(),d=data[stage];
+ $set('stages',[0,5,1,2,3,4].map(i=>'<button id="f'+i+'" aria-pressed="'+(i===stage)+'">'+data[i][0]+'</button>').join(''));
+ data.forEach((v,i)=>$('f'+i).onclick=()=>select(i));
+ $set('reading','<small class="cap">'+d[1]+'</small><h2>'+d[2]+'</h2><p>'+d[3]+'</p><p>'+d[4]+'</p>');
+ $set('split',icon(stage===4?'reduce':'expand')+(stage===4?T('Összeillesztés','Reassemble'):T('Szétbontás','Separate parts')));$('split').setAttribute('aria-pressed',String(stage===4));
+ ['minus','plus','reset'].forEach((b,j)=>{$set(b,icon(j===2?'rotate':b));$(b).title=[T('Kicsinyítés','Zoom out'),T('Nagyítás','Zoom in'),T('Visszaállítás','Reset')][j];$(b).setAttribute('aria-label',$(b).title)});
+ cv.setAttribute('aria-label',document.title+' · '+d[0]);task()
+}
+function render(f=false){if(scene)scene.paint(v,f)}
+function later(){clearTimeout(timer);cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{render(true);timer=setTimeout(()=>render(),110)})}
+function reset(){
+ v=[[.26,.27,0,4.52,0,35,32],[.35,.17,0,-1.37,0,25.8,28],[.48,1.04,0,8.6,0,24,28],[.48,.46,0,13,0,17,19],[.32,.19,0,9.3,0,45,34],[PI-.31,.26,0,4.6,0,35,32]][stage].slice();
+ if(cv.clientWidth<480){v[5]*=1.1;v[6]*=1.1}
+ later()
+}
+function select(i){stage=i;head();scene=makeModel(cv,'crown',i);reset()}
+$('split').onclick=()=>select(stage===4?0:4);
+$('help').onclick=$('info').onclick=()=>{let s=$('sources');s.open=!s.open;if(s.open)s.scrollIntoView({block:'end'})};
+$('lang').onclick=()=>{language=T('en','hu');try{let u=new URL(location.href);u.searchParams.set('lang',language);history.replaceState(null,'',u.href)}catch(e){}head();later()};
+const pts=new Map();
+function zoom(d){let f=clamp(v[5]*d,7,67)/v[5];v[5]*=f;v[6]*=f;later()}
+function turn(a,b){v[0]+=a;v[1]=clamp(v[1]+b,-1.23,1.57);later()}
+$('plus').onclick=()=>zoom(.8);$('minus').onclick=()=>zoom(1.25);$('reset').onclick=reset;
+cv.onpointerdown=e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId)};
+cv.onlostpointercapture=cv.onpointerup=cv.onpointercancel=e=>pts.delete(e.pointerId);
+cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;let [x,y]=pts.get(e.pointerId),X=e.clientX,Y=e.clientY;pts.set(e.pointerId,[X,Y]);if(pts.size===2){
+ let [a,b]=Array.from(pts).find(t=>t[0]!==e.pointerId)[1];zoom(Math.max(19,Math.hypot(x-a,y-b))/Math.max(19,Math.hypot(X-a,Y-b)))
+ }else turn((x-X)*4/cv.clientWidth,(Y-y)*3/cv.clientHeight)};
+cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY*.0019,-.31,.31)))};
+cv.onkeydown=e=>{let k=e.key;if(k==='ArrowLeft')turn(-.15,0);else if(k==='ArrowRight')turn(.15,0);else if(k==='ArrowUp')turn(0,.15);else if(k==='ArrowDown')turn(0,-.15);else if(k==='+'||k==='=')zoom(.8);else if(k==='-')zoom(1.25);else if(k==='0')reset();else return;e.preventDefault()};
+addEventListener('resize',later);select(0);
+
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&window.parent!==window)parent.postMessage('close46','*')});
+
+
+</script></body></html>
