@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Az ipari forradalmak gépei · v1</title>
+<style>
+:root{--ink:#163e3c;--green:#21675f;--gold:#ab7630;--soft:#667671;--line:#dfded0;--white:#fffdf6;--serif:Georgia,'Times New Roman',serif;color:var(--ink);font:16px Arial,Helvetica,sans-serif;background:#f7f4e9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 10%,#fffdf7,transparent 90%);min-height:100vh}
+button,a,select{color:inherit;font:inherit;touch-action:manipulation;cursor:pointer}
+a{color:var(--green)}button{border:0;background:none;padding:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #c18629;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:normal;text-wrap:balance}
+.wrap{width:min(94%,1500px);margin:auto}
+header{background:#fffcf5f7;box-shadow:0 1px 0 #20382f19;position:sticky;top:0;z-index:11}
+header .wrap,.tools,.brand,.btn,.book,.lang,.box,.pager,.title,.meta,.mid,.foot,.views,.row,.introLink,.tag{display:flex;align-items:center}
+header .wrap{height:70px;justify-content:space-between}
+.brand{gap:12px}
+.brand>span:first-child{width:40px;height:44px;background:var(--ink);border-radius:13px 13px 6px 13px;transform:rotate(-4deg);display:grid;place-items:center}
+.brand svg{height:36px;width:36px;stroke:#f5d47c;stroke-width:2}
+.brand b{font:bold 28px/1 var(--serif);letter-spacing:-.9px}
+.brand b i{font-style:normal;color:var(--gold)}
+.brand small,.cap,.kicker{display:block;font:700 11px/1.35 Arial,sans-serif;letter-spacing:1.65px;text-transform:uppercase}
+.brand small{font-size:9px;margin-top:3px}
+.ver{padding:3px 6px;border:1px solid #dadccf;color:#5a706b;border-radius:6px;align-self:flex-start;font:bold 11px/1 Arial;margin-top:3px}
+.tools{gap:9px}
+.btn,.book,.lang,.box,.views{min-height:39px;background:#fffdf6eb;border:1px solid #d5dacd;justify-content:center;gap:8px;border-radius:10px;font-size:14px;font-weight:600;transition:background .15s,box-shadow .15s}
+.btn,.book,.lang{padding:8px 13px;text-decoration:none;color:var(--ink)}
+.lang svg{width:22px;height:15px;stroke:none;border-radius:2px;box-shadow:0 0 0 1px #0001}
+.box{width:40px}
+
+:root{--accent:#984122;--iron:#22413f;--cream:#fffdf6}
+header .wrap{height:61px}
+header .book,.lang,.tools button,.control,.pill,#tools button,.ask button{display:inline-flex;align-items:center;justify-content:center;min-height:37px;gap:6px;border-radius:10px;border:1px solid #d5d8ca;font-weight:600;font-size:14px;padding:8px 13px;background:#fffef8;text-decoration:none}
+header .book{color:var(--ink)}.tools>*+*,.controls>*+*,#tools>*+*{margin-left:7px}.lang svg{width:24px;stroke:none}
+header .ver{border:1px solid #d9dccf;border-radius:7px;font-size:12px;padding:2px 6px;margin-left:4px}
+main{padding:18px 0 46px}
+.intro{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:13px}
+h1{font-size:clamp(34px,3.8vw,52px);line-height:1.04;letter-spacing:-1.55px;margin-top:3px}
+.cap,.kicker{color:#8f4f29}
+nav{display:flex;border:1px solid #d5d4c7;background:#efeee5;border-radius:14px;padding:4px;flex-wrap:wrap}
+nav button,.steps button{display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:10px;padding:11px 15px;font-size:15px;font-weight:bold}
+nav button[aria-pressed=true],#tools button[aria-pressed=true],.control.primary,.steps button[aria-pressed=true]{color:white;background:#1a4a45;border-color:#1a4a45}
+button:hover,a.book:hover{background:#e2eee4}button[aria-pressed=true]:hover,.control.primary:hover{background:#265e58}
+.demo{display:grid;grid-template-columns:minmax(0,2.52fr) minmax(310px,1fr);align-items:stretch;border-radius:21px;border:1px solid #d6d4c3;overflow:hidden;background:var(--cream);box-shadow:0 12px 23px #59482110}
+.board{min-width:0;display:flex;flex-direction:column;border-right:1px solid #dcd7c6}
+.stage{display:grid;align-items:center;flex:1;background-color:#f6efdb;background-image:linear-gradient(#8d765709 1px,transparent 1px),linear-gradient(90deg,#8d765709 1px,transparent 1px),radial-gradient(ellipse at 50% 44%,#fffdf6,#f6efdf);background-size:27px 27px,27px 27px,100% 100%}
+#viewport{min-width:0;overflow:auto;overscroll-behavior-x:contain}
+svg.scheme{display:block;width:100%;height:auto;max-height:clamp(410px,calc(100vh - 350px),710px);stroke-width:1;stroke:none;fill:none;user-select:none;touch-action:pan-x pan-y pinch-zoom}
+#viewport.zoomed .scheme{width:165%;max-height:none}
+#tools{display:flex;align-items:center;justify-content:space-between;background:#f7f0e2;padding:11px 14px 0}
+#tools button{background:#fffaf0a8;min-height:31px;padding:5px 10px;font-size:13px;border:1px solid #cfc8af}
+#tools button[aria-pressed=true]{color:var(--ink);background:#e0e9d9;border:1px solid #afbcab}
+#tools button:first-of-type{margin-left:auto}
+#tools small{color:#806146;letter-spacing:1.1px;font-weight:bold;text-transform:uppercase;font-size:11px}
+#tools svg{width:17px;height:17px}
+#legend{display:flex;align-items:center;justify-content:center;background:#f7f0e2;padding:7px 8px 11px;flex-wrap:wrap;font-size:13px;color:#444d42}
+#legend span{display:inline-flex;align-items:center;margin:3px 11px}
+#legend i{border-radius:8px;width:13px;height:8px;display:inline-block;margin-right:6px}
+.controls{display:flex;align-items:center;justify-content:center;border-top:1px solid #e6decb;padding:15px 16px}
+.controls svg{width:17px;height:17px}
+.control{font-size:14px;padding:10px}
+.control.primary{background:#193f3e;min-width:108px}
+.timeline{flex:1;min-width:0;padding:0 8px;position:relative;display:flex;align-items:center}
+input{display:block;width:100%;margin:0;height:35px;cursor:ew-resize;accent-color:#974728;position:relative}
+#angle{font-size:14px;font-weight:600;min-width:39px;font-variant-numeric:tabular-nums}
+.controls select{font-size:14px;border:1px solid #ddd7c3;border-radius:8px;padding:7px;background:white;font-weight:600}
+.panel{padding:clamp(18px,2vw,32px);display:flex;flex-direction:column;justify-content:center}
+.panel h2,.learn h2,.ask h2{color:#824324;font-size:clamp(23px,2.2vw,32px);line-height:1.13;letter-spacing:-.7px;margin:9px 0 10px}
+#phaseText,#inspect,#story,#feedback,#detail{font-size:16px;line-height:1.48;text-align:justify;hyphens:auto}
+#phaseText{min-height:5.92em}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:17px 0}
+.steps button{border:1px solid #dfdac9;background:#f9f5e9;font-size:14px;padding:10px 6px;position:relative;overflow:hidden;min-height:47px}
+.steps button:hover{background:#eee7d3}.steps button[aria-pressed=true]{background:#1b4a45;color:white}
+.steps button i{position:absolute;height:4px;bottom:0;left:0;display:block;background:#f6bf66;width:var(--pc)}
+.inspect{border-top:1px solid #dedacc;padding-top:16px}
+.inspect p{color:#25413c}.inspect h3{margin:8px 0 7px;font-size:22px;font-weight:600}
+#parts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+#parts button{font-weight:bold;font-size:15px;width:31px;height:31px;border:1px solid #cfceb9;border-radius:50%;background:#fbf8ef}
+#parts button[aria-pressed=true]{background:#9c4524;color:white;border:1px solid #9c4524}
+#parts button:hover{box-shadow:0 0 0 2px #c38952}
+.scheme .pin{cursor:pointer;outline:none}
+.pin text{pointer-events:none}
+.scheme .pin:hover circle:last-of-type,.scheme .pin:focus-visible circle:last-of-type{stroke:#d69e58;stroke-width:5}
+.learn{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
+.learn>article,.learn>.ask{padding:8px 7px}
+.learn .ask{background:#edf1e9;border:1px solid #d9e1d3;padding:19px 24px;border-radius:17px}
+.learn h2{font-size:25px}.ask h2{font-size:22px;color:var(--ink)}
+.ask button{margin:5px 5px 4px 0;text-align:left}
+.ask button.correct{background:#176256;color:white}
+.ask button.wrong{background:#f9dbcc;border-color:#c98160}
+#feedback{margin-top:5px}
+details{margin-top:18px;color:#39594e}
+summary{cursor:pointer;font-weight:bold}
+details p{max-width:76ch;font-size:15px;line-height:1.5;margin:13px 0}
+details a{display:inline-block;font-size:14px;margin:5px 9px 8px 0;padding-right:10px;border-right:1px solid #c5c6b7}
+#copy{position:fixed;right:5px;bottom:3px;font-size:10px;color:#45574f;background:#f9f7eebf;padding:2px 4px;border-radius:5px;z-index:8;pointer-events:none}
+@media(max-width:1040px){
+ .wrap{width:96%}nav button{font-size:13px;padding:10px 9px}#tools small{font-size:10px}.panel{padding:17px}.demo{grid-template-columns:minmax(0,2.25fr) minmax(280px,1fr)}
+ #phaseText,#inspect{font-size:15px}.controls{padding:12px}.controls>*+*{margin-left:5px}.control{padding:9px 7px}
+}
+@media(max-width:850px){
+ .demo{grid-template-columns:minmax(0,1fr)}.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:16px}.board{border-right:0;border-bottom:1px solid #dbd3bc}.inspect{border-top:0;border-left:1px solid #dcd7c5;padding:0 0 0 15px}.learn{gap:10px}
+ .intro{display:block}.intro nav{margin-top:12px}.intro nav button{flex:1}.controls{padding:10px}.steps{margin-bottom:0}svg.scheme{max-height:420px}
+}
+@media(max-width:600px){
+ header .wrap{height:54px}.brand b{font-size:20px}.brand small{font-size:8px;letter-spacing:1px}.brand>span:first-child{display:none}.brand{gap:5px}.tools>*+*{margin-left:4px}header .book,.tools button{font-size:12px;min-height:33px;padding:7px 9px;gap:4px}.tools svg{width:17px;height:17px}.tools .lang svg{width:19px}
+ main{padding-top:12px}.cap,.kicker{font-size:10px;letter-spacing:1.1px}h1{font-size:33px}.intro{margin-bottom:10px}.intro nav{margin-top:10px;padding:3px}.intro nav button{padding:9px 1px;font-size:12px}
+ .demo{border-radius:15px}#tools{padding:7px 7px 0}#tools button{padding:5px 7px;gap:3px;font-size:12px;min-height:32px}
+ #tools small{display:none}#tools button:first-of-type{margin-left:0}#tools button:last-child{margin-left:auto}
+ #tools svg{height:14px;width:14px}#legend{font-size:11px;padding:4px 5px 7px}#legend span{margin:3px 5px}#legend i{width:10px}
+ .controls{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:6px;padding:8px 10px}.controls>*+*{margin:0}
+ .timeline{grid-column:1/5;grid-row:1;padding:0}#angle{grid-row:1;grid-column:5;text-align:center}.control{font-size:13px;gap:4px;padding:7px}.control.primary{grid-column:1/3;min-width:0}#prev{grid-column:3/4}#next{grid-column:4/5}
+ .controls select{font-size:13px;padding:7px 4px}.panel{display:block;padding:15px}#phaseText{min-height:0}.steps{margin:11px 0 15px}
+ .panel h2{margin:5px 0 7px;font-size:23px}.steps button{font-size:13px;min-height:39px;padding:7px 3px}.inspect{border-left:0;border-top:1px solid #dedacc;padding:14px 0 0}#parts{margin-top:6px}
+ .learn{display:block;margin:10px 0 14px}.learn .ask{padding:15px;margin-top:10px}.learn h2{font-size:22px}#story,#feedback{font-size:15px}.ask button{font-size:13px;padding:8px}.wrap{width:94%}#copy{font-size:8px}
+}
+@media(max-width:365px){.brand small{display:none}.wrap{width:97%}.brand b{font-size:18px}#tools button{font-size:11px;padding:5px}.control{font-size:12px}#prev svg,#next svg{display:none}}
+
+
+#tools #shell[hidden]+#tags{margin-left:auto}
+#parts button+button{margin-left:4px}
+#parts{gap:3px}
+#sparkView{color:#fffdf6;background:var(--ink);font-weight:bold;font-size:13px;border-radius:8px;padding:8px 10px;margin-top:8px}
+@media(min-width:601px){.brand>span:first-child{margin-right:9px}.brand{gap:3px}}
+@media(max-width:600px){#tools #shell[hidden]+#tags{margin-left:0}}
+@media(min-width:851px) and (max-width:970px){.controls .control:not(.primary) svg{display:none}.control{padding:9px 5px}}
+@media(min-width:601px){.controls .control svg,.tools svg,#tools svg{margin-right:4px}.controls .control#next svg{margin-left:4px;margin-right:0}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><span><svg viewBox="0 0 40 40"><path d="M17 3h6v4l5 2 3-3 4 5-3 3 2 4h4v6h-5l-2 4 3 3-5 4-3-3-4 2v4h-6v-5l-4-2-3 3-4-5 3-3-2-4H2v-6h5l2-4-3-3 5-4 3 3 3-1Z"/><circle cx="20" cy="20" r="7"/></svg></span>
+<div><b id="brand"></b><small id="brand2"></small></div><span class="ver">v1</span></div>
+<div class="tools"><a class="book" target="_top" id="book" href="https://athoshu.github.io/tankonyv/"></a><button class="lang" id="lang"></button></div></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="cap" id="era"></div><h1 id="h"></h1></div><nav id="machines"></nav></div>
+<div class="demo">
+<div class="board">
+<div id="tools"><small id="plate"></small><button id="shell"></button><button id="tags"></button><button id="bigger"></button></div>
+<div class="stage"><div id="viewport"><svg class="scheme" id="art" viewBox="0 0 920 538" role="group"></svg></div></div>
+<div id="legend"></div>
+<div class="controls"><button class="control primary" id="play"></button><button class="control" id="prev"></button>
+<div class="timeline"><input id="scrub" type="range" min="0" max="360" step="1"></div><output id="angle" for="scrub"></output>
+<button id="next" class="control"></button><select id="speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+</div>
+<aside class="panel">
+<section><div class="kicker" id="phase"></div><h2 id="phaseTitle"></h2><p id="phaseText"></p><div class="steps" id="steps"></div></section>
+<section class="inspect"><div class="kicker" id="pick"></div><div id="parts"></div><h3 id="partTitle"></h3><p id="inspect"></p><button id="sparkView" hidden></button></section>
+</aside>
+</div>
+<div class="learn">
+<article><div class="cap" id="context"></div><h2 id="storyTitle"></h2><p id="story"></p></article>
+<section class="ask"><div class="kicker" id="try"></div><h2 id="task"></h2><div id="answers"></div><p role="status" id="feedback"></p></section>
+</div>
+<details id="more"><summary id="help"></summary><p id="user"></p><p id="detail"></p><div id="refs"></div></details>
+</main><div id="copy">Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.</div>
+
+<script>
+"use strict";
+let language='hu';
+try{if(localStorage.getItem('tar-lang')==='en')language='en'}catch(e){}
+const langArg=new URLSearchParams(location.search).get('lang');
+if(['hu','en'].includes(langArg))language=langArg;
+const T=(hu,en)=>language==='en'?en:hu;
+const icons={
+ book:'M12 6C9 4 5 4 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3 0-7 0-10 2Zm0 0v14',
+ pin:'M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Zm-5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+ right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',down:'m5 9 7 7 7-7',
+ next:'M4 12h16m-7-7 7 7-7 7',prev:'M20 12H4m7-7-7 7 7 7',close:'M5 5l14 14M5 19 19 5',
+ plus:'M4 12h16M12 4v16',minus:'M4 12h16',rotate:'M3.3 10a9 9 0 1 1 1.3 7M3.3 4v6H9',
+ expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',reduce:'M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3',
+ eye:'M2 12q10-15 20 0-10 15-20 0Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+ off:'M3 3l18 18M6 7q-3 2-4 5 4 7 10 7 3 0 5-2M9 5q8-2 13 7l-2 3M10 10q-2 5 4 4',
+ cube:'M12 2 2.9 7v10l9.1 5 9.1-5V7ZM3 7l9 5 9-5M12 12v10',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9.1 9a3 3 0 1 1 4.9 2.4c-1.6 1-2 1.6-2 2.6m0 3v.2',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.1',
+ move:'M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3M12 2v20m-3-3 3 3 3-3M9 5l3-3 3 3',
+ zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5M7 10h6m-3-3v6',
+ quiz:'M8 5H5v16h14V5h-3M8 3h8v4H8zM8 14l3 3 5-6',
+ list:'M4 6h1m0 6H4m0 6h1M9 6h11M9 12h11M9 18h11'
+};
+function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+function ornament(){
+ let text='<svg viewBox="-25 -25 50 50" aria-hidden="true"><circle r="23"/><circle r="20.5"/><circle r="4.3"/>';
+ for(let a=0;a<360;a+=30)text+='<path d="M0 -4.4Q-7 -14 0 -19.5Q7 -14 0 -4.4Z" transform="rotate('+a+')"/>';
+ return text+'</svg>'
+}
+const flag=()=>language==='en'?'<svg viewBox="0 0 30 18"><path fill="#cd3147" d="M0 0h30v6H0z"/><path fill="white" d="M0 6h30v6H0z"/><path fill="#477050" d="M0 12h30v6H0z"/></svg>':'<svg viewBox="0 0 30 18" style="stroke-linecap:butt"><path fill="#16417a" d="M0 0h30v18H0z"/><path stroke="white" stroke-width="4" d="m0 0 30 18M30 0 0 18"/><path stroke="#cd2743" stroke-width="1.5" d="m0 0 30 18M30 0 0 18"/><path stroke="#fff" stroke-width="6" d="M15 0v18M0 9h30"/><path stroke="#cd2743" stroke-width="3.5" d="M15 0v18M0 9h30"/></svg>';
+const $=i=>document.getElementById(i),PI=Math.PI,tau=2*PI,sin=Math.sin,cos=Math.cos,rad=a=>a*180/PI;
+const repeated=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const ink='#273d3b',brass='#cf963d',fuel='#f39d37',cold='#539bb3',gas='#974929';
+const paint=k=>!k?'none':k.startsWith('#')||k==='none'?k:'url(#'+k+')';
+function path(d,f,s=ink,w=1.6,e=''){return '<path d="'+d+'" fill="'+paint(f)+'" stroke="'+paint(s)+'" stroke-width="'+w+'" '+e+'/>'}
+function rect(x,y,w,h,f,r=0,s=ink,b=1.7,e=''){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+paint(f)+'" stroke="'+paint(s)+'" stroke-width="'+b+'" '+e+'/>'}
+function disk(x,y,r,f,s=ink,b=1.6,e=''){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+paint(f)+'" stroke="'+paint(s)+'" stroke-width="'+b+'" '+e+'/>'}
+function group(id,z,tr='',e=''){return '<g '+(id?'id="'+id+'" ':'')+(tr?'transform="'+tr+'" ':'')+e+'>'+z+'</g>'}
+const rotate=(a,x,y)=>'rotate('+a+' '+x+' '+y+')',translate=(x,y)=>'translate('+x+' '+y+')';
+function grad(id,colors,horiz=false){return '<linearGradient id="'+id+'" x1="0" x2="'+(horiz?1:0)+'" y1="0" y2="'+(horiz?0:1)+'">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'}
+const defs='<defs>'+grad('iron',['#163332','#45645c','#93a494','#3f5955','#243d3c'])+grad('ironV',['#243638','#567066','#879b92','#3e5852','#203335'],true)+grad('gun',['#1a2e2f','#41534d','#344441','#172a2c'])+grad('gunV',['#1e2c2d','#535f5b','#192829'],true)+grad('gold',['#935520','#eec276','#ffedaa','#d09541','#844724'])+grad('goldV',['#905526','#e6b964','#fff2c0','#ca9245','#925326'],true)+grad('copper',['#733119','#bf5827','#e29157','#ab4d27','#6f301d'])+grad('copV',['#74361e','#b1522b','#dd8a49','#aa4620','#74351e'],true)+grad('steel',['#444d49','#f8f3d9','#bfc4b6','#747d71'])+grad('steelV',['#59645e','#f4f3d7','#a1b0a7','#56635e'],true)+grad('barrel',['#30403d','#666a5e','#bca583','#74634b','#41473e'])+grad('steam',['#f5a735','#ffe9b3'])+grad('water',['#aecfce','#599da9'])+grad('mist',['#a1bdc6','#eff8ef'])+grad('smoke',['#baa897','#6e6c63'])+grad('fire',['#eea52d','#fff8a2','#f7601d'])+grad('mix',['#8abfce','#e2f7f0'])+grad('combust',['#ffbd39','#fe6621','#b93b1a'])+grad('glass',['#c6e4de','#698b87'])+'<pattern id="section" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="8" height="8" fill="#ddd6c2"/><path d="M4 0V8" stroke="#847963" stroke-width="1.6"/></pattern><pattern id="brick" width="52" height="22" patternUnits="userSpaceOnUse"><rect width="52" height="22" fill="#a24a2d"/><path d="M0 0H52M0 11H52M0 0V11M26 11V22" stroke="#f4d5a5" stroke-width="2"/></pattern><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0L6 3L0 6L1.7 3Z" fill="#375c53"/></marker></defs>';
+function rivet(x,y,r=3.25){return disk(x,y,r,'goldV',ink,.85)+disk(x-r*.32,y-r*.32,r*.32,'#ffecad','none')}
+function studs(x,y,n,dx,dy=0,r){return repeated(n,i=>rivet(x+i*dx,y+i*dy,r))}
+const bolt=(x,y,r=10)=>disk(x,y,r,'gold',ink,2)+disk(x,y,r*.54,'steelV',ink,1.3)+path('M'+(x-r*.27)+' '+(y+r*.24)+'l'+r*.53+' '+(-r*.48),'none',ink,1.4);
+function wheel(id,x,y,r,n=10){
+ return group(id,disk(x,y,r,'none',ink,5)+disk(x,y,r-4,'none','#72796f',6)+disk(x,y,r-12,'none',ink,14)+disk(x,y,r-12,'none','#a24328',9)+disk(x,y,r-12,'none','#e2985e',1)+repeated(n,j=>group('',path('M'+(x-10)+' '+(y-5)+'l6 -'+(r-30)+'h8l6 '+(r-30)+'Z','#a74929',ink,2)+path('M'+(x-4)+' '+(y-5)+'l2 -'+(r-31),'none','#ffb46f',1.8)+rivet(x,y-r+12,2.4),rotate(360*j/n,x,y)))+disk(x,y,19,'copper')+bolt(x,y,12));
+}
+function rod(id,w=15,f='steel'){return group(id,rect(0,-w/2,1,w,f,0,ink,2,'id="'+id+'body"')+rect(0,-w*.22,1,w*.44,'#36443f',0,'none',0,'id="'+id+'core"'))}
+const at=(id,k,val)=>$(id).setAttribute(k,val),tr=(id,a)=>at(id,'transform',a),move=(id,x,y)=>tr(id,translate(x,y));
+function join(id,x,y,X,Y){
+ let r=Math.hypot(X-x,Y-y),a=rad(Math.atan2(Y-y,X-x));
+ tr(id,translate(x,y)+' rotate('+a+')');at(id+'body','width',r);at(id+'core','width',r)
+}
+function tube(d,id,width=10){return path(d,'none',ink,width+4)+path(d,'none','#776a51',width+1)+path(d,'none','#dfd1af',width-2,'id="'+id+'pipe"')+path(d,'none','#fff9d6',width*.42,'stroke-dasharray="3 15" id="'+id+'"')}
+function stream(id,hot,a,dir=1){at(id+'pipe','stroke',hot?fuel:cold);at(id,'stroke-dashoffset',-dir*a*18)}
+function firebox(x,y,w,h,n){return group('',rect(0,0,w,h,'#4e251c',4)+rect(2,h-15,w-4,14,'combust',0,'none')+repeated(n,i=>group('fire'+i,path('M-7 0C-12 -9 -2 -17 -5 -29C3 -23 11 -9 6 0Z','fire','none')+path('M-4 0Q-3 -5 -1 -14Q8 -6 3 0Z','#fff2a1','none'),translate((i+.5)*w/n,h-4)))+repeated(n,i=>disk((i+.5)*w/n,h-1,4,'#42332d')),translate(x,y))}
+function burn(n,t,w,h){for(let i=0;i<n;i++)tr('fire'+i,translate((i+.5)*w/n,h-4)+' scale(1 '+((.76+.15*sin(t*9+1.66*i)+.055*cos(t*15+i))*h/30)+')')}
+function dim(id,condition){at(id,'opacity',condition?1:0)}
+function trimPlate(x,y,w,h,n){return rect(x,y,w,h,'iron',3)+studs(x+8,y+h/2,n,(w-16)/(n-1))}
+function capPin(x,y,X,Y,j){
+ let a=Math.atan2(Y-y,X-x),P=[x+16*cos(a),y+16*sin(a)];
+ return group('tag'+j,path('M'+P.join(' ')+'L'+X+' '+Y,'none','#fff5dc',5)+path('M'+P.join(' ')+'L'+X+' '+Y,'none','#704320',2)+disk(X,Y,4,'#ffcb71','#5c3c28',1.6)+disk(x,y,18,'#fcf9e9','#fff7db',5)+disk(x,y,17,ink,'#fff7db',1,'class="marker"')+'<text x="'+x+'" y="'+(y+.7)+'" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="bold" fill="#fffdf3">'+(j+1)+'</text>','','class="pin" role="button" tabindex="0"')
+}
+function pins(coords){return group('pins',coords.map((p,i)=>capPin(...p,i)).join(''))}
+const arrow=(d,id)=>path(d,'none','#375c53',4.5,'marker-end="url(#arrow)" id="'+id+'"');
+function floor(y){return rect(26,y,868,20,'brick',1)+rect(16,y-8,888,10,'steel',3)+path('M22 '+(y+22)+'H900','none','#34433f',3)}
+
+
+function lead(j,X,Y){
+ let g=$('tag'+j),p=g.children,c=p[3],x=+c.getAttribute('cx'),y=+c.getAttribute('cy'),a=Math.atan2(Y-y,X-x);
+ let d='M'+(x+16*cos(a))+' '+(y+16*sin(a))+'L'+X+' '+Y;
+ p[0].setAttribute('d',d);p[1].setAttribute('d',d);p[2].setAttribute('cx',X);p[2].setAttribute('cy',Y)
+}
+
+const flyX=454+Math.sqrt(238*238-57*57),flyY=367;
+function drawWatt(){
+ let z=floor(506)
+ // Boiler, cutaway and furnace.
+ +rect(28,263,85,220,'copV',37)+rect(34,286,73,137,'steam',19)+rect(34,343,73,84,'water',4)
+ +repeated(9,i=>disk(42+(i*19)%57,403,2+i%3,'#c7e9e9','#76a1a1',.8,'id="bubble'+i+'"'))
+ +rect(22,427,98,70,'brick',3)+firebox(33,439,76,45,7)+trimPlate(24,417,93,15,5)+trimPlate(22,485,98,13,6)
+ +rect(50,243,40,23,'goldV',7)+rect(44,238,51,9,'gold',2)+rect(51,231,38,7,'iron',2)
+ +disk(70,278,16,'gold',ink,2)+disk(70,278,12,'#fcf4da')+path('M70 279l6 -6',null,ink,2)+rivet(70,279,2)
+ // Piston guide, cylinder frame and stand.
+ +rect(193,117,6,137,'ironV',1)+rect(233,117,6,137,'ironV',1)
+ +rect(151,422,130,67,'ironV',7)+rect(143,482,146,16,'iron',3)+trimPlate(151,461,130,14,7)+rect(155,244,122,168,'ironV',5)
+ +rect(161,244,110,168,'section')+rect(168,243,96,170,'mist')+rect(168,243,96,170,'steam',0,'none',0,'id="topFill"')
+ +tube('M109 304H132','feed')+tube('M132 304V254H168','up')+tube('M132 304V402H168','dn')
+ +tube('M264 254H308V379','oUp')+tube('M308 379H366V404','drain')+tube('M264 402H308V379','oDn')
+ +rect(301,370,15,14,'steel',2)
+ +repeated(4,i=>group('valve'+i,rect(-8,-11,16,22,'goldV',3)+disk(0,0,9,'#254041')+rect(-6,-2,12,4,'#fff8df',1,'none'),translate(i<2?145:291,i%2?402:254)))
+ +group('piston',rect(-6,-130,12,131,'steelV')+rect(-48,-10,96,20,'goldV',2)+rect(-48,-6,96,3,'gun')+rect(-48,3,96,3,'gun')+rect(-20,-139,40,18,'iron',2))
+ +trimPlate(146,229,140,16,6)+trimPlate(146,412,140,16,6)
+ +rect(199,216,34,13,'goldV',3)+rect(204,207,24,10,'steelV',2)
+ +group('cross',rect(-27,-9,54,18,'iron',4)+rect(-16,-11,32,22,'copper',4))
+ +rod('tie',11,'gold')+group('wjoint',bolt(0,0,10))
+ // Condenser bath. The constricted coil is diagrammatic.
+ +rect(326,396,80,101,'ironV',3)+rect(331,400,70,91,'water',4)
+ +rect(344,403,44,74,'mist',11)+rect(345,451,42,18,'water',3,'none')
+ +repeated(4,i=>path('M333 '+(411+21*i)+'q8 -6 15 0t15 0t15 0t16 0',null,'#d7f0e2',2))
+ +repeated(3,i=>disk(354+i*11,425,3,'#7daab7','none',0,'id="drop'+i+'"'))
+ +rect(325,390,82,12,'gold',3)+rect(350,377,32,15,'copV',3)
+ // Central support and flywheel carrier.
+ +path('M417 480L437 161H471L491 480Z','ironV')+rect(443,189,22,267,'gunV',4)
+ +repeated(2,i=>rect(423,156+305*i,62,15,'gold',3))+rect(413,475,82,14,'iron',2)+trimPlate(405,486,98,12,6)
+ +rect(418,143,72,16,'iron',4)+path('M425 144V125A29 29 0 0 1 483 125V144Z','goldV')
+ +path('M619 499L665 365H705L752 499Z','ironV')+trimPlate(611,486,149,12,7)
+ +wheel('fly',flyX,flyY,123,12)
+ +group('beam',path('M207 120L430 109Q454 95 478 109L701 120V136L478 147Q454 161 430 147L207 136Z','iron',ink,2.4)
+ +path('M245 128h178M485 128h177',null,'#cfb26d',3)+studs(251,119,5,39,0,2.4)+studs(501,119,5,39,0,2.4)+bolt(216,128,15)+bolt(692,128,15))
+ +bolt(454,128,24)
+ +rod('crank',23,'copper')+bolt(flyX,flyY,15)+rod('rod',16,'gold')+group('rodTop',bolt(0,0,12))+group('rodBottom',bolt(0,0,15))
+ +arrow('M187 274V332','down')+arrow('M246 380V325','upward')
+ +pins([[48,181,70,243],[303,177,260,233],[394,325,380,397],[488,47,457,127],[846,242,762,283],[803,65,688,125]]);
+ return z
+}
+function animateWatt(t){
+ let a=t*tau,x=flyX+57*sin(a),y=flyY+57*cos(a),d=Math.hypot(x-454,y-128),b=Math.atan2(y-128,x-454)-Math.acos((238*238+d*d-239*239)/(476*d)),X=454+238*cos(b),Y=128+238*sin(b),L=908-X,M=256-Y,h=M+Math.sqrt(4900-(L-216)**2),p=h+130;
+ tr('beam',rotate(rad(b),454,128));tr('fly',rotate(-360*t,flyX,flyY));
+ join('tie',L,M,216,h);move('wjoint',216,h);move('cross',216,h);
+ join('rod',X,Y,x,y);join('crank',flyX,flyY,x,y);move('rodTop',X,Y);move('rodBottom',x,y);
+ move('piston',216,p);
+ let down=t<.5;at('topFill','y',down?243:p);at('topFill','height',down?p-243:413-p);
+ for(let i=0;i<4;i++){let opened=(i===0||i===3)===down;tr('valve'+i,translate(i<2?145:291,i%2?402:254)+' rotate('+(opened?0:90)+')')}
+ for(let id of ['up','dn','oUp','oDn']){let live=(id==='up'||id==='oDn')===down;stream(id,id[0]!=='o',12*t);dim(id,live)}
+ let d1=Math.min(62,p-274),d2=Math.min(62,382-p);
+ at('down','d','M187 262v'+Math.max(3,d1-14));at('upward','d','M246 394v-'+Math.max(3,d2-14));
+ dim('down',down&&d1>24);dim('upward',!down&&d2>24);
+ for(let i=0;i<9;i++)at('bubble'+i,'cy',407-58*((2*t+i*.372)%1));
+ for(let i=0;i<3;i++)at('drop'+i,'cy',420+31*((3*t+i*.31)%1));
+ burn(7,a,76,45);
+ stream('feed',true,12*t);stream('drain',false,12*t);
+ lead(5,X+.29*(x-X),Y+.29*(y-Y));lead(1,247,p);
+}
+
+function drawLoco(){
+ const f=420;let z=
+ // Wheels roll towards the left. The exterior background is fixed on the locomotive.
+ rect(7,485,906,14,'steel',2)+rect(8,499,903,7,'gun',2)+group('track',repeated(15,i=>rect(i*91*tau/8-80,506,46,15,'#87522e',2)+rivet(i*91*tau/8-55,514)))
+ +group('cloud',repeated(8,i=>disk(127,53,10,'#6e746e','none',0,'id="cloud'+i+'"')))
+ +path('M42 101H142L136 111L126 168H69L56 111Z','gunV')+rect(41,95,101,12,'iron',4)+rect(54,107,79,7,'gold',2)+rect(66,152,66,15,'gold',2)
+ +rect(633,121,30,39,'copV',4)+rect(628,117,39,9,'gold',2)
+ +rect(74,157,741,143,'iron',25)
+ +rect(323,104,97,105,'goldV',34)+rect(313,144,117,16,'gold',6)
+ +rect(708,87,177,214,'ironV',9)
+ +path('M690 87Q710 70 749 70H851Q885 70 905 87V94H690Z','gun')+rect(694,94,207,6,'gold')
+ +repeated(2,i=>rect(725+i*78,113,63,78,'goldV',9)+rect(731+i*78,118,51,67,'glass',5)+rect(753+i*78,117,6,70,'ironV',1))
+ +rect(722,210,149,67,'gunV',5)+rect(731,217,131,52,'ironV',4,'#dbb774')
+ +rect(55,167,119,128,'gun',13)+rect(107,162,20,137,'goldV',6)
+ +repeated(5,i=>rect(178+i*114,155,15,144,'goldV',4))
+ +rect(18,239,57,15,'iron',3)+rect(26,209,29,30,'goldV',6)+rect(17,214,11,21,'#ffc860',3)
+ +group('cut',
+ rect(87,170,708,113,'section',7)+rect(92,175,699,103,'water',4)
+ +rect(331,117,81,69,'steam',20,'none')+rect(153,175,563,31,'steam',1,'none')
+ +rect(709,199,89,80,'brick',5)+firebox(720,209,67,59,6)
+ +rect(90,175,64,100,'smoke',3)
+ +repeated(3,i=>path('M719 '+(217+i*21)+'H151','none',ink,15)+path('M719 '+(217+i*21)+'H151','none',gas,11)+path('M719 '+(217+i*21)+'H151','none','#ffb54d',5,'id="gas'+i+'" stroke-dasharray="14 29"'))
+ +repeated(10,i=>disk(201+48*i,211+i%2*34,3,'#daefe8','none',0,'id="fizz'+i+'"'))
+ +path('M119 221Q78 206 95 164V100','none','#6d6960',23)
+ +path('M119 221Q78 206 95 164V100','none','#dfaa73',6,'id="smokepath" stroke-dasharray="5 13"')
+ +tube('M372 132V188H178V315H130','feed',11)
+ +tube('M121 339V235Q121 217 98 206V117','escape',9))
+ +trimPlate(27,292,864,23,29)+rect(34,315,828,13,'copper',1)+rect(14,289,26,54,'copper',3)
+ +rect(4,295,12,41,'gun',4)
+ +path('M818 329H881V438H818Z','gunV')
+ +repeated(5,i=>rect(822,335+i*21,56,8,'steel',2))
+ +rect(34,332,105,117,'ironV',9)+rect(57,383,77,65,'iron',6)
+ +rect(158,376,258,8,'iron',2)+rect(158,407,258,8,'iron',2)
+ +rect(633,365,45,63,'ironV',3)
+ +group('ax',repeated(2,i=>rect(405+i*214,339,137,29,'gun',5)+studs(421+i*214,354,5,26)))
+ +wheel('front',99,447,37,8)
+ +wheel('drive',472,393,91,12)+wheel('coupled',686,393,91,12)
+ +rect(51,345,142,95,'iron',8)+rect(88,325,72,29,'ironV',4)
+ +rect(45,340,15,103,'goldV',4)+rect(183,340,15,103,'goldV',4)
+ +group('cut2',tube('M178 276V316H136V332','bridgeIn',9)+tube('M117 333V273','bridgeOut',9)+rect(58,353,128,80,'section',2)+rect(60,360,122,66,'mist')+rect(60,360,120,66,'steam',0,'none',0,'id="locoFill"')
+ +tube('M130 332H66V363','portL')+tube('M130 332H175V363','portR')
+ +rect(104,321,42,23,'iron',4)+rect(108,325,34,15,'#fce5b0',3)
+ +group('slideValve',rect(-8,324,16,16,'copper',2)))
+ +group('piston',rect(0,-6,141,12,'steel')+group('cut3',rect(-10,-33,20,66,'gold',2)+rect(-7,-33,3,66,'gun')+rect(3,-33,3,66,'gun')))
+ +rect(182,381,18,24,'ironV',2)+group('slider',rect(-19,-11,38,22,'iron',3))
+ +group('nose',rect(51,346,146,91,'iron',7)+rect(49,342,17,100,'goldV',3)+rect(181,342,17,100,'goldV',3)+studs(60,359,5,0,16))
+ +rod('radius',21,'copper')+rod('radius2',21,'copper')
+ +bolt(472,393,16)+bolt(686,393,16)
+ +rod('link',14,'steel')+rod('conrod',17,'gold')+group('head',bolt(0,0,10))+group('pinA',bolt(0,0,15))+group('pinB',bolt(0,0,13))
+ +group('flow',arrow('M77 391H101','goRight')+arrow('M163 391H141','goLeft'))
+ +pins([[865,160,770,237],[560,105,467,236],[245,88,372,136],[36,392,82,380],[337,471,384,395],[629,480,707,428]]);
+ return z
+}
+function animateLoco(t){
+ let a=t*tau,r=47,dx=-r*cos(a),dy=r*sin(a),x=472+dx,y=393+dy,u=x-Math.sqrt(210*210-dy*dy),p=u-141,forward=t<.5;
+ tr('drive',rotate(-360*t,472,393));tr('coupled',rotate(-360*t,686,393));tr('front',rotate(-360*t*2.5,99,447));
+ move('track',(t*91*tau)%(91*tau/8),0);
+ join('radius',472,393,x,y);join('radius2',686,393,x+214,y);join('conrod',u,393,x,y);join('link',x,y,x+214,y);
+ move('pinA',x,y);move('pinB',x+214,y);move('head',u,393);move('slider',u,393);move('piston',p,393);
+ move('slideValve',125+(forward?8:-8),0);
+ at('locoFill','x',forward?60:p);at('locoFill','width',forward?p-60:182-p);
+ stream('feed',true,t*16);stream('escape',false,t*16);stream('portL',forward,t*12,forward?1:-1);stream('portR',!forward,t*12,forward?-1:1);
+ dim('goRight',forward&&p>117);dim('goLeft',!forward&&p<124);
+ for(let i=0;i<3;i++)at('gas'+i,'stroke-dashoffset',-t*43*10);
+ for(let i=0;i<10;i++)at('fizz'+i,'cy',269-62*((i*.47+2*t)%1));
+ at('smokepath','stroke-dashoffset',-t*180);
+ for(let i=0;i<8;i++){let f=(i/8+t*2)%1,k='cloud'+i;at(k,'cx',94+121*f*f);at(k,'cy',86-f*66);at(k,'r',10+20*f);at(k,'opacity',.51*(1-f))}
+ burn(6,a,67,59);stream('bridgeIn',true,16*t);stream('bridgeOut',false,16*t);
+ lead(4,u+(x-u)*.55,393+(y-393)*.55);
+ lead(5,x+214,y);
+}
+
+function valve(i,x){
+ let z=rect(x-17,21,34,11,'gold',2)+rect(x-17,76,34,9,'steel',2)
+ +group('spring'+i,repeated(6,j=>path('M'+(x-12)+' '+(34+j*7)+'l24 4 -24 3',null,ink,3)))
+ +group('stem'+i,rect(x-4,9,8,121,'steelV',2)+rect(x-18,18,36,9,'copper',3)+path('M'+(x-4)+' 117l-23 13h54l-23 -13Z','steel',ink,2.1));
+ return z
+}
+function drawOtto(){
+ return path('M337 288H585L623 472L605 502H309L296 472Z','section')
+ +path('M348 289H574L611 468L596 491H321L308 468Z','#dbccaa')
+ +rect(279,492,361,22,'iron',4)+rect(289,514,341,9,'gold',3)
+ +studs(295,503,9,41)
+ // Open passages under the poppet valves.
+ +path('M147 78H395V128M772 78H525V128',null,ink,55)
+ +path('M147 78H395V128M772 78H525V128',null,'section',50)
+ +path('M147 78H395V128',null,'#a8cdd8',34)+path('M772 78H525V128',null,'#b3a998',34)
+ +rect(139,44,16,69,'ironV',3)+rect(765,44,16,69,'ironV',3)
+ +group('inflow',path('M107 78H395V138L406 162',null,'#287b9b',7,'id="fresh" stroke-dasharray="5 17"')+arrow('M190 78H278','arIn'))
+ +group('outflow',path('M517 163L525 138V78H812',null,'#5d5749',7,'id="burnt" stroke-dasharray="5 17"')+arrow('M607 78H697','arOut'))
+ +rect(307,103,309,245,'ironV',8)+rect(319,112,282,236,'section',3)
+ +repeated(9,i=>rect(291,148+i*21,38,10,'steel',3)+rect(591,148+i*21,38,10,'steel',3))
+ +rect(327,129,266,218,'#dbccaa',0,ink)
+ +rect(347,130,226,218,'#c7bd9e',0,ink)
+ +rect(347,130,226,120,'mix',0,'none',0,'id="charge"')
+ +group('atoms',repeated(34,i=>disk(361+i*73%203,155,2+i%3,'#35728b','none',0,'id="particle'+i+'"')))
+ +rect(372,97,46,34,'#a8cdd8',0,'none')+rect(502,97,46,34,'#b3a998',0,'none')
+ +rect(326,97,43,33,'section',3)+rect(551,97,43,33,'section',3)+rect(420,98,80,31,'section',2)
+ +valve(0,395)+valve(1,525)
+ +rect(453,27,14,107,'#eedfc2',3)+rect(449,59,22,44,'#faf6e5',5)+rect(453,18,14,18,'gold',3)
+ +repeated(5,i=>rect(445,54+i*8,30,7,'#f2e7d0',3))
+ +rect(442,99,36,13,'gold',2)+rect(448,112,24,16,'steelV',2)
+ +path('M450 127v12h6M462 128v8',null,ink,3)
+ +group('spark',path('M455 142L464 132L462 141L471 138L457 154L460 145Z','#fff39b','#c75518',1.8))
+ +group('flash',repeated(14,i=>path('M455 142Q'+(393+7*i)+' 138 '+(353+15*i)+' 148',null,i%2?'#ffeb8c':'#fff4bd',4)))
+ +group('turn',disk(460,419,84,'ironV',ink,3)+disk(460,419,72,'gun',ink,3)
+ +repeated(8,i=>group('',disk(460,363,12,'#dbccaa',ink,2)+rivet(460,341),rotate(45*i,460,419)))
+ +path('M445 354L425 440Q460 469 495 440L475 354Z','copper',ink,3))
+ +bolt(460,419,19)+rod('shaft',30,'gold')+group('bigEnd',bolt(0,0,20))
+ +group('piston',rect(-112,-37,224,64,'steelV',4,ink,2)
+ +repeated(3,i=>rect(-112,-31+i*7,224,3,'gun'))+path('M-80 27Q-47 -14 -24 3L-16 27M80 27Q47 -14 24 3L16 27','none','#52635b',3)
+ +rect(-24,-12,48,32,'gold',10)+bolt(0,0,14))
+ +group('dir',arrow('M243 174V258','down')+arrow('M243 267V182','upward'))
+ +pins([[303,31,390,118],[612,32,534,118],[704,184,464,134],[709,316,568,277],[218,374,421,349],[711,450,524,430]]);
+}
+function animateOtto(t){
+ let stage=Math.min(3,Math.floor(t*4)),f=t*4-stage,a=t*2*tau,x=460+68*sin(a),y=419-68*cos(a),p=y-Math.sqrt(161*161-68*68*sin(a)**2),h=p-37-130;
+ move('piston',460,p);move('bigEnd',x,y);join('shaft',460,p,x,y);tr('turn',rotate(720*t,460,419));
+ at('charge','height',h);at('charge','fill',paint(['mix','mix',f<.32?'combust':'steam','smoke'][stage]));
+ for(let i=0;i<34;i++){
+ let k='particle'+i;at(k,'cy',134+Math.max(3,h-9)*((i*.389+t*4)%1));at(k,'fill',['#437e95','#18546c','#ee6921','#756655'][stage]);at(k,'opacity',stage===0?.55*f:stage===1?.43+.5*f:stage===2?.71:.55*(1-f))
+ }
+ for(let i=0;i<2;i++){
+ let d=stage===(i?3:0)?Math.min(1,Math.max(0,Math.sin(PI*f))*3)*17:0;
+ lead(i,i?525:395,126+d);move('stem'+i,0,d);tr('spring'+i,translate(0,32+d)+' scale(1 '+((43-d)/43)+') '+translate(0,-32))
+ }
+ lead(3,562,p-15);lead(4,460+(x-460)*.46,p+(y-p)*.46);lead(5,515,470);
+ dim('inflow',stage===0);dim('outflow',stage===3);dim('spark',t>=.48&&t<=.513);dim('flash',stage===2&&f<.11);
+ dim('upward',stage%2);dim('down',!(stage%2));at('fresh','stroke-dashoffset',-t*22*60);at('burnt','stroke-dashoffset',-t*22*60)
+}
+
+const data={
+ watt:{
+ title:['Watt gőzgépe','Watt’s steam engine'],short:['Gőzgép','Steam engine'],dates:['1769 · külön kondenzátor','1769 · separate condenser'],
+ draw:drawWatt,animate:animateWatt,
+ colors:[['#e39727','Friss gőz','Live steam'],['#4d8da7','Távozó gőz','Exhaust steam'],['#83b7b9','Víz','Water']],
+ steps:[
+ ['Lefelé','Downstroke','A gőz felülről nyomja a dugattyút','Steam pushes the piston down','Felül gőz áramlik a hengerbe. A dugattyú alatt a gőz a hideg kondenzátorba jut. A nyomáskülönbség lefelé mozgatja a dugattyút, ezért a himba jobb vége felemelkedik.','Steam enters the top of the cylinder. Steam below the piston flows to the cold condenser. The pressure difference pushes the piston down and raises the right end of the beam.'],
+ ['Felfelé','Upstroke','A másik oldal kap gőzt','Steam enters from below','A szelepek átváltanak. Most alul érkezik a gőz, a felső tér pedig a kondenzátorhoz kapcsolódik. A dugattyú felemelkedik. Figyeld meg, hogy a lendkerék továbbra is ugyanarra forog!','The valves switch. Steam now enters below the piston while the upper space connects to the condenser. The piston rises. Notice how the flywheel keeps turning in the same direction.']],
+ parts:[
+ ['Kazán','Boiler','A tűz felmelegíti a vizet. A keletkező gőz a csövön át jut a szelepekhez. A tüzelőanyag a hengeren kívül ég el.','The fire heats water. Steam travels through a pipe to the valves. Fuel burns outside the cylinder.'],
+ ['Henger és dugattyú','Cylinder and piston','A dugattyú elválasztja a henger két terét. Ebben a kettős működésű gépben a gőz felváltva a két oldalára hat.','The piston separates two spaces. This engine is double-acting, so steam works on each side in turn.'],
+ ['Külön kondenzátor','Separate condenser','A használt gőz itt hűl le. Vízzé csapódik le, és a térben leesik a nyomás. A munkahenger közben forró maradhat.','Spent steam cools here. As it condenses into water, pressure falls. The working cylinder can stay hot.'],
+ ['Himba','Beam','A gerenda a középső csap körül billen. Miközben az egyik vége emelkedik, a másik süllyed.','The beam pivots on the central bearing. As one end rises, the other falls.'],
+ ['Lendkerék','Flywheel','A nehéz kerék forgás közben energiát tárol. Átsegíti a gépet azokon a helyzeteken, amelyekben a dugattyú irányt vált.','The heavy wheel stores energy as it turns. It carries the engine through each change in piston direction.'],
+ ['Hajtórúd és forgattyú','Connecting rod and crank','A rúd a himba mozgását a tengelytől távolabb lévő csapra viszi át. A forgattyú az ábrán a lendkerékkel együtt fordul.','The rod transmits beam motion to a pin offset from the shaft. The crank turns with the flywheel.']],
+ story:['Miért számított, hol hűl le a gőz?','Why did it matter where steam cooled?','A korábbi Newcomen-gépeken minden ciklusban lehűlt a munkahenger. James Watt 1769-ben szabadalmaztatta a külön kondenzátort. Így kevesebb tüzelőanyag kellett a henger újbóli felmelegítéséhez. A későbbi forgó tengelyről már malmokat és gyári gépeket is hajthattak.','In earlier Newcomen engines, the working cylinder cooled down each cycle. James Watt patented his separate condenser in 1769. It reduced the fuel needed to reheat the cylinder. Later rotary engines could drive mills and factory machinery.'],
+ task:['Hol csapódik le a gőz Watt gépében?','Where does the steam condense?',['A munkahengerben','In the working cylinder'],['A külön hűtött edényben','In the separate cooled vessel'],1,'A gőz a kondenzátorban hűl le, miközben a henger forró marad.','Steam cools in the condenser while the cylinder stays hot.'],
+ info:['A makett Watt elvén működő, 1800 körüli, kettős működésű, egyszerű forgattyús változatot mutat. A korábbi nap- és bolygókerekes hajtástól eltér. A rudazat és a szelepek egyszerűsítettek. A légszivattyú és a víz visszavezetése nincs feltüntetve.','This model illustrates a double-acting engine of about 1800 using Watt’s principle and a plain crank. Early versions used sun-and-planet gears. Linkages and valves are simplified. The air pump and water return are omitted.'],
+ sources:[['Science Museum · 1769','https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/'],['Science Museum Group · James Watt & Co.','https://collection.sciencemuseumgroup.org.uk/objects/co424114/model-of-a-double-acting-beam-type-condensing-engi-beam-engine-model'],['ASME · Boulton & Watt','https://www.asme.org/about-asme/engineering-history/landmarks/111-boulton-watt-rotative-steam-engine']]
+ },
+ loco:{
+ title:['A gőzmozdony','The steam locomotive'],short:['Gőzmozdony','Locomotive'],dates:['19. század · vasút','19th century · railways'],
+ draw:drawLoco,animate:animateLoco,
+ colors:[['#bd572d','Forró égéstermék','Hot flue gas'],['#e39727','Friss gőz','Live steam'],['#4d8da7','Távozó gőz','Exhaust steam'],['#83b7b9','Víz','Water']],
+ steps:[
+ ['Tolás','Push','A dugattyú jobbra halad','The piston travels right','Balról friss gőz érkezik. A dugattyú jobbra tolja a rudazatot, a jobb oldali gőz távozik. A hajtórúd a kerék középpontjától távolabb lévő csaphoz kapcsolódik.','Fresh steam enters on the left. The piston pushes the rods to the right as steam escapes from the other side. The connecting rod is pinned to the wheel away from its centre.'],
+ ['Húzás','Pull','A dugattyú visszatér','The piston returns','Most jobbról jut gőz a hengerbe. A dugattyú balra húzza a rudazatot. A kerék ekkor már a második félfordulatát teszi meg. Figyeld meg, merre mozog a sín a mozdonyhoz képest!','Steam now enters on the right, pulling the linkage left. The wheel completes the second half of its turn. Watch the track move relative to the engine.']],
+ parts:[
+ ['Tűzszekrény','Firebox','A tűztérből forró égéstermék áramlik a kazán csöveibe. Kövesd a vöröses csöveket a kémény felé!','Hot combustion gases flow from the firebox through tubes in the boiler. Follow the red tubes towards the chimney.'],
+ ['Kazán és füstcsövek','Boiler and tubes','A csövek körüli víz a csövekben haladó égésterméktől kap hőt. A füst és a víz a cső falának két külön oldalán marad.','Hot gases inside the tubes heat the water around them. The tube walls keep water and smoke separate.'],
+ ['Gőzdóm','Steam dome','A víz feletti térből gyűlik ide a gőz. Innen jut a vezérléshez, amely felváltva a dugattyú két oldalára engedi.','Steam collects above the water and travels to a valve that admits it to opposite sides of the piston in turn.'],
+ ['Henger és vezérlés','Cylinder and valve','A tolattyú szabályozza, honnan érkezik és merre távozik a gőz. A használt gőz a kémény felé áramolva segíti a tűz huzatát.','The slide valve controls admission and exhaust. Spent steam blows up the chimney and increases the draught through the fire.'],
+ ['Hajtórúd','Connecting rod','Kövesd a végpontjait! Az egyik egyenesen csúszik, a másik kört ír le. A rúd két vége közötti távolság állandó.','Follow the ends of the rod. One slides in a straight line. The other traces a circle. The distance between them stays constant.'],
+ ['Csatolt kerekek','Coupled wheels','A két nagy kerék csapjait csatlórúd köti össze. Így mindkét kerék részt vesz a mozdony hajtásában. A kis kerék szabadon gördül.','A coupling rod links the pins on the two large wheels, so both drive the locomotive. The small wheel rolls freely.']],
+ story:['Hogyan került a gőzgép a sínekre?','How did steam power take to the rails?','A mozdony magával vitte a kazánt, a vizet és a tüzelőanyagot. A vasúton nagy tömegű árut lehetett rendszeresen szállítani. Hasonlítsd össze Watt helyhez kötött gépével! A mozdonyon a dugattyú rudazata közvetlenül a hajtókereket forgatja.','A locomotive carried its boiler, water and fuel. Railways could move heavy goods on regular services. Compare it with Watt’s stationary engine. The locomotive linkage drives the wheel directly.'],
+ task:['Mi áramlik a kazán hosszú, vörös csöveiben?','What flows through the long red boiler tubes?',['Forró égéstermék','Hot combustion gases'],['A hengerbe tartó gőz','Steam bound for the cylinder'],0,'A csövek kívülről vízzel érintkeznek. A hőt a belsejükben haladó gázok adják át.','The tubes are surrounded by water. Gases inside the tubes transfer heat to it.'],
+ info:['A metszet egy 19. századi gőzmozdony fő részeit egyetlen síkban mutatja. A túloldali henger, a vezérmű rudazata, a vízbetáplálás és a szerkocsi kimaradt. A hajtás szakaszait az egyszerűség kedvéért két félfordulatra bontottuk.','This section projects the main parts of a 19th-century locomotive onto one plane. The second cylinder, valve linkage, water feed and tender are omitted. The working cycle is simplified to two half-turns.'],
+ sources:[['Bathurst Rail Museum','https://museumsbathurst.com.au/wp-content/uploads/2020/05/How-a-steam-engine-works-worksheet.pdf'],['Queensland Museum','https://www.museum.qld.gov.au/-/media/project/qm/qm-website/learn-and-discover/learning-resources-platform/pdfs/l/qm160-locomotives-at-work-20230119.pdf?rev=5cf52f984448429488570abf185be447'],['Deutsches Technikmuseum','https://artsandculture.google.com/story/what-s-a-steam-engine-deutsches-technikmuseum/OQWx9RekSvVUJQ?hl=en']]
+ },
+ otto:{
+ title:['A négyütemű Otto-motor','The four-stroke Otto engine'],short:['Otto-motor','Otto engine'],dates:['1876 · Otto gázmotorja','1876 · Otto’s gas engine'],
+ draw:drawOtto,animate:animateOtto,
+ colors:[['#4291b0','Friss keverék','Fresh mixture'],['#e07525','Égés és tágulás','Combustion and expansion'],['#786352','Kipufogógáz','Exhaust gas']],
+ steps:[
+ ['Szívás','Intake','A keverék beáramlik','Mixture enters','A dugattyú lefelé halad. A nyitott szívószelepen át levegő és üzemanyag keveréke jut a hengerbe. A kipufogószelep zárva marad.','The piston moves down. A mixture of air and fuel enters through the open intake valve. The exhaust valve stays closed.'],
+ ['Sűrítés','Compression','Ugyanannyi gáz kisebb térben','The gas is compressed','Mindkét szelep zárva van. A dugattyú felfelé halad, a keverék nyomása és hőmérséklete nő. A felső holtpont közelében a gyertya szikrát ad.','Both valves are closed. As the piston rises, the pressure and temperature of the mixture increase. A spark ignites the charge near the top.'],
+ ['Munkaütem','Power','A táguló gáz munkát végez','Expanding gas does work','Az égéskor forró, nagy nyomású gáz keletkezik. Lefelé nyomja a dugattyút. A hajtórúd elfordítja a forgattyústengelyt. Mindkét szelep zárva van.','Combustion produces hot gas at high pressure. The gas pushes the piston down. The connecting rod turns the crankshaft. Both valves are closed.'],
+ ['Kipufogás','Exhaust','Az égéstermék távozik','Burnt gases leave','A kipufogószelep kinyílik. Az emelkedő dugattyú kitolja az égésterméket. A főtengely a ciklus végére két teljes fordulatot tett meg.','The exhaust valve opens. The rising piston pushes out the burnt gases. The shaft completes its second revolution.']],
+ parts:[
+ ['Szívószelep','Intake valve','A bal oldali szelep szíváskor kinyílik, és beengedi a keveréket. Ha zárva van, felfekszik a szelepülékre.','The left valve opens during intake to let in the mixture. It rests against its seat when closed.'],
+ ['Kipufogószelep','Exhaust valve','A jobb oldali szelep kipufogáskor nyit utat a távozó égésterméknek.','The right valve opens during the exhaust stroke to let burnt gases escape.'],
+ ['Gyújtógyertya','Spark plug','A két szelep között látod. Lassítsd le a motort, és keresd meg azt a pillanatot, amikor a sűrítés végén szikra jelenik meg!','Look between the valves. Slow the engine down and spot the spark at the end of compression.'],
+ ['Dugattyú','Piston','A hengerben fel-le mozog. Amikor emelkedik, a fölötte lévő tér kisebb lesz.','The piston moves up and down in the cylinder. As it rises, the space above it becomes smaller.'],
+ ['Hajtórúd','Connecting rod','A dugattyút a forgattyústengelyhez köti. A munkaütemben a dugattyú ad át energiát a tengelynek, a többi ütemben fordítva.','The rod connects piston and crankshaft. The piston delivers energy to the shaft during the power stroke. Energy flows the other way during the other strokes.'],
+ ['Forgattyústengely és lendkerék','Crankshaft and flywheel','A forgó tömeg energiát tárol. Ez segíti át az egyhengeres gépet a szívás, a sűrítés és a kipufogás ütemén.','Rotating mass stores energy. It helps this single-cylinder engine through the intake, compression and exhaust strokes.']],
+ story:['Hová tűnt a kazán?','Where did the boiler go?','Nikolaus August Otto 1876-ban sikeres négyütemű gázmotort épített. Az itt látható, későbbi benzinmotor ugyanazt a négy ütemet követi. Az üzemanyag a hengerben ég el. Hasonlítsd össze a gőzgéppel, ahol a tűz előbb vizet melegít!','Nikolaus August Otto built a successful four-stroke gas engine in 1876. This later petrol engine follows the same four strokes. Fuel burns inside the cylinder. Compare that with a steam engine, where the fire first heats water.'],
+ task:['Hány főtengelyfordulatra jut egy munkaütem egy hengerben?','How many crankshaft revolutions are there per power stroke in one cylinder?',['Egyre','One'],['Kettőre','Two'],['Négyre','Four'],1,'Egy ütem fél fordulat. A négy ütem összesen 720°-ot tesz ki.','Each stroke takes half a turn. Four strokes cover 720° in all.'],
+ info:['A makett szikragyújtású benzinmotort mutat. A gyújtás és a szelepek időzítése szemléltető. A vezérművet elhagytuk. A dugattyú és a gyertya közötti hézagot felnagyítottuk.','This model shows a spark-ignition petrol engine. Spark and valve timings are illustrative. The valve mechanism is omitted. The clearance between piston and spark plug is exaggerated.'],
+ sources:[['Science Museum Group · Otto','https://collection.sciencemuseumgroup.org.uk/objects/co8405692/replica-otto-four-stroke-engine'],['NASA · Glenn Research Center','https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/internal-combustion-engine-otto-cycle/']]
+ }
+};
+
+Object.assign(icons,{play:'M6 3l14 9-14 9Z',pause:'M8 4v16M16 4v16',slab:'M3 4H21V20H3ZM7 4L3 8M12 4L3 13M17 4L3 18M21 5L6 20M21 10L11 20M21 15L16 20'});
+const set=(key,v)=>$(key).innerHTML=v,pressed=(key,p)=>at(key,'aria-pressed',String(p)),tx=(a,j=0)=>a[j+ +(language==='en')];
+const config=new URLSearchParams(location.search),labels=Object.keys(data),storeState={};
+let k=labels.includes(config.get('model'))?config.get('model'):'watt',m=data[k],active=-1,t=.151,tag=0,showTags=true,cut=true,zoomed=false,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,rate=1,answer=null,stamp=null;
+function play(v){
+ playing=v;stamp=null;set('play',icon(v?'pause':'play')+(v?T('Szünet','Pause'):T('Indítás','Play')));pressed('play',v)
+}
+function updateButtons(){
+ $('shell').hidden=k!=='loco';set('shell',icon('slab')+T('Metszet','Cutaway'));pressed('shell',cut);
+ if(k==='loco'){$('legend').style.visibility=cut?'visible':'hidden';$('legend').style.display='flex';for(let id of ['cut','cut2','cut3','flow'])dim(id,cut);dim('nose',!cut)}
+ set('tags',icon(showTags?'eye':'off')+T('Jelölések','Labels'));pressed('tags',showTags);
+ $('pins').style.display=showTags?'':'none';
+ set('bigger',icon(zoomed?'reduce':'zoom')+(zoomed?T('Alapméret','Fit'):T('Nagyítás','Zoom in')));pressed('bigger',zoomed);$('viewport').classList.toggle('zoomed',zoomed);
+}
+function choose(j){
+ tag=j;
+ m.parts.forEach((s,i)=>{pressed('part'+i,i===tag);pressed('tag'+i,i===tag);$('tag'+i).querySelector('.marker').setAttribute('fill',tag===i?'#a84420':ink)});
+ $('sparkView').hidden=!(k==='otto'&&tag===2);set('sparkView',T('Megnézem a szikrát','Show the spark'));
+ set('partTitle',tx(m.parts[tag]));set('inspect',tx(m.parts[tag],2))
+}
+function question(){
+ let q=m.task,right=q[q.length-3],answers=q.slice(2,-3);set('task',tx(q));
+ set('answers',answers.map((a,i)=>'<button id="q'+i+'">'+tx(a)+'</button>').join(''));
+ function check(){
+  let win=right===answer;
+  answers.forEach((a,i)=>{pressed('q'+i,i===answer);$('q'+i).className=i!==answer?'':win?'correct':'wrong';set('q'+i,(i===answer?win?'✓ ':'✗ ':'')+tx(a))});
+  set('feedback',answer===null?'':win?T('Helyes! ','Correct! ')+tx(q,q.length-2):T('Nézd meg még egyszer, majd próbáld újra!','Look again and try once more.'))
+ }
+ answers.forEach((a,i)=>$('q'+i).onclick=()=>{answer=i;check()});check()
+}
+function render(){
+ let n=m.steps.length,j=Math.min(n-1,Math.floor(t*n)),step=m.steps[j],angle=Math.round(t*180*n);
+ if(active!==j){
+  active=j;set('phase',T('A mozgás szakaszai','Cycle')+'　'+(j+1)+' / '+n);
+  set('phaseTitle',tx(step,2));set('phaseText',tx(step,4));
+  m.steps.forEach((a,i)=>{pressed('step'+i,i===j);$('step'+i).style.setProperty('--pc','0%')})
+ }
+ $('step'+j).style.setProperty('--pc',(100*(t*n-j)).toFixed(2)+'%');
+ $('scrub').value=angle;$('angle').value=angle+'°';at('scrub','aria-valuetext',angle+'° · '+tx(step));
+ m.animate(t)
+}
+function build(){
+ document.documentElement.lang=language;document.title=tx(m.title)+' · '+T('Az ipari forradalmak','The Industrial Revolutions')+' v1';
+ try{localStorage.setItem('tar-lang',language)}catch(e){}
+ try{let u=new URL(location.href);u.searchParams.set('model',k);u.searchParams.set('lang',language);history.replaceState(null,'',u.href)}catch(e){}
+ set('brand',T('Tankönyv','Textbook')+'<i>.</i>');set('brand2',T('Történelem','History'));
+ $('book').href=(location.protocol==='file:'?'https://athoshu.github.io/tankonyv/':'./')+'?lang='+language;set('book',icon('book')+T('Tankönyv','Textbook'));
+ set('lang',flag()+T('EN','HU'));$('lang').title=T('Switch to English','Váltás magyarra');at('lang','aria-label',$('lang').title);
+ set('h',tx(m.title));set('era',(k==='otto'?T('II. ipari forradalom','Second Industrial Revolution'):T('I. ipari forradalom','First Industrial Revolution'))+'　·　'+tx(m.dates));
+ set('machines',labels.map(v=>'<button id="tab'+v+'">'+tx(data[v].short)+'</button>').join(''));
+ at('machines','aria-label',T('Gépek','Machines'));
+ labels.forEach(v=>{pressed('tab'+v,v===k);$('tab'+v).onclick=()=>switchModel(v)});
+ set('plate',T('Működési vázlat','Working model')+'　/　0'+(labels.indexOf(k)+1));
+ at('art','aria-label',tx(m.title)+' · '+T('mozgó metszet','animated cross-section'));
+ $('legend').style.display=k==='loco'&&!cut?'none':'flex';
+ set('legend',m.colors.map(a=>'<span><i style="background:'+a[0]+'"></i>'+tx(a,1)+'</span>').join(''));
+ set('prev',icon('prev')+T('Előző','Previous'));set('next',T('Következő','Next')+icon('next'));
+ $('scrub').max=m.steps.length*180;at('scrub','aria-label',T('A tengely szöghelyzete','Shaft angle'));at('speed','aria-label',T('Lejátszási sebesség','Playback speed'));
+ set('steps',m.steps.map((a,i)=>'<button id="step'+i+'">'+(i+1)+'. '+tx(a)+'<i></i></button>').join(''));
+ m.steps.forEach((s,i)=>$('step'+i).onclick=()=>jump(i));
+ set('pick',T('Válassz alkatrészt!','Explore the parts'));
+ set('parts',m.parts.map((a,i)=>'<button id="part'+i+'">'+(i+1)+'</button>').join(''));
+ m.parts.forEach((a,i)=>{
+  let f=()=>choose(i);
+  for(let id of ['part'+i,'tag'+i]){at(id,'aria-label',(i+1)+'. '+tx(a));at(id,'title',tx(a));$(id).onclick=f}
+  $('tag'+i).onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();f()}}
+ });
+ set('context',T('Történeti háttér','Historical context'));set('storyTitle',tx(m.story));set('story',tx(m.story,2));
+ set('try',T('Ellenőrizd magad!','Check your understanding'));question();
+ set('help',T('A modell használata és forrásai','Controls and sources'));
+ set('user',T('A mozgást lelassítottuk. Szabályozd a sebességet, vagy húzd el a csúszkát! A szög a ciklus kezdete óta megtett elfordulást mutatja. Az ütemek gombjai a kiválasztott szakasz közepére állítják a gépet. Nagyítás után oldalra görgethetsz. A színek az áramló anyagokat jelölik.','Motion is slowed down. Change the speed or drag the slider. The angle measures rotation from the start of the cycle. Stage buttons pause the machine halfway through a stage. Scroll sideways after zooming in. Colours identify the flowing materials.'));
+ set('detail',tx(m.info));set('refs',m.sources.map(([n,u])=>'<a target="_blank" rel="noopener noreferrer" href="'+u+'">'+n+' ↗</a>').join(''));
+ active=-1;choose(tag);play(playing);updateButtons();render()
+}
+function switchModel(v){
+ if(v===k)return;
+ storeState[k]={t,tag,answer};k=v;m=data[k];let s=storeState[k]||{t:.151,tag:0,answer:null};t=s.t;tag=s.tag;answer=s.answer;
+ zoomed=false;set('art',defs+m.draw());build();window.scrollTo(0,0)
+}
+function jump(j){play(false);let n=m.steps.length;t=((j+n)%n+.5)/n;render()}
+$('prev').onclick=()=>jump(active-1);$('next').onclick=()=>jump(active+1);
+$('lang').onclick=()=>{language=T('en','hu');build()};
+$('sparkView').onclick=()=>{t=.495;play(false);render();$('art').scrollIntoView({block:'center'})};
+$('tags').onclick=()=>{showTags=!showTags;updateButtons()};
+$('shell').onclick=()=>{cut=!cut;updateButtons()};
+$('bigger').onclick=()=>{zoomed=!zoomed;updateButtons();let v=$('viewport');v.scrollLeft=(v.scrollWidth-v.clientWidth)/2};
+$('play').onclick=()=>play(!playing);
+$('scrub').oninput=e=>{play(false);t=+e.target.value/(m.steps.length*180);render()};
+$('speed').onchange=e=>{rate=+e.target.value};
+document.addEventListener('visibilitychange',()=>stamp=null);
+function loop(now){
+ if(playing){
+ if(stamp!==null)t=(t+Math.min(now-stamp,100)*rate/(3900*m.steps.length))%1;
+ stamp=now;render()
+ }
+ requestAnimationFrame(loop)
+}
+set('art',defs+m.draw());build();requestAnimationFrame(loop);
+
+</script></body></html>
