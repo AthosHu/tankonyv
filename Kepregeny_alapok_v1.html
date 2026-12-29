@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8">
+<title>Képregényes alapok · v1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#161933;--paper:#fffdf5;--sun:#ffda4b;--coral:#f54839;--blue:#263f99;--ray:#9ff4e8}
+body{margin:0;color:var(--ink);font:16px/1.53 Arial,Helvetica,sans-serif;background:#f7f2e7;background-image:radial-gradient(#6f513413 1px,transparent 1.1px);background-size:5px 5px}
+button,input,select,a{font:inherit;color:inherit;touch-action:manipulation}
+button,a,select{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
+button{border:none;background:none;padding:0}
+button,select{font-weight:bold;line-height:1.28}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2356ca;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap,main{max-width:1260px;width:94%;margin:auto}
+header{background:var(--ink);color:#fffdf5;position:sticky;top:0;z-index:6;border-bottom:3px solid var(--ink)}
+.wrap{display:flex;align-items:center;justify-content:space-between;min-height:61px;gap:12px}
+.brand,header nav,#book,#lang,.pageturn,.tabs,.navbtn,.hint,.bottomnav,.label{display:flex;align-items:center;gap:10px}
+.brand{font:italic 950 22px/1.08 Arial,Helvetica,sans-serif;letter-spacing:-.7px;text-transform:uppercase}
+.brand .zap{width:42px}
+.brand svg,#lang svg,#book svg{display:block;flex:none}
+.version{font:700 12px Arial;letter-spacing:.03em;text-transform:none;color:var(--sun)}
+header nav{gap:7px}
+#book,#lang{padding:9px 13px;border:1px solid #ffffff73;border-radius:4px;line-height:1.2;font-size:14px;font-weight:bold;text-decoration:none;min-height:37px;gap:7px;white-space:nowrap}
+#lang svg{width:23px}
+#book svg{width:18px}
+#book:hover,#lang:hover,.navbtn:hover{color:var(--ink);background:var(--sun)}
+.tabs{padding:20px 2px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tabs a{display:flex;align-items:center;gap:10px;justify-content:center;min-height:44px;background:var(--paper);text-decoration:none;padding:6px 12px;border:2px solid var(--ink);box-shadow:2px 2px var(--ink);font:bold 15px/1.2 Arial}
+.tabs a[aria-current=page]{background:var(--sun)}
+.tabs a:hover{background:var(--ray)}
+.tabs b,.count{font:italic 900 18px/1 Arial;letter-spacing:-.5px}
+.tabs b{border-right:1px solid #16193350;padding-right:10px}
+.heading{display:flex;align-items:center;gap:20px;justify-content:space-between;margin:22px 0 17px}
+h1,h2,h3,p,figure{margin:0;overflow-wrap:break-word}
+h1{font:italic 900 clamp(29px,3.54vw,49px)/1.07 Arial,Helvetica,sans-serif;letter-spacing:-.044em}
+.count{display:block;color:#a52e24;font-size:13px;font-style:normal;text-transform:uppercase;letter-spacing:1px;margin:0 0 7px 3px}
+.instruction{font-size:17px;line-height:1.4;margin:8px 0 0 2px;max-width:80ch}
+#reset{flex:none;padding:6px 9px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#reset:hover{background:var(--ray)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.98fr) minmax(310px,1fr);gap:19px;align-items:start}
+.paper{background:var(--paper);padding:clamp(7px,1.15vw,15px);border:2px solid var(--ink);box-shadow:4px 4px var(--ink)}
+#panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1vw,12px);align-items:center}
+#panels.three{grid-template-columns:repeat(3,minmax(0,1fr));padding-block:3%}
+#panels.one{grid-template-columns:100%}
+#panels.portrait{max-width:425px;margin:auto}
+#panels.bubbles{grid-template-columns:100%}
+.pic,.frame{position:relative;display:block;width:100%;margin:0;border:3px solid var(--ink);overflow:hidden;background:var(--ink)}
+.pic svg,.frame svg{display:block;width:100%;height:auto}
+.pic{cursor:zoom-in}
+.pic:hover{outline:3px solid var(--sun);outline-offset:1px}
+figure figcaption{text-align:center;background:var(--ink);color:#fff;font-size:14px;font-weight:bold;padding:3px 4px 4px}
+.sticker,.cap{position:absolute;background:var(--sun);color:var(--ink);font:italic 900 17px/1.25 Arial;left:0;top:0;border:solid var(--ink);border-width:0 2px 2px 0;padding:2px 9px}
+.cap{bottom:0;left:auto;top:auto;right:0;border-width:2px 0 0 2px;font:700 14px/1.2 Arial;padding:5px 10px}
+.hint{font-size:13px;gap:6px;margin-top:12px;color:#433d55}
+.hint svg{width:17px;flex-shrink:0}
+.transcript{font-size:15px;line-height:1.36;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-top:12px}
+.transcript b{font-style:italic}
+.controls{padding:20px 22px;background:var(--paper);border:2px solid var(--ink);box-shadow:4px 4px var(--ink)}
+h2{font:italic 900 clamp(21px,2.1vw,28px)/1.15 Arial;letter-spacing:-.03em}
+h3{font:bold 18px/1.2 Arial;letter-spacing:-.02em}
+.controls p{font-size:16px;margin:8px 0 0}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.choices button,.navbtn,.selectrow select,#close{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;border:2px solid var(--ink);background:var(--paper);font-size:15px;min-height:42px;padding:8px 11px;text-decoration:none;box-shadow:2px 2px var(--ink);font-weight:bold}
+.choices button{flex:1 1 auto}
+.choices.twobytwo{display:grid;grid-template-columns:1fr 1fr}
+.choices button[aria-pressed=true]{background:var(--sun)}
+.choices button[aria-pressed=true]::before{content:'✓';font-weight:bold}
+.choices button.dark{background:var(--blue);color:white}
+.choices button:hover,.choices button.dark:hover,.selectrow select:hover{background:var(--ray);color:var(--ink)}
+.toggle{display:flex;text-align:left;gap:8px;align-items:center;min-height:37px;font-size:15px;margin-top:8px}
+.toggle+.toggle{margin-top:0}
+.toggle::before{width:21px;height:21px;border:2px solid var(--ink);content:'';flex:none}
+.toggle[aria-pressed=true]::before{content:'✓';text-align:center;background:var(--ray);font-weight:900}
+.selectrow{display:grid;grid-template-columns:auto 1fr;gap:7px;align-items:center;margin-top:10px}
+.selectrow label{font-size:14px;font-weight:700;letter-spacing:.04em}
+.selectrow select{min-width:0;padding:6px 9px;text-align:left;max-width:100%}
+.label{font:bold 12px/1.15 Arial;letter-spacing:1.2px;text-transform:uppercase;display:inline-flex;background:var(--ray);padding:5px 8px;transform:rotate(-1.5deg);margin:0 0 10px}
+.result{border-top:2px dotted #8f889d;padding-top:16px;margin-top:15px}
+.result p{line-height:1.43}
+.notes{display:grid;grid-template-columns:1.18fr 1fr;gap:34px;margin:27px 0 20px}
+.notes h2{font-size:22px}
+.notes p{margin-top:7px}
+.question{border-left:5px solid var(--coral);padding-left:19px}
+details{padding:10px 0;border-block:1px solid #76707a;font-size:14px}
+summary{font-weight:bold;cursor:pointer}
+details p{margin:6px 0}
+.bottomnav{margin:16px 0 56px;justify-content:space-between}
+.bottomnav small{font-size:13px}
+.navbtn{max-width:67%;line-height:1.3}
+footer{position:fixed;bottom:0;right:0;color:#494554;background:#fffdf5e8;padding:4px 6px;font-size:10px;line-height:1.2;z-index:10}
+#lens{position:fixed;z-index:20;top:0;left:0;bottom:0;right:0;background:#0d1029f7;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:13px;padding:10px}
+#zoomimage{display:flex;justify-content:center;width:100%;min-height:0}
+#zoomimage .frame{border:3px solid var(--paper);width:auto;max-height:77vh;max-width:98vw}
+#zoomimage svg{height:auto;max-height:76vh;width:100%;max-width:95vw}
+#lensbar{display:flex;align-items:center;gap:12px}
+#lensbar button{background:var(--sun);color:var(--ink);border:2px solid var(--ink);padding:9px 13px;min-height:41px}
+#lensbar button:focus-visible{outline-color:var(--sun)}
+@media(max-width:980px){
+ .workspace{grid-template-columns:minmax(0,1.8fr) minmax(292px,1fr);gap:14px}.controls{padding:16px}
+ .tabs a{font-size:14px;padding:5px 7px}.tabs b{font-size:15px;padding-right:6px}.tabs,.tabs a{gap:7px}
+ .cap{font-size:12px;padding:3px 7px}
+}
+@media(max-width:810px){
+ .workspace{grid-template-columns:1fr;gap:18px}.paper{padding:10px}
+ .heading{align-items:flex-start;gap:0;position:relative}.count{margin-bottom:13px}
+ .heading #reset{position:absolute;right:0;top:-9px;font-size:13px}
+ .tabs{padding-top:13px}
+ .brand{font-size:18px}.brand .zap{width:33px}
+ .notes{gap:22px}.controls{padding:16px 18px}
+ .controls h2{font-size:22px}
+}
+@media(max-width:640px){
+ .wrap{gap:5px;min-height:54px}.brand{gap:4px;font-size:16px;max-width:189px}
+ #book,#lang{padding:7px;gap:4px;font-size:13px;min-height:35px}
+ #lang svg{width:19px}#book svg{display:none}
+ .version{font-size:10px}
+ .tabs{grid-template-columns:1fr 1fr;gap:8px 10px;padding-block:12px 0}
+ .tabs a{justify-content:flex-start;min-height:37px;font-size:13px;padding:5px 8px}
+ .tabs b{font-size:14px}
+ .heading{margin:18px 0 13px}.instruction{font-size:15px}
+ .notes{grid-template-columns:1fr;gap:18px;margin-block:23px}
+ .controls p,.notes p{font-size:15px}
+ figure figcaption,.hint{font-size:12px}
+ .sticker{font-size:13px;padding:2px 6px}
+ .cap{font-size:11px;padding:3px 5px}
+ .paper{padding:7px}
+ .pic{border-width:2px}
+ .hint{margin-top:7px}
+ .bottomnav small{max-width:32%}
+ .navbtn,.choices button{font-size:14px;padding:8px}
+ .choices{margin:11px 0}
+ .transcript{font-size:14px;display:block}.transcript span{display:block}
+ footer{font-size:8.5px}
+}
+@media(max-width:385px){
+ .wrap{width:96%}.brand .zap{display:none}
+ .brand{font-size:15px;max-width:142px}#lensbar>*{margin-left:2px!important;margin-right:2px!important}#lensbar button{padding:8px 10px}
+ .tabs a{font-size:12px;padding:4px 6px}.controls{padding:14px}
+ .choices.twobytwo{grid-template-columns:1fr}
+ header nav{gap:4px}
+ .choices,.choices button{gap:5px}
+}
+@media print{
+ header{background:white;color:var(--ink);position:static}.brand{max-width:none}
+ .tabs,#reset,.choices,header nav,.hint,.bottomnav,.toggle,.selectrow,#lens{display:none!important}
+ .workspace,.notes{display:block}
+ .controls{margin-top:20px;box-shadow:none;padding:0;border:0}
+ .paper{break-inside:avoid;box-shadow:none}
+ .question{margin-top:16px}
+ body{background:white}
+}
+
+#brand{margin-left:4px;margin-right:4px}
+.brand,header nav,#book,#lang,.hint,.toggle,.tabs a{gap:0}
+header nav #lang{margin-left:7px}
+#book svg,#lang svg,.hint svg{margin-right:6px}
+.tabs a b{margin-right:9px}
+.choices:not(.twobytwo){margin:10px -4px;gap:0}
+.choices:not(.twobytwo) button{margin:4px}
+.choices button[aria-pressed=true]::before{margin-right:4px}
+.choices button{gap:0}
+#tools>.toggle::before{margin-right:8px}
+.transcript span{margin-left:7px;margin-right:7px}
+#lensbar{gap:0;margin-top:8px}
+#lensbar>*{margin-left:5px;margin-right:5px}
+@media(max-width:640px){.tabs a b{margin-right:5px}#lang svg{margin-right:4px}.brand{max-width:173px}}
+@media(max-width:385px){.brand{max-width:140px}#brand{margin:0}header nav #lang{margin-left:4px}}
+.marks{display:grid;grid-template-columns:1fr repeat(4,32px);align-items:center;gap:8px;margin:12px 0 9px}
+.marks .toggle{font-weight:bold;font-size:15px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;margin:0}
+.marks .toggle::before{width:24px;height:24px;margin:0}
+.marks .toggle[aria-pressed=true]::before{line-height:24px}
+.marks b{margin-right:auto;font-size:14px}
+@media(max-width:1020px){.marks{gap:4px;grid-template-columns:1fr repeat(4,29px)}.marks .toggle::before{width:21px;height:21px}}
+@media(max-width:410px){.marks{gap:5px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg class="zap" aria-hidden="true" viewBox="0 0 44 42"><path fill="#f84939" d="M2 32L9 22L2 13L15 14L18 2L25 12L37 5L33 17L43 21L31 26L37 38L23 34L14 41L13 28Z"/><path fill="#ffda4b" stroke="#161933" stroke-width="2" d="M25 2L10 24H19L15 40L33 16H24Z"/></svg><span id="brand"></span><span class="version">v1</span></div><nav><a id="book"></a><button type="button" id="lang"></button></nav></div></header>
+<main><nav class="tabs" id="tabs"></nav>
+<section class="heading"><div><div class="count" id="count"></div><h1 id="h"></h1><p class="instruction" id="lead"></p></div><button id="reset"></button></section>
+<div class="workspace">
+<div class="paper"><div id="panels"></div>
+<div class="transcript" id="transcript" hidden></div>
+<div class="hint"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6.3"/><path d="M12 12L19 19M4 7.5H11M7.5 4V11"/></svg><span id="hint"></span></div></div>
+<aside class="controls"><div id="tools"></div><div class="result" id="result" aria-live="polite"></div></aside>
+</div>
+<section class="notes"><div id="concept"></div><div class="question" id="task"></div></section>
+<details id="more"><summary id="reference"></summary><div id="refs"></div></details>
+<div class="bottomnav"><small id="series"></small><a class="navbtn" id="next"></a></div>
+</main>
+<footer>Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.</footer>
+<div id="lens" role="dialog" aria-modal="true" aria-labelledby="counter" hidden><div id="zoomimage"></div><div id="lensbar"><button id="prev">&#8592;</button><span id="counter"></span><button id="forward">&#8594;</button><button id="close"></button></div></div>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" id="common" style="position:absolute;top:0;left:0"></svg>
+<script>
+const ink='#161933',paper='#fffbea',red='#ff453e',gold='#ffd145',teal='#17c4bb',lt='#94fff0',nv='#273561',blue='#3458a8',dusk='#875280',pink='#ff8296',org='#ff9336';
+const P=(d,f=ink,w=0,s=ink)=>'<path d="'+d+'" fill="'+f+'"'+(w?' stroke="'+s+'" stroke-width="'+w+'"':'')+'/>';
+const G=(x,y,k,a,body,ky=k)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+k+' '+ky+')">'+body+'</g>';
+const R=(x,y,w,h,f,r=0,b=0,s=ink)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"'+(b?' stroke="'+s+'" stroke-width="'+b+'"':'')+'/>';
+const E=(x,y,u,v,f=ink,b=0,s=ink)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+u+'" ry="'+v+'" fill="'+f+'"'+(b?' stroke="'+s+'" stroke-width="'+b+'"':'')+'/>';
+const C=(x,y,r,f=ink,b=0,s=ink)=>E(x,y,r,r,f,b,s);
+const L=(d,w=3,s=ink)=>P(d,"none",w,s);
+const tx=(x,y,t,size,color=ink,stroke=0,sc=paper)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="'+size+'"'+(stroke?' stroke="'+sc+'" stroke-width="'+stroke+'" paint-order="stroke"':'')+'>'+t+'</text>';
+const many=(n,cb)=>Array.from({length:n},(_,i)=>cb(i)).join('');
+const grad=(id,a,b,c)=>'<linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset=".62" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>';
+const df='<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">'+C(3.5,3.5,1.52,'#1c183c')+'</pattern><pattern id="scr" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">'+R(0,0,1.3,5,ink)+'</pattern>'+grad('sun','#ff674c','#ffb440','#ffdf61')+grad('sky','#2c3985','#e4789c','#ffbe6e')+grad('space','#111630','#454197','#eb79ad')+grad('sea','#0088c5','#35d9db','#ffedaa')+grad('iris','#0a7d85','#18e6c6','#a6ffdd')+'</defs>';
+const u=id=>'url(#'+id+')',op=(body,n=.23)=>'<g opacity="'+n+'">'+body+'</g>';
+function burst(x,y,n,r,fc,far=1150,spin=0){
+ return G(x,y,1,spin,many(n,i=>G(0,0,1,i*360/n,P('M'+(r*(1+.42*Math.sin(13*i)))+' 0L'+far+' -'+(far*(1.9+.6*Math.sin(i))/n)+'L'+far+' 8Z',fc))));
+}
+const spark=(x,y,k,f=paper)=>G(x,y,k,0,P('M0 -20Q2 -2 14 0Q2 1 0 20Q-2 2 -14 0Q-2 -2 0 -20',f));
+function stars(w,h){return many(55,i=>C((i*179+4)%w,Math.abs(Math.sin(i*81))*h,.65+i%3*.45,paper))+many(7,i=>spark((i*107.2+62)%w,((i*89)%h)+15,.3+i%3/5))}
+const lightning=P('M6 -18L-12 3L-2 3L-6 18L13 -5L3 -5Z',gold,2);
+function eye(size,dir,alarm){
+ return G(0,0,size,0,P('M-29 -6Q-27 -30 -5 -29C18 -30 28 -12 23 10Q18 32 -9 27Q-29 23 -29 -6Z',paper,3.6)+
+ G(dir,0,alarm?.84:1,0,E(0,0,16.3,24,u('iris'),2.4)+E(0,-2,8.5,20)+C(-6,-9,6.2,'#fff')+C(6,-1,2.1,'#fff')+P('M-9 13Q-5 19 3 19L-6 21Z',lt))+
+ P('M-31 -6L-38 -21L-30 -17L-34 -28L-25 -22C-15 -35 10 -36 21 -17C5 -32 -24 -33 -31 -6Z'));
+}
+function cat(expression='focus'){
+ let a=expression==='shock', low=expression==='low',up=expression==='up',speak=expression==='ask',d=up?6:low?-6:0;
+ return P('M-69 -52Q-94 -83 -106 -126Q-57 -115 -27 -89Q-1 -99 35 -93Q70 -122 96 -126Q95 -96 83 -54Q95 -35 90 -7L102 7L97 6L109 24L94 21L100 35L83 31Q59 70 17 74Q-28 79 -68 54L-86 57L-82 45L-105 47L-99 31L-113 29L-95 10Q-105 -27 -69 -52Z',org,6)+
+ P('M-100 -120L-84 -117L-64 -83L-68 -62ZM64 -107L93 -122L85 -95L81 -83L70 -84Z')+
+ P('M-87 -103L-37 -79L-68 -55ZM56 -87L85 -110L76 -62Z',pink,3)+
+ P('M-92 -45L-65 -43L-43 -22L-51 8L-26 40L16 73Q-37 74 -71 50L-81 53L-75 40L-100 44L-93 30L-108 28L-92 10L-92 -12Z','#c35440')+
+ P('M-85 25L-72 27L-74 17C-51 27 -32 18 -13 7Q5 -2 22 17Q35 9 44 14Q67 27 91 19L83 24L93 29Q56 74 13 71Q-45 67 -76 38L-64 39Z',paper)+
+ P('M-89 -2L-58 6L-87 -11ZM-89 6L-60 12L-88 14ZM79 5L92 -8L93 -1ZM80 10L96 6L98 11ZM5 -56L12 -28L24 -56ZM-9 -54L0 -33L2 -60ZM33 -58L28 -37L42 -59Z')+
+ G(-21,-2+d*.7,1,2,eye(1,a?4:8,a))+G(58,-5+d*.7,1,-1,eye(.83,a?2:5,a))+
+ G(0,d,1,0,P(a?'M-53 -31Q-45 -48 -20 -42Q-36 -39 -53 -31M48 -41Q65 -51 78 -36Q65 -41 48 -41':'M-51 -40Q-35 -39 -3 -28L-2 -21L-21 -28ZM36 -25Q50 -37 76 -40L38 -18Z')+
+ P('M12 17Q21 13 31 16Q26 26 21 25Q15 23 12 17')+L('M21 21L21 29M21 29Q16 35 6 32M21 29Q26 34 36 29',3.3)+
+ (a?E(24,44,7,8):speak?P('M7 33L21 30L36 31Q29 62 7 33',ink,3)+P('M16 40L29 37Q25 47 16 40',pink):P('M5 38Q21 43 34 37Q19 47 5 38'))+
+ L('M-37 32L-111 25M-35 39L-103 49M60 32L116 19M59 38L117 41',2.4)+C(-13,31,1.7)+C(-7,26,1.7)+C(-8,36,1.7)+C(45,28,1.6)+C(50,33,1.9))+
+ P('M-91 -49Q-43 -83 85 -69L81 -49Q14 -61 -85 -30Z',nv,4)+
+ G(0,-66,1,-5,
+ P('M-77 -5Q-33 -42 29 -21L44 -19Q70 -28 85 -11L88 8L-78 20Z',ink,4)+
+ P('M-70 -8Q-28 -31 -1 -25Q14 -20 11 3L7 12Q-24 14 -54 27Q-75 24 -70 -8Z',gold,4)+
+ P('M-61 -4Q-35 -17 -7 -17L0 4Q-36 8 -52 17Z',teal,3)+P('M-56 -4L-44 -9L-49 14ZM-36 -10L-23 -14L-28 8L-40 12Z',lt)+
+ P('M28 -17Q57 -22 77 -12Q86 -3 77 19L31 12Q21 -1 28 -17',gold,4)+
+ P('M34 -9Q55 -13 71 -5L70 10L37 4Z',teal,3)+P('M45 -9L58 -8L51 6L39 4Z',lt))+
+ G(-86,-20,1,-13,E(0,0,23,29,teal,5)+E(-4,1,17,22,nv,3)+G(-4,1,.75,1,lightning));
+}
+function suit(){
+ return P('M-42 -15L-105 9Q-130 19 -135 68L-143 134H140L128 49Q125 13 98 6L46 -12Z',nv,5)+
+ P('M-40 2L-89 30L-64 61L-88 71L-60 134L-155 134L-132 40Q-128 8 -86 5Z',ink)+
+ P('M-90 29Q-125 9 -139 72L-82 93ZM84 16Q117 25 126 43L131 64L95 58Z',teal,4)+
+ P('M-137 69L-128 51L-84 70L-84 87ZM97 41L129 50L130 63L96 57Z',gold,3)+
+ L('M-85 45L-69 133M90 39L76 136M10 28L18 134M17 25L25 136',4)+
+ L('M-77 100L-39 121M19 54L24 106',2,lt)+
+ G(58,74,.93,6,C(0,0,23,red,4)+C(0,0,18,ink)+lightning)+
+ G(-45,86,1,-12,R(-19,-8,40,17,gold,2,3)+L('M-9 -6L-14 3M5 -6L0 3M17 -6L12 3',3));
+}
+function scarf(){
+ return P('M-78 -17Q-63 -32 38 -22Q63 -24 72 -5L67 14L74 28Q24 28 -7 54Q-20 56 -39 39Q-66 37 -81 16L-73 8Z',red,5)+
+ P('M-75 -6Q-29 21 56 1Q15 19 -8 19Q-54 21 -75 -6ZM-76 9L-62 13Q-37 27 -9 28Q-18 25 50 12Q-7 32 -4 48L-34 34L-49 32Z','#a62637')+
+ L('M-62 4L-45 13M19 23L61 10',3,ink);
+}
+function tails(){return P('M-74 -13Q-122 17 -174 -17L-257 -36L-222 -3L-261 9Q-194 11 -171 30Q-101 55 -64 5Z',red,5)+P('M-69 -6Q-131 38 -183 -14Q-148 45 -101 21L-72 6Z','#a62637')+P('M-214 -23L-190 13L-201 11L-227 -26Z',gold,2)}
+function mira(expression='focus',tilt=0){return G(0,67,1,0,tails()+suit()+scarf())+G(0,0,1,tilt,cat(expression))}
+function robot(talk=false){
+ return P('M-21 -83L-16 -87L35 -128L39 -125L-4 -80Z',gold,4)+C(34,-129,12,red,4)+C(30,-133,3,paper)+
+ R(-57,56,113,61,nv,12,5)+L('M-57 71H42M-53 83H42',5)+P('M-66 89L56 80L116 110L147 202H-133L-125 121Z',teal,6)+
+ P('M35 88L88 102L61 147L62 212H20L35 128Z','#077d90')+P('M-94 133H25L28 209H-105Z',gold,5)+P('M-84 145H12L14 189H-90Z',ink,3)+
+ many(5,i=>R(i*17-78,174-(i*11%21),10,10+i*11%21,[lt,lt,lt,red,red][i],1))+
+ E(-97,1,24,39,gold,4)+E(-103,1,16,30,red,4)+
+ R(-104,-81,211,167,'#06718e',45,6)+R(-99,-81,172,157,teal,43,5)+
+ P('M-95 -51Q-94 -75 -50 -77L25 -77Q56 -74 63 -57L37 -63H-54Q-78 -63 -95 -51',lt)+
+ P('M-97 17Q-92 62 -62 62H28L40 72H-70Q-99 67 -97 17Z','#0c889c')+
+ R(-91,-50,153,105,ink,34,4)+P('M-83 -13Q-86 -41 -60 -42L34 -42Q43 -42 51 -29Q-54 -38 -83 -13Z',nv)+
+ R(-72,-29,22,44,lt,10)+R(-3,-29,22,44,lt,10)+R(-67,-24,8,11,paper,3)+R(2,-24,8,11,paper,3)+
+ (talk?many(7,i=>{let h=[2,6,9,4,8,3,7][i];return R(-57+i*8,32-h,4,h*2,lt,2)}):L('M-56 24Q-36 40 -11 23',4,lt))+
+ P('M7 33L14 23H21L13 33ZM20 33L27 23H34L27 33Z',red)+
+ E(91,4,28,42,ink,4)+E(102,3,24,37,gold,4)+G(105,0,.94,2,P('M-15 -16H13V17H-15Z',org)+L('M-10 -13H10M-12 -2H12M-11 10H11',4))+
+ L('M-51 -69L-76 -64M14 -66L33 -65',3,paper)+C(-64,62,3)+C(28,62,3);
+}
+function gem(s=1){return G(0,0,s,0,P('M0 -53L35 -12L27 14L0 54L-31 13L-34 -13Z',teal,4)+P('M0 -53L-11 -7L-3 15L-31 13L-34 -13Z',lt)+P('M0 54L-3 15L27 14L35 -12L7 -7Z',blue)+P('M0 -52L16 -7H-11Z',paper)+P('M-10 -8L16 -7L-3 15Z',lt)+L('M0 -50L-11 -7L-3 15L0 50M0 -50L16 -7L-3 15M-31 -13L-11 -7L16 -7L33 -12M-30 13L-3 15L27 14',2.4)+spark(-17,-18,.86,'#fff'))}
+;
+function skyline(w,h,k=1){
+ return G(0,h,1,0,many(Math.ceil(w/(28*k))+1,i=>{
+   const H=20+Math.floor((1+Math.cos(i*13.4))*22),X=28*i;
+   return G(X*k,0,k,0,R(0,-H,29,H,i%2?nv:blue,0,2)+R(7,-H-6,13,6,ink)+P('M21 0V-'+H+'H28V0Z',ink)+
+   many(Math.floor((H-5)/10),j=>R(4,-H+4+10*j,5,4,j%3?ink:gold)+R(13,-H+4+10*j,4,4,ink))+(i%4?'':L('M14 -35V-90',2)+C(14,-91,3,red)));
+ }));
+}
+function planet(x,y,r,f1,f2,ring=false){
+ return G(x,y,r/100,-17,(ring?E(0,0,154,29,gold,3):'')+C(0,0,100,f1,2)+P('M-97 -10Q-70 11 95 -29Q95 -20 98 -9Q6 29 -98 5ZM-77 61Q-5 72 92 32Q84 47 76 63Q4 94 -65 74ZM-83 -52Q-60 -42 78 -61Q15 -38 -89 -39Z',f2)+op(P('M33 -94A100 100 0 0 1 -45 89Q81 69 33 -94',u('dots')),.52)+
+ (ring?P('M-153 -4Q0 27 153 -4Q166 19 36 29Q-133 36 -153 -4',gold,3)+P('M-132 5Q-10 34 134 5Q16 44 -132 5Z',org):''));
+}
+function consolePad(empty=false){
+ return P('M-92 32L-66 1H67L95 33V118H-91Z',nv,5)+P('M-92 33H95V118H65L55 52H-45L-62 118H-92Z',teal,4)+
+ R(-43,60,90,25,ink,3)+many(6,i=>R(i*14-39,65,10,14,empty?red:lt,1))+E(0,1,67,26,org,5)+E(0,-6,67,25,gold,4)+E(0,-8,51,17,ink,3)+E(0,-8,39,12,empty?red:lt,2)+E(0,-9,25,9,empty?'#922649':teal,3)+L('M-80 45L-76 45M73 45L77 45',5);
+}
+function dock(empty=false){
+ return R(0,0,340,330,empty?u('sky'):u('sea'))+stars(340,142)+planet(52,37,77,empty?gold:paper,empty?org:'#fbdca0')+
+ op(P('M0 0H330V32L0 134Z',u('dots')),.36)+
+ skyline(340,206,1.3)+R(-2,205,345,126,ink)+L('M0 211H340M0 221H340M0 241H340',3,blue)+
+ G(48,157,1.08,-5,mira(empty?'shock':'focus',empty?-4:7))+
+ G(246,256,1,0,consolePad(empty))+
+ (empty?G(245,182,1,6,
+ P('M-23 45C29 3 -36 -2 0 -49C-13 -6 33 0 -23 45M-31 13Q-56 -11 -28 -34Q-44 -15 -31 13M21 4Q48 -36 32 -54Q73 -36 21 4',paper)+
+ P('M-76 -96L-83 -124L-76 -126L-71 -98ZM-64 -95L-56 -124L-48 -122L-59 -95ZM-53 -90L-31 -103L-29 -98Z',gold,3)) :
+ G(245,161,1,5,op(C(0,0,77,lt),.3)+op(C(0,0,59,lt),.38)+gem(1.16)+spark(34,-53,.91)+spark(-44,26,.67)+spark(12,-72,.52)));
+}
+function glove(push=false,rounded=false){
+ return (rounded?P('M-49 -64L-55 -119Q-55 -185 1 -185Q61 -185 57 -120L54 -64Z',nv,5)+P('M-55 -131Q-41 -192 9 -184Q51 -181 56 -132L30 -129L28 -69H1L-2 -133Z',teal,4)+L('M-37 -153L-24 -164',6,lt):P('M-55 -175L61 -175L54 -64L-49 -64Z',nv,5)+P('M14 -174L51 -174L48 -61L21 -61Z',teal,4))+
+
+ P('M-39 -68L46 -68L54 -49L60 -12Q63 16 40 22L5 27L-34 25Q-53 21 -49 -2Z',org,5)+
+ P('M-35 -45Q-76 -28 -80 -4Q-78 10 -64 10L-38 -3L-18 -14Z',gold,5)+
+ many(3,i=>R(-43+i*34,-15,34,i===0&&push?86:46-i*5,gold,14,4))+
+ R(-56,-81,116,31,red,5,5)+R(-41,-74,26,15,paper,2,3)+L('M7 -77L-4 -57M18 -77L7 -57M29 -77L18 -57',3)+
+ L('M-37 4L-24 4M-2 2L9 2M34 -1L46 -1',3);
+}
+function claw(){
+ return R(-24,-230,48,175,nv,2,5)+many(6,i=>R(-27,i*24-228,54,9,teal,2,4))+
+ P('M-8 -68L-71 -31L-54 15L-34 22L-37 -8L-11 -28H15L39 -6L35 25L54 18L68 -31L17 -68Z',teal,6)+
+ P('M-64 -27L-52 10L-48 -15ZM49 -12L49 16L60 -26Z',lt)+
+ C(-1,-55,31,gold,5)+C(-1,-55,17,ink,3)+G(-1,-55,.65,0,lightning);
+}
+function reveal(n){
+ return R(0,0,340,330,n===1?u('sun'):n===2?u('sea'):u('space'))+
+ op(R(0,0,340,330,u('dots')))+op(burst(170,170,23,55,ink),.35)+
+ G(171,309,1,-1,consolePad(true))+
+ (n===1?G(180,172,1,25,gem(1.32))+G(126,127,1.16,-46,glove())+L('M213 111L225 74M236 132L271 100M250 158L299 148',6,paper):
+ n===2?G(175,160,1,27,gem(1.18)+claw())+L('M245 165L273 126M230 224L288 153M53 126L90 86',5,paper):
+ G(164,147,1,-8,op(burst(0,0,12,15,paper),.65)+spark(0,0,6.6,paper)+spark(58,-90,1.5,lt)+spark(-89,44,2,gold)+
+ P('M-9 -68L-3 -32L-39 -10L-36 -30ZM6 -4L33 -25L42 -5L28 21ZM-24 19L-2 22L-10 54Z',teal,4)+P('M37 -68L55 -64L50 -38ZM46 41L60 57L42 61ZM-55 -40L-65 -65L-44 -61ZM-51 8L-49 32L-73 26Z',lt,3)))+
+ G(248,261,1,-12,tx(0,3,n===1?T('HOPP!','YOINK!'):n===2?T('KLAKK!','CLICK!'):T('PÁFF!','POOF!'),39,paper,9,ink));
+}
+function boots(flip=false){
+ return G(0,0,flip?-1:1,0,P('M-38 -22H6L10 8L20 27L18 41L-62 41L-66 26Q-62 9 -49 9L-38 7Z',teal,4)+
+ P('M-63 25L20 25L18 41L-62 41Z',ink)+L('M-54 33L-39 33M-31 33L-15 33',3,gold)+
+ P('M-44 -16L7 -16L4 2L-46 -1Z',gold,4)+P('M-38 3H3L1 14L-43 11Z',nv,3),1);
+}
+function legs(){
+ return P('M-73 -14H73L80 96L14 95L-1 35L-17 95H-80Z',nv,6)+P('M-75 0L-21 17L-40 83L-82 89ZM11 24L69 -5L22 91Z',ink)+
+ R(-85,-18,172,31,ink,6,4)+R(-28,-20,53,35,gold,4,4)+G(-2,-2,.68,0,P('M6 -18L-12 3L-2 3L-6 18L13 -5L3 -5Z'))+
+ G(-34,88,1,0,boots())+G(34,88,1,0,boots(true));
+}
+function hero(low=true,guide=false){
+ const h=low?116:148;
+ const plane=low?R(0,0,440,417,u('sea'))+C(157,171,161,gold)+C(157,171,154,org)+C(157,171,138,gold)+
+ op(burst(223,48,24,55,paper),.46)+
+ op(P('M0 0H440V25L0 225Z',u('dots')),.34)+
+ G(-30,34,1,-4,skyline(500,406,1.83))+
+ P('M0 416V367L220 81L440 343V416Z',ink)+P('M0 416V389L220 81L440 380V416Z',blue)+
+ L('M3 413L220 81L432 413',6,lt):
+ R(0,0,440,417,nv)+many(7,i=>L('M0 '+i*78+'H440M'+i*115+' 0L'+(i*115-150)+' 417',3,ink))+
+ G(205,183,1,0,E(0,0,300,196,blue,7)+E(0,0,284,184,nv,5,gold)+
+ many(19,i=>G(0,0,1,i*360/19,P('M248 18L267 28L267 3L248 -7Z',gold),1)),.9)+
+ op(E(227,197,245,140,u('dots')),.18)+E(233,328,112,30,ink)+
+ G(0,0,1,-2,P('M0 401L94 340L119 341L31 416H0ZM440 401L363 332L345 345L419 416H440Z',gold,3));
+ const stance=low?
+   G(228,307,1.65,0,legs(),1.42)+
+   G(226,h+40,1.19,0,tails()+suit(),1.35)+
+   G(64,306,-.92,12,glove(false,true),.92)+
+   G(390,306,.92,-12,glove(false,true))+
+   G(225,h+43,1,0,scarf(),1.55)+
+   G(220,h,.78,0,cat('up'),.79):
+   G(225,273,.61,0,legs(),.56)+
+   G(225,h+42,.77,0,tails()+suit(),.71)+
+   G(122,285,-.58,9,glove(false,true),.58)+
+   G(329,285,.58,-9,glove(false,true))+
+   G(225,h+49,.92,0,scarf())+
+   G(221,h,1.09,0,cat('low'),1.05);
+ return plane+stance+(guide?L(low?'M12 398L171 23M428 398L269 23':'M69 16L170 388M371 16L270 388',8,ink)+
+ L(low?'M12 398L171 23M428 398L269 23':'M69 16L170 388M371 16L270 388',4,gold)+
+ G(66,low?376:36,1,-6,tx(0,0,T('KÖZEL','NEAR'),20,paper,6,ink))+
+ G(383,low?376:36,1,6,tx(0,0,T('KÖZEL','NEAR'),20,paper,6,ink)):'');
+}
+function cockpit(){
+ return R(0,0,820,420,u('space'))+stars(820,261)+planet(403,224,99,gold,org,true)+
+ P('M-14 -16H832V420H738Q725 51 410 42Q85 51 101 420H-14Z',nv,8)+
+ P('M0 0H186L59 125L0 309ZM820 0H641L748 98L820 293Z',ink)+
+ L('M249 1L305 20M338 21L476 21M501 20L546 6',5,lt)+
+ R(0,333,820,100,ink)+P('M0 291L393 349L847 291V421H0Z',blue,6)+
+ G(167,275,1.13,0,mira('ask',5))+
+ G(664,278,1.14,-7,robot(true))+
+ G(409,399,1,0,P('M-149 43L-83 -34H85L152 43Z',nv,7)+R(-77,-40,154,30,ink,9)+
+ many(7,i=>R(-67+i*20,-32,14,12,i===4?red:i%2?lt:gold,2))+
+ L('M-47 15L-42 -19Q-119 -73 -81 -107H81Q113 -77 42 -21L47 10',16)+
+ L('M-71 -108H71',6,paper)+R(-22,-123,44,33,ink,5)+G(1,-107,.8,0,lightning));
+}
+function bubble(x,y,right,text){
+ const art=P('M-96 35Q-105 74 -80 105Q-123 79 -122 22Z','#fff',4)+E(0,0,142,48,'#fff',4)+
+ P('M-96 32L-119 19L-118 42L-99 50Z','#fff');
+ return G(x,y,1,0,G(0,0,right?-1:1,0,art,1)+tx(0,-3,text[0],26)+tx(0,25,text[1],26));
+}
+function dialog(who,flat,guide){
+ const q=T(['TUDSZ','VEZETNI?'],['CAN YOU','FLY THIS?']),a=T(['MINDJÁRT','KIDERÜL.'],['ABOUT TO','FIND OUT.']);
+ const yl=flat?68:who?154:59,yr=flat?68:who?59:154;
+ return cockpit()+bubble(258,yl,false,who?a:q)+bubble(563,yr,true,who?q:a)+
+ (guide?
+ G(410,flat?68:108,.84,who&&!flat?155:flat?0:25,P('M-82 -6H48V-22L90 0L48 22V6H-82Z',gold,4))+
+ G(126,yl-32,1,0,C(0,0,21,gold,4)+tx(0,10,who&&!flat?'2':'1',28))+
+ G(694,yr-32,1,0,C(0,0,21,gold,4)+tx(0,10,who&&!flat?'1':'2',28)):'');
+}
+function ship(flame=false){
+ return (flame?P('M-28 55L-21 111L-11 93L0 149L11 88L23 112L28 55Z',red,4)+P('M-18 60L-13 91L-7 78L1 113L14 63Z',gold):'')+
+ R(-25,38,50,24,nv,5,4)+
+ P('M-21 -10Q-59 8 -58 66L-25 46H25L58 66Q59 8 21 -10Z',red,5)+
+ P('M-24 45Q-47 -42 0 -89Q47 -42 24 45Z',paper,5)+
+ P('M8 -62Q20 -25 6 42H23Q40 -27 8 -62Z','#94b9d1')+
+ P('M-18 -63L0 -89L18 -63Q2 -58 -18 -63Z',red,3)+
+ C(0,-16,20,teal,4)+C(0,-16,14,ink)+C(-5,-21,5,lt)+L('M-27 21H27M-26 30H26',4,red);
+}
+function clockScene(index,marked){
+ let piece;
+ if(index<2){
+   piece=R(0,0,300,214,index?u('sun'):u('sky'))+op(R(0,0,300,214,u('dots')))+
+   (index?op(burst(150,145,27,51,gold),.77):'')+
+   P('M0 184L40 148H249L307 181V228H-4Z',nv,5)+R(0,190,300,29,teal,0,4)+E(143,164,92,27,ink,4)+
+   G(147,index?151:123,1,0,R(-64,0,127,index?16:42,'#9b2640',6,4)+E(-1,0,63,20,red,4)+L('M-43 -7L-29 -11',5,paper))+
+   G(178,index?62:9,1.25,8,glove(true))+
+   (index?G(68,122,1,-12,tx(0,0,T('KATT!','CLICK!'),29,paper,8,ink)):'');
+ }else if(index===2){
+   piece=R(0,0,300,214,u('sea'))+op(burst(156,220,17,57,paper),.42)+skyline(303,214,.77)+
+   many(10,i=>C(i*34,222+Math.cos(i)*8,28+(i>2&&i<7?18:0),paper,4))+
+   G(146,82,.89,6,ship(true))+L('M75 162L87 54M208 123L213 55M229 156L233 97',4,ink);
+ }else{
+   piece=R(0,0,300,214,u('space'))+stars(300,214)+planet(260,188,135,teal,lt,true)+
+   L('M-11 50L83 97M-19 63L64 105M2 80L64 110',2.4,paper)+G(100,109,.52,116,ship(true))+spark(167,171,.72)+spark(282,18,.49);
+ }
+ let marker=['M66 71L83 97L98 73M83 96V27','M207 120L221 154L262 133M248 91L222 150','M39 78L66 43L80 84M65 45L57 144','M171 92L189 132L140 134M122 95L187 129'][index];
+ return piece+(marked?L(marker,12,ink)+L(marker,6,gold):'');
+}
+;
+const $=id=>document.getElementById(id);
+const models=['gap','angle','bubbles','time'];
+let language='hu';
+try{if(localStorage.getItem('tar-lang')==='en')language='en'}catch(e){}
+const params=new URLSearchParams(location.search);
+if(['hu','en'].includes(params.get('lang')))language=params.get('lang');
+const T=(hu,en)=>language==='en'?en:hu;
+const init=()=>[{gap:0},{angle:2,guide:false},{who:0,flat:false,guide:false},{marks:[false,false,false,false],est:[0,0,0],cap:0}];
+const states=init();
+let model=Math.max(0,models.indexOf(params.get('model'))),zoom=0,frames=[],saved,active=states[model];
+const link=m=>'?lang='+language+'&model='+models[m];
+const set=(id,v)=>$(id).innerHTML=v;
+const button=(txt,key,v)=>'<button data-k="'+key+'" data-v="'+v+'" aria-pressed="'+(active[key]===v)+'">'+txt+'</button>';
+const row=(choices,key,cl='')=>'<div class="choices '+cl+'">'+choices.map((txt,i)=>button(txt,key,i)).join('')+'</div>';
+const toggle=(txt,key)=>'<button class="toggle" data-k="'+key+'" aria-pressed="'+Boolean(active[key])+'">'+txt+'</button>';
+const options=(strings,v)=>strings.map((str,i)=>'<option value="'+i+'"'+(i===v?' selected':'')+'>'+str+'</option>').join('');
+const subtitle=t=>'<h2>'+t+'</h2>';
+const expl=(h,t)=>subtitle(h)+'<p>'+t+'</p>';
+const tip=(h,t)=>set('result','<h3>'+h+'</h3><p>'+t+'</p>');
+function notes(h,t,q){
+ set('concept',expl(h,t));set('task',expl(T('Beszéljétek meg!','Discuss in pairs'),q));
+}
+function picture(w,h,data,desc,caption='',n=0,corner=''){
+ const i=frames.length;
+ const art='<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="'+desc+'">'+data+'</svg>'+(n?'<span class="sticker">'+n+'</span>':'')+(corner?'<span class="cap">'+corner+'</span>':'');
+ frames.push({art,desc,ratio:w/h});return '<figure><button class="pic" data-pic="'+i+'" aria-label="'+T('Nagyítás. ','Enlarge. ')+desc+'">'+art+'</button>'+(caption?'<figcaption>'+caption+'</figcaption>':'')+'</figure>';
+}
+function gap(){
+ const n=active.gap;
+ $('panels').className=n?'three':'';
+ let revealTitle=T(['','Egy kesztyűs kéz felkapja a kristályt.','Egy fémkar magával viszi a kristályt.','A kristály szilánkokra törik.'],['','A gloved hand grabs the crystal.','A mechanical claw takes the crystal away.','The crystal shatters.']);
+ set('panels',picture(340,330,dock(),T('Mira egy lebegő kristályt figyel.','Mira watches a floating crystal.'))+
+ (n?picture(340,330,reveal(n),revealTitle[n]):'')+picture(340,330,dock(true),T('Mira meglepetten nézi az üres, füstölgő talapzatot.','Mira is startled. The empty pedestal is smoking.')));
+ set('tools',subtitle(T('Illessz be egy panelt!','Insert a panel'))+row(T(['Két kép','Kesztyű','Gépkar','Villanás'],['Two panels','Glove','Claw','Flash']),'gap','twobytwo'));
+ tip(T(['Mi biztos?','Kié a kesztyű?','Már van gyanúsított?','Mi váltotta ki?'],['What do we know?','Whose glove is it?','Do we have a suspect?','What caused it?'])[n],
+ T(['A talapzat üres, Mira meglepődött. Eltűnt a kristály. Te is tolvajra gondoltál? Egyelőre senkit sem láttunk hozzányúlni.',
+ 'A kéz elkapja a kristályt. Lehet, hogy valaki ellopta. De mi van, ha csak megmentette a füstölgő szerkezettől?',
+ 'A gépkar elvitte a kristályt. Azt még nem tudjuk, ki irányította a kart. Mit változtatna ezen egy kép a vezérlőpultról?',
+ 'A kristály darabokra tört. A füst így már robbanásra is utalhat. Vajon ugyanígy értelmezted, amikor csak két képet láttál?'],
+ ['The pedestal is empty and Mira looks surprised. The crystal is gone. Did you suspect a thief? We haven’t seen anyone touch it yet.',
+ 'A hand grabs the crystal. It could be theft. Or did someone rescue the crystal from the smoking machine?',
+ 'The claw takes the crystal away. We still don’t know who was controlling it. How would a panel showing the controls help?',
+ 'The crystal shattered. Now the smoke might suggest an explosion. Is that how you read it with just two panels?'])[n]);
+ notes(T('A képek közti rés','The gutter'),
+ T('A képregény egy-egy képkockáját <b>panelnek</b> nevezzük. A két panel közötti üres sáv a <b>képköz</b>. Az olvasó képzeletben összeköti a látottakat. Egy új panel ezt a következtetést is megváltoztathatja.',
+ 'A single picture in a comic is a <b>panel</b>. The blank space between two panels is the <b>gutter</b>. As readers, we imagine a link between the pictures. An extra panel can change the link we make.'),
+ T('Mutasd meg a társadnak csak az első és az utolsó képet! Egymástól függetlenül írjátok le a hiányzó pillanatot. Melyik változatot támasztja alá a legtöbb képi részlet?',
+ 'Show your partner just the first and last panels. Each of you should write down the missing moment. Which version has the most visual evidence behind it?'));
+}
+function angle(){
+ const n=active.angle,g=active.guide;
+ const low=T('Alulnézet','Low angle'),high=T('Felülnézet','High angle');
+ $('panels').className=n===2?'':'one portrait';
+ set('panels',(n!==1?picture(440,417,hero(true,g),T('Alulról látjuk Mirát. A válla az ég elé emelkedik.','Looking up at Mira, her shoulders stand out against the sky.'),low):'')+
+ (n!==0?picture(440,417,hero(false,g),T('Fentről látjuk Mirát. A lába mögött feltűnik a leszállópálya.','Looking down at Mira, we see the landing pad behind her feet.'),high):''));
+ set('tools',subtitle(T('Honnan nézed Mirát?','Where are you looking from?'))+row([low,high,T('Egymás mellett','Side by side')],'angle')+toggle(T('A rövidülés segédvonalai','Show foreshortening guides'),'guide'));
+ tip(g?T('Mi van hozzád közelebb?','What is closest to you?'):T(['Felfelé nézel','Lefelé nézel','Ugyanaz a pilóta'],['Looking up','Looking down','The same pilot'])[n],
+ g?T('A sárga vonalak a távolabbi testrészek felé közelítenek egymáshoz. Alulról a kesztyű tűnik nagynak, felülről a fej.','The yellow lines narrow towards the more distant parts of the body. The gloves loom large from below, the head from above.'):
+ T(['Mira eléd magasodik. A kesztyűi szinte kilógnak a képből. A feje mögött feltűnő napkorong még hősiesebbé teheti a beállítást.',
+ 'Mira körül látszik a leszállópálya. A feje eltakarja a vállát, a lába aprónak tűnik. Így akár elveszettnek is láthatod.',
+ 'Mindkét képen ökölbe szorított kézzel áll. Nézd meg a fejét a kesztyűjéhez képest! Melyik képen tűnik inkább az űrhajó kapitányának?'],
+ ['Mira towers over you. Her gloves nearly leave the frame. The sun behind her head can make the shot feel even more heroic.',
+ 'The landing pad surrounds Mira. Her head hides her shoulders, her feet look tiny. She may even seem at a loss.',
+ 'Mira stands with clenched fists in both pictures. Compare the size of her head with her gloves. In which picture does she look more like the captain of the ship?'])[n]);
+ notes(T('A rajzoló képzeletbeli kamerája','The artist’s imaginary camera'),
+ T('<b>Alulnézetben</b> a szereplő fölénk magasodhat. <b>Felülnézetben</b> a környezete is hangsúlyt kaphat. A hatás függ a testtartástól, az arckifejezéstől és a háttértől is.',
+ 'A <b>low angle</b> can make a character tower over us. A <b>high angle</b> can draw attention to the surroundings. Posture, expression and background all affect our impression.'),
+ T('Képzeljétek el, hogy Pip a magasból mentőkötelet enged le. Most kinek a nézőpontját mutathatná a felülnézet? Hogyan változna Mira szerepe?',
+ 'Imagine Pip lowering a rescue rope from above. Whose point of view would the high angle suggest now? How would Mira’s role change?'));
+}
+function bubbles(){
+ const who=active.who,flat=active.flat,guide=active.guide,conflict=who&&flat;
+ const question=T('Tudsz vezetni?','Can you fly this?'),answer=T('Mindjárt kiderül.','About to find out.');
+ const left='Mira – '+(who?answer:question),right='Pip – '+(who?question:answer);
+ const lines=who&&!flat?[right,left]:[left,right];
+ $('panels').className='bubbles';
+ set('panels',picture(820,420,dialog(who,flat,guide),lines.join(' ')));
+ $('transcript').hidden=false;
+ set('transcript',lines.map(t=>'<span><b>'+t.split(' – ')[0]+'</b> – '+t.split(' – ')[1]+'</span>').join(''));
+ set('tools',subtitle(T('Ki kérdezzen?','Who should ask?'))+row([T('Mira, a pilóta','Mira, the pilot'),T('Pip, a robot','Pip, the robot')],'who')+
+ toggle(T('Egy magasságba teszem őket','Align the balloons'),'flat')+toggle(T('Olvasási irány jelölése','Trace the reading path'),'guide'));
+ tip(conflict?T('A válasz megelőzi a kérdést?','The answer before the question?'):
+ who?T('Pip kezdi a beszélgetést','Pip speaks first'):T('Mira kezdi a beszélgetést','Mira speaks first'),
+ conflict?T('Balról olvasva előbb Mira válaszát látod. Most ismét tedd Pip kérdését feljebb! Melyik elrendezésnél kell visszaolvasnod?',
+ 'Reading from the left, you see Mira’s answer first. Move Pip’s question higher again. Which arrangement makes you go back and reread?'):
+ who?T('Pip a jobb oldalon ül, mégis ő kérdez először. A magasabb buborék vezeti a szemedet. Tedd egy sorba a két buborékot, és próbáld újra!',
+ 'Pip is on the right, but asks first. The higher balloon leads your eye. Put the two balloons side by side and try again.'):
+ T('Mira kérdez, Pip válasza kissé nyugtalanító. Cseréld fel a szerepeket! Mennyire megnyugtató ugyanez a mondat a pilóta szájából?',
+ 'Mira asks and Pip’s answer is a little worrying. Swap their roles. How reassuring is the same answer coming from the pilot?'));
+ notes(T('Ki beszél és mikor?','Who speaks and when?'),
+ T('A <b>szóbuborék</b> nyúlványa a beszélő felé mutat. Magyar képregényekben a magasabban álló buborékot általában előbb olvassuk. Egy soron belül többnyire balról jobbra haladunk.',
+ 'The <b>speech balloon</b> has a tail pointing towards the speaker. English and Hungarian comics usually place the first balloon higher up. On a single line, we generally read from left to right.'),
+ T('Próbáljátok ki mindkét változatot szereposztásban! Mi változik a jelenet humorában, ha épp a pilóta nem tudja, hogy képes-e vezetni?',
+ 'Read both versions aloud together. How does the joke change when the pilot is the one who is unsure about flying?'));
+}
+function time(){
+ const m=active.marks,e=active.est,c=active.cap;
+ const names=T(['A kéz közeledik a gombhoz.','Az ujj lenyomja a gombot.','Az űrhajó felszáll.','Az űrhajó egy bolygóhoz ér.'],['A hand approaches the button.','The finger pushes the button.','The spaceship lifts off.','The ship reaches a planet.']);
+ const captions=T(['','Egy perccel később…','Hat évvel később…'],['','One minute later…','Six years later…']);
+ const choices=T(['Becslés…','Egy pillanat','Néhány másodperc','Percek','Órák','Napok','Évek'],['Estimate…','An instant','A few seconds','Minutes','Hours','Days','Years']);
+ $('panels').className='time';
+ set('panels',many(4,i=>picture(300,214,clockScene(i,m[i]),names[i],'',i+1,i===3?captions[c]:'')));
+ let marks=names.map((t,i)=>'<button class="toggle" data-mark="'+i+'" aria-label="'+(i+1)+'. '+t+'" aria-pressed="'+m[i]+'">'+(i+1)+'</button>').join('');
+ set('tools',subtitle(T('Mennyi idő telt el?','How much time passed?'))+
+ '<div class="selectrow">'+many(3,i=>'<label for="jump'+i+'">'+(i+1)+' → '+(i+2)+'</label><select data-jump="'+i+'" id="jump'+i+'">'+options(choices,e[i])+'</select>')+'</div>'+
+ '<div class="marks"><b>'+T('Mozdulatok','Motion')+'</b>'+marks+'</div>'+
+ '<div class="selectrow"><label for="cap">'+T('Felirat','Caption')+'</label><select id="cap">'+options([T('Felirat nélkül','No caption'),...captions.slice(1)],c)+'</select></div>');
+ let feedback=[
+ T('Egyetlen gombnyomást két képen látunk. Az egész utazás viszont két panel közé fér. Adj feliratot az utolsó képhez!',
+ 'The push of a button takes two panels. The whole trip fits in the space between two panels. Try adding a caption to the last panel.'),
+ T('Egyetlen perc alatt odaértek. Közeli bolygót látsz vagy egy villámgyors űrhajót? A felirat átírta az utazásról alkotott képedet.',
+ 'They got there in a minute. Is the planet close, or is their spaceship incredibly fast? A caption can reshape how you picture the journey.'),
+ T('Az első három panel talán csak néhány másodpercet mutat. A harmadik és a negyedik kép között közben hat év telt el. Mi minden maradt ki?',
+ 'The first three panels might cover just a few seconds. Six years pass between panels three and four. What might we have missed?')];
+ let heading=T('A leghosszabb út','The longest journey');
+ if(!c&&e.every(x=>x>0)){
+  if(e[0]>=e[2]){
+   heading=T('Lassított felvétel?','Slow motion?');
+   feedback[0]=T('A gombnyomásra legalább annyi időt szántál, mint az űrutazásra. Hogyan indokolnád ezt? Lehet, hogy a pilóta habozott, mielőtt megnyomta a gombot?',
+   'You gave the push at least as much time as the flight. What might explain this? Could the pilot have hesitated before pushing the button?');
+  }else if(e[1]>=e[2]){
+   heading=T('Mi történt az indítás előtt?','What happened before lift-off?');
+   feedback[0]=T('A becslésed szerint a gombnyomástól a felszállásig legalább annyi idő telt el, mint a repülés alatt. Milyen köztes panel mutathatná be ezt a késlekedést?',
+   'Your estimate puts the wait before lift-off at least as long as the flight itself. What extra panel could explain that delay?');
+  }else{
+   feedback[0]=T('A becslésed szerint a leghosszabb idő a két utolsó panel között telt el. A gombnyomásra és az egész útra ugyanannyi hely jutott. Adj feliratot a negyedik képhez!',
+   'Your longest interval falls between the final panels. The push of a button and the entire trip take up the same space. Add a caption to panel four.');
+  }
+ }
+ const estimate=c&&e[2]?T('Becslésed az utolsó ugrásra','Your estimate for the final jump')+' <b>· '+choices[e[2]]+'</b>. ':'';
+ tip(heading,estimate+feedback[c]);
+ notes(T('Olvasási idő és történetidő','Reading time and story time'),
+ T('Az <b>olvasási idő</b> az, ameddig az oldalnál elidőzöl. A <b>történetidő</b> azt jelzi, mennyi idő telik el közben a szereplők világában. A képek száma önmagában nem árulja el az időtartamot.',
+ '<b>Reading time</b> is the time you spend with the page. <b>Story time</b> is the time that passes in the characters’ world. Counting the panels alone won’t tell you the duration.'),
+ T('Rajzoljatok még egy panelt az út közepéről! Hogyan tudnátok felirat nélkül érzékeltetni, hogy évek teltek el? Mi változhatott a pilótán és a roboton?',
+ 'Draw one more panel from the middle of the trip. How could you suggest the passing of years without a caption? What might have changed about the pilot and the robot?'));
+}
+
+;
+function story(){
+ frames=[];$('transcript').hidden=true;
+ [gap,angle,bubbles,time][model]();
+}
+function render(){
+ active=states[model];
+ const names=T(['Képköz','Nézőpont','Szóbuborékok','Történetidő'],['Gutter','Viewpoint','Speech balloons','Story time']);
+ const titles=T(['Mi történt két panel között?','Egy szereplő, két kameraállás','A szóbuborékok sorrendje','Mennyi idő fér egy oldalra?'],['What happened between panels?','One character, two angles','The order of speech balloons','How much time fits on a page?']);
+ const lead=T(['Mi történhetett a kristállyal? Mondd el egy mondatban, aztán válassz egy középső képet!',
+ 'Figyeld meg a pilóta testtartását és az alakját! Melyik képen tűnik magabiztosabbnak?',
+ 'Olvasd el a párbeszédet, majd cseréld fel a kérdezőt és a válaszadót!',
+ 'Jelöld a mozdulatokat a számozott kapcsolókkal! Becsüld meg a három időugrást, majd próbáld ki a feliratokat!'],
+ ['What might have happened to the crystal? Say it in one sentence, then insert a middle panel.',
+ 'Look at the pilot’s posture and proportions. Which picture makes her look more confident?',
+ 'Read the dialogue, then swap the roles of the person asking and the person answering.',
+ 'Use the numbered switches to mark movements. Estimate the three time jumps, then try the captions.']);
+ try{localStorage.setItem('tar-lang',language)}catch(e){}
+ document.documentElement.lang=language;
+ document.title=titles[model]+' · '+T('Képregényes alapok','Comics basics')+' · v1';
+ set('brand',T('Képregényes alapok','Comics basics'));
+ $('book').href=(location.protocol==='file:'?'https://athoshu.github.io/tankonyv/':'./')+'?lang='+language;
+ set('book','<svg viewBox="0 0 25 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 2Q7 0 12.5 4Q18 0 24 2V17Q18 15 12.5 19Q7 15 1 17ZM12.5 4V19"/></svg>'+T('Tankönyv','Textbook'));
+   $('lang').innerHTML='<svg viewBox="0 0 30 18" aria-hidden="true">'+T('<path fill="#18376a" d="M0 0h30v18H0z"/><path stroke="white" stroke-width="4" d="M0 0l30 18M30 0L0 18"/><path stroke="#b22038" stroke-width="1.5" d="M0 0l30 18M30 0L0 18"/><path stroke="white" stroke-width="6" d="M15 0v18M0 9h30"/><path stroke="#b22038" stroke-width="3.5" d="M15 0v18M0 9h30"/>','<path fill="#ce2939" d="M0 0h30v6H0z"/><path fill="white" d="M0 6h30v6H0z"/><path fill="#477050" d="M0 12h30v6H0z"/>')+'</svg>'+T('EN','HU');
+ $('lang').setAttribute('aria-label',T('Switch to English','Váltás magyarra'));
+ $('tabs').setAttribute('aria-label',T('A fejezet részei','Chapter sections'));
+ set('tabs',models.map((key,i)=>'<a data-tab="'+i+'" href="'+link(i)+'"'+(i===model?' aria-current="page"':'')+'><b>0'+(i+1)+'</b>'+names[i]+'</a>').join(''));
+ set('count',T('Mira és Pip','Mira &amp; Pip')+' &nbsp; / &nbsp; '+T((model+1)+'. rész','Part '+(model+1)));
+ set('h',titles[model]);set('lead',lead[model]);set('reset','↶ '+T('Alaphelyzet','Reset'));
+ set('hint',T('Kattints egy képre a nagyításhoz.','Select a picture to enlarge it.'));
+ story();
+ set('reference',T('A rajzokról és a fogalmakról','About the illustrations and concepts'));
+ set('refs','<p>'+T('Mira és Pip történetének képei ehhez a fejezethez készültek. Az értelmezések beszélgetésre hívnak, más olvasat is indokolható.',
+ 'The original illustrations of Mira and Pip were created for this chapter. The interpretations are starting points for discussion. Other readings may also fit.')+'</p>'+
+ '<p>'+T('További olvasnivaló angolul','Further reading in English')+' · '+
+ '<a href="https://bdnf.bnf.fr/uploads/fiches/7.%20How%20to%20Compose%20a%20Comic-Book%20Page.pdf" target="_blank" rel="noopener">BnF – How to Compose a Comic-Book Page</a> · '+
+ '<a href="https://cbldf.org/wp-content/uploads/2013/07/CBLDF-Raising-a-Reader-REV-070313-WEB.pdf" target="_blank" rel="noopener">CBLDF – Raising a Reader!</a> · '+
+ '<a href="https://www.intofilm.org/intofilm-production/1863/production-master-the-camera1.pdf" target="_blank" rel="noopener">Into Film – Master the Camera</a></p>');
+ const next=(model+1)%models.length;
+ set('series',T('Képregényes alapok','Comics basics')+' · v1');
+ $('next').href=link(next);$('next').dataset.tab=next;
+ set('next',(next===0?T('Vissza az első részhez','Back to the first section'):titles[next])+' &nbsp; →');
+}
+function route(tab,how){
+ model=tab;
+ if(how)try{history[how+'State'](null,'',link(model))}catch(e){}
+ render();
+}
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('a[data-tab]');
+ if(a&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey&&ev.button===0){
+   ev.preventDefault();route(Number(a.dataset.tab),'push');
+   window.scrollTo(0,0);if(!ev.detail)document.querySelector('[aria-current]').focus();
+ }
+});
+window.addEventListener('popstate',()=>{
+ if(!$('lens').hidden)hideLens();
+ const q=new URLSearchParams(location.search);
+ if(['hu','en'].includes(q.get('lang')))language=q.get('lang');
+ route(Math.max(0,models.indexOf(q.get('model'))));window.scrollTo(0,0);
+});
+$('lang').onclick=()=>{language=T('en','hu');route(model,'replace')};
+$('reset').onclick=()=>{active=states[model]=init()[model];story()};
+$('tools').onclick=ev=>{
+ const b=ev.target.closest('button');
+ if(!b)return;
+ const list=Array.from($('tools').querySelectorAll('button')),i=list.indexOf(b);
+ if(b.hasAttribute('data-mark')){const k=+b.dataset.mark;active.marks[k]=!active.marks[k]}
+ else{const k=b.dataset.k;active[k]=b.hasAttribute('data-v')?Number(b.dataset.v):!active[k]}
+ story();$('tools').querySelectorAll('button')[i].focus({preventScroll:true});
+};
+$('tools').onchange=ev=>{
+ const el=ev.target;
+ if(el.tagName!=='SELECT')return;
+ if(el.id==='cap')active.cap=Number(el.value);
+ else active.est[Number(el.dataset.jump)]=Number(el.value);
+ story();$(el.id).focus({preventScroll:true});
+};
+function lensShow(i){
+ zoom=(i+frames.length)%frames.length;
+ set('zoomimage','<div class="frame" style="width:min(94vw,'+Math.round(76*frames[zoom].ratio)+'vh)">'+frames[zoom].art+'</div>');
+ set('counter',frames.length===1?T('Nagyítás','Close-up'):T('Kép','Panel')+' '+(zoom+1)+' / '+frames.length);
+ $('prev').hidden=$('forward').hidden=frames.length<2;
+ $('prev').setAttribute('aria-label',T('Előző kép','Previous picture'));
+ $('forward').setAttribute('aria-label',T('Következő kép','Next picture'));
+ set('close',T('Bezárás','Close')+' ×');
+}
+function hideLens(){
+ $('lens').hidden=true;document.body.style.overflow='';if(saved)saved.focus({preventScroll:true});
+}
+$('panels').onclick=ev=>{
+ const b=ev.target.closest('button[data-pic]');if(!b)return;
+ saved=b;document.body.style.overflow='hidden';$('lens').hidden=false;lensShow(+b.dataset.pic);$('close').focus();
+};
+$('close').onclick=hideLens;
+$('lens').onclick=ev=>{if(ev.target===$('lens')||ev.target===$('zoomimage'))hideLens()};
+$('prev').onclick=()=>lensShow(zoom-1);
+$('forward').onclick=()=>lensShow(zoom+1);
+document.addEventListener('keydown',ev=>{
+ if($('lens').hidden)return;
+ if(ev.key==='Escape')hideLens();
+ if(ev.key==='ArrowRight')lensShow(zoom+1);
+ if(ev.key==='ArrowLeft')lensShow(zoom-1);
+ if(ev.key==='Tab'){
+   const list=Array.from($('lensbar').querySelectorAll('button:not([hidden])'));
+   let j=list.indexOf(document.activeElement);
+   ev.preventDefault();list[(j+list.length+(ev.shiftKey?-1:1))%list.length].focus();
+ }
+});
+set('common',df);
+render();
+
+</script>
+</body></html>

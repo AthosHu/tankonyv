@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A légcsavar és a géppuska · v2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153f3d;background-color:#f6f3e8;background-image:linear-gradient(90deg,#ae927010 1px,transparent 1px),linear-gradient(#ae927010 1px,transparent 1px);background-size:24px 24px;font:16px/1.53 Arial,sans-serif}
+h1,h2,h3,p{margin:0}a,button{color:inherit}button,a,input{touch-action:manipulation}button,nav a,.back{font:650 14px/1.3 Arial;color:inherit;background:#fffdf6;border:1px solid #c8caba;border-radius:9px;min-height:40px;padding:8px 13px;cursor:pointer;text-decoration:none}
+button:hover,a:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #bc6e24;outline-offset:3px}header{position:sticky;z-index:3;top:0;background:#fffdf7;border-bottom:1px solid #c9cbbf}.wrap,main{width:min(1270px,94%);margin:0 auto}
+.wrap,.heading,.row,.foot,nav,.btns,.control{display:flex;align-items:center;justify-content:space-between;gap:8px}.wrap{min-height:60px}.brand{font:bold 23px Georgia,serif}.brand b{font:700 11px Arial;vertical-align:middle;border:1px solid #bbc1b7;border-radius:6px;padding:2px 6px}
+nav a,#lang{padding:9px 12px;border:1px solid #cdd1c6;background:#fffdf7;text-decoration:none;border-radius:10px;font:650 14px/1.4 Arial}#lang svg{width:24px;vertical-align:-2px;margin-right:6px}
+main{padding:24px 0 52px}.over{font-size:11px;font-weight:bold;letter-spacing:1.55px;text-transform:uppercase;color:#914023}
+h1{font:normal clamp(35px,3.8vw,52px)/1.07 Georgia;letter-spacing:-.04em;margin-block:7px}
+.heading{margin-bottom:20px;align-items:end;flex-wrap:wrap}
+.btns{gap:4px;padding:4px;border:1px solid #dad1be;background:#eae5d6;border-radius:13px}.btns button{background:transparent;border-color:transparent}.btns button[aria-pressed=true],.quiz button[aria-pressed=true]{color:white;background:#1a544f}
+.card{background:#fffcf4;border-radius:16px;border:1px solid #d5cdbb;overflow:hidden;box-shadow:0 6px 20px #4a36150b;display:grid;grid-template-columns: minmax(0,1.96fr) minmax(305px,1fr)}
+figure{margin:0;display:flex;flex-direction:column;background:#e6eee9;position:relative}
+figure>svg{display:block;width:100%;height:auto;flex:1;background:linear-gradient(#c0d8d8,#edf1e8 70%,#dfdebd)}.control{background:#143f40;color:#fff9ed;padding:14px 18px;flex-wrap:wrap;gap:10px}
+.control button{background:#24605e;color:#fff;border-color:#629291}.control #play{min-width:106px;background:#ffe1a0;color:#253f3d;border:1px solid #ffdc80}
+input{width:100%;accent-color:#e4ba63;cursor:ew-resize;vertical-align:middle}label{flex:1;text-align:right;font-size:13px}#dial{display:inline-block;width:3.2em;text-align:right;font-size:16px;font-weight:bold;font-variant-numeric:tabular-nums}
+aside{padding:clamp(18px,2.4vw,36px);align-self:center}
+h2{font:normal clamp(25px,2.4vw,34px)/1.12 Georgia,serif;letter-spacing:-.015em;margin:8px 0 14px}aside p{font-size:16px}
+#key{display:inline-flex;font:700 13px Arial;color:#165646}#key:before{content:'';flex:none;margin:1px 9px 0 0;width:12px;height:12px;border-radius:50%;background:#167054}
+#key.closed{color:#993218}#key.closed:before{background:#b33d21;border-radius:3px}#key.high{color:#1d5481}#key.high:before{background:#1d5481}
+.live{border-block:1px solid #e4dcc7;padding:14px 0;margin-block:16px 13px}.live p{font-size:15px;min-height:3em;line-height:1.45;margin-top:4px}
+.jump{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}.jump button{font-size:13px;padding:6px}#example{font-size:14px;color:#46564e}
+.bottom{display:grid;grid-template-columns:1.1fr 1fr;gap:35px;margin:24px 0}.bottom p{font-size:15px}.quiz{border-left:1px solid #cec7b6;padding-left:28px}.quiz button{margin:7px 5px 5px 0}#reply{color:#8e411e;font-weight:bold}
+h3{font:normal 24px/1.25 Georgia;margin-bottom:9px}
+details{padding:12px 0;border-block:1px solid #c9c5b8;font-size:14px;color:#335754}details p{max-width:85ch;margin-block:8px}summary{cursor:pointer;font-weight:bold}details a{text-decoration-color:#c49b58;text-underline-offset:3px}
+.foot{flex-wrap:wrap;margin-top:17px}small{font-size:13px}footer{position:fixed;bottom:0;right:0;padding:4px 7px;background:#fdfbf3eb;color:#516061;font:10px/1.3 Arial;border-radius:7px 0 0}
+@media(max-width:970px){.card{grid-template-columns:1fr 320px}.control label{flex:1 0 100%;text-align:left}figure>svg{min-height:260px}}
+@media(max-width:780px){.card,.bottom{grid-template-columns:1fr}.quiz{border:0;border-top:1px solid #cec7b6;padding:15px 0}.bottom{gap:20px}.control{padding:10px}.control button{min-height:38px;font-size:13px;padding:6px 10px}.control label{flex-basis:auto}.heading{margin-bottom:12px}main{padding-top:14px}.brand{font-size:18px}.wrap{min-height:52px}nav a,#lang{font-size:12px;min-height:34px;padding:7px}nav{gap:4px}figure>svg{min-height:0}h1{font-size:33px}.btns{width:100%}.btns button{font-size:13px;flex:1;padding:5px 7px}aside{padding:15px}.live{padding:12px 0}.live p{min-height:0}}
+@media(max-width:530px){.brand{font-size:16px}.control label{display:flex;align-items:center;justify-content:space-between;flex:1 0 100%}#dial{font-size:14px}.control button{flex:1;white-space:nowrap}nav a,#lang{padding:5px}.control{gap:6px}.control #play{min-width:0}figure>svg{aspect-ratio:1.42;flex:none}.brand b{font-size:9px;padding:2px 3px}#lang svg{width:17px}footer{font-size:8.5px}}
+@media(max-width:355px){.brand{font-size:14px}.brand b{padding:1px}.wrap{width:98%}.control button{font-size:11px}.btns button{font-size:12px}}
+
+figure>svg#machine{background:#163b3b}
+#machine text{font-family:Arial,sans-serif}
+@media(max-width:530px){#machine text{font-size:29px}#machine #outputText{font-size:26px}}
+#lang,#step{margin-left:7px}.control,nav{gap:0}.control input{margin-top:11px}.heading{align-items:flex-end}.btns{margin-top:6px}
+
+.btns{max-width:100%}#inside{font-weight:bold}
+@media(min-width:781px){.heading{gap:12px}h1{font-size:clamp(35px,3.55vw,52px)}}
+@media(max-width:530px){.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.btns button{padding:5px 1px;line-height:1.15;height:100%;font-size:12px;overflow-wrap:anywhere}#machine{aspect-ratio:1.53;flex:none}}
+@media(max-width:375px){.btns button{font-size:11px}}
+</style></head>
+<body><header><div class="wrap"><div class="brand"><span id="brand"></span> <b>v2</b></div><nav><a id="book"></a><button type="button" id="lang"></button></nav></div></header>
+<main><div class="heading"><div><div class="over" id="lesson"></div><h1 id="h"></h1></div><div class="btns"><button id="synchron"></button><button id="inside"></button><button id="over"></button></div></div>
+<div class="card"><figure>
+<svg id="stage" viewBox="0 0 850 540" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="art">
+<title id="art"></title>
+<defs>
+ <linearGradient id="topwing" x2="0" y2="1"><stop stop-color="#afb18a"/><stop offset=".2" stop-color="#878a60"/><stop offset=".6" stop-color="#505941"/><stop offset="1" stop-color="#354638"/></linearGradient>
+ <linearGradient id="fuselage"><stop stop-color="#3d4739"/><stop offset=".22" stop-color="#808369"/><stop offset=".63" stop-color="#777954"/><stop offset="1" stop-color="#333934"/></linearGradient>
+ <linearGradient id="wood"><stop stop-color="#522818"/><stop offset=".23" stop-color="#b66a36"/><stop offset=".53" stop-color="#df9c53"/><stop offset=".85" stop-color="#915024"/><stop offset="1" stop-color="#512417"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#1b2b30"/><stop offset=".38" stop-color="#667679"/><stop offset=".52" stop-color="#a1ad9d"/><stop offset=".75" stop-color="#475955"/><stop offset="1" stop-color="#223033"/></linearGradient>
+ <radialGradient id="hub"><stop stop-color="#a59869"/><stop offset=".74" stop-color="#4c4a34"/><stop offset="1" stop-color="#222d2c"/></radialGradient>
+ <pattern id="rib" width="38" height="45" patternUnits="userSpaceOnUse"><rect width="1" height="45" fill="#121d18" opacity=".27"/><rect x="1" width="2.5" height="45" fill="#f3eac7" opacity=".23"/></pattern>
+ <pattern id="radiator" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="#202c29"/><path d="M1 1h6v4H1" stroke="#435049" stroke-width="1" fill="none"/></pattern>
+ <path id="foil" d="M-11 -7C-6 -23 -10 -40 -18 -77C-24 -111 -18 -161 -7 -183Q-1 -196 14 -185C27 -175 21 -143 13 -98C7 -51 9 -34 13 -6Z"/>
+ <g id="blade">
+ <use href="#foil" fill="url(#wood)" stroke="#452f22" stroke-width="2.2"/>
+ <g stroke="#64371e" stroke-width="1.75" fill="none" opacity=".7"><path d="M-10 -26Q-28 -126 1 -188M0 -16C-17 -113 0 -170 6 -188M7 -23Q-6 -105 12 -185M-14 -73Q-4 -46 -6 -30"/></g>
+ <path d="M-11 -172L18 -177Q13 -188 4 -189Q-5 -191 -11 -172" fill="#cc9c52" stroke="#664925" stroke-width="1.3"/>
+ <ellipse cx="-3" cy="-113" rx="8" ry="12" fill="#d2af64" stroke="#70482b"/><path d="M-9 -113L-3 -121L3 -113L-3 -105Z" fill="#712e27"/>
+ </g>
+ <g id="half">
+ <g stroke="#3a4337" stroke-width="2"><path d="M0 334L442 296V337L0 367Z" fill="url(#topwing)"/><path d="M0 334L442 296V337L0 367Z" fill="url(#rib)" stroke="none"/>
+ <path d="M293 76L301 314H316L307 76Z" fill="url(#wood)"/><path d="M52 208L96 78H108L66 221Z" fill="url(#wood)"/>
+ <path d="M304 78L68 330M309 78L75 330M105 78L303 314M76 183L108 330" fill="none" stroke="#263c36" stroke-width="1.8"/>
+ <path d="M82 187L104 317L80 361H63" fill="url(#fuselage)"/><path d="M25 354L104 462H89L14 354Z" fill="url(#edge)"/>
+ <path d="M82 343L101 458M96 354L24 453" stroke-width="3"/><path d="M0 456H94" stroke-width="11"/><path d="M0 453H94" stroke="#838977" stroke-width="3"/>
+ <rect x="82" y="406" width="33" height="103" ry="16" stroke="#142520" fill="url(#edge)"/><path d="M92 409V505M104 409V505" stroke="#273633"/>
+ <path d="M0 56L444 49V82L0 86Z" fill="url(#topwing)"/><path d="M0 56L444 49V82L0 86Z" fill="url(#rib)" stroke="none"/>
+ <path d="M49 138Q126 137 206 148L216 156H51Z" fill="#66704b" transform="translate(0 120)"/>
+ </g></g>
+ <g id="post" stroke="#2b372f" stroke-width="2.5"><rect x="-17" y="-13" width="34" height="30" fill="#425149" rx="8"/><circle r="12" fill="#89917b"/><circle r="7" fill="#162927"/></g>
+</defs>
+<path d="M-600 372L0 394L100 374 238 399 349 388 462 405 587 376 713 392 850 361L1450 388V560H-600Z" fill="#c6caaf" opacity=".75"/>
+<path d="M-600 405L0 443Q212 384 460 433Q722 477 850 397L1450 392V560H-600Z" fill="#a5bba8" opacity=".64"/>
+<path d="M-600 460L0 488Q155 444 414 492Q746 525 850 464L1450 495V560H-600Z" fill="#a19f70" opacity=".43"/>
+<g transform="translate(425 0)">
+<use href="#half"/><use href="#half" transform="scale(-1 1)"/>
+<path d="M-57 218L-54 165Q0 128 54 165L57 218" stroke="#48544d" stroke-width="6" fill="#a3bdba"/>
+<rect x="-83" y="184" width="166" height="184" rx="36" stroke="#283428" stroke-width="3" fill="url(#fuselage)"/>
+<path d="M-75 217Q-75 197-55 197H55Q75 197 75 217V314Q75 337 56 343H-56Q-75 338-75 314Z" stroke="#a29771" stroke-width="5" fill="url(#radiator)"/>
+<path d="M0 197V339M-74 266H74" stroke="#717459" stroke-width="6"/>
+<path d="M-25 55L-9 30H9L25 55" stroke="#41453b" stroke-width="5" fill="none"/>
+<use href="#post" transform="translate(0 31)"/><use href="#post" transform="translate(-60 198)"/>
+<g transform="translate(0 278)">
+<circle r="191" fill="#fffdf3" fill-opacity=".09" stroke="#fbf8de" stroke-dasharray="7 7" stroke-width="2.5"/>
+<g id="rotor"><use href="#blade"/><use href="#blade" transform="rotate(180)"/>
+<circle r="32" fill="#a97045" stroke="#592e1b" stroke-width="3"/><circle r="25" fill="url(#hub)" stroke="#dcc27f" stroke-width="3"/>
+<path id="bolts" stroke="#f4d791" stroke-linecap="round" stroke-width="4" fill="none" stroke-dasharray="1 13.93" d="M0 -19A19 19 0 1 1 -.05 -19"/>
+<circle r="11" fill="url(#edge)" stroke="#212e29" stroke-width="2.5"/></g></g></g>
+<g id="dot"><circle r="22" stroke="#fff9dc" stroke-width="7" fill="none"/><circle r="22" stroke="currentColor" stroke-width="4" fill="none"/><circle r="7" fill="#ffdb7c" id="spot"/>
+<path id="cross" d="M-8 -8L8 8M-8 8L8 -8" stroke="#ffe0bf" stroke-width="6" stroke-linecap="round"/>
+<circle id="wave" fill="none" stroke="#ffdb72" stroke-width="4"/></g>
+<path id="leader" fill="none" stroke="#fffcda" stroke-width="3"/><g id="message"><rect width="247" height="52" rx="9" id="box"/><text x="123.5" y="33" id="signal" font-size="21" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" fill="#fff"/></g>
+<g fill="#203f3c" font-family="Arial,sans-serif" font-size="18"><text id="aLabel" x="19" y="523"/><text id="bLabel" x="830" y="523" text-anchor="end"/></g>
+</svg>
+<svg id="machine" viewBox="0 0 850 540" role="img" aria-labelledby="machineTitle" preserveAspectRatio="xMidYMid meet">
+<title id="machineTitle"></title>
+<defs>
+ <linearGradient id="machWood"><stop stop-color="#522818"/><stop offset=".23" stop-color="#b66a36"/><stop offset=".53" stop-color="#df9c53"/><stop offset=".85" stop-color="#915024"/><stop offset="1" stop-color="#512417"/></linearGradient>
+ <path id="machFoil" d="M-11 -7C-6 -23 -10 -40 -18 -77C-24 -111 -18 -161 -7 -183Q-1 -196 14 -185C27 -175 21 -143 13 -98C7 -51 9 -34 13 -6Z"/>
+ <g id="machBlade">
+ <use href="#machFoil" fill="url(#machWood)" stroke="#452f22" stroke-width="2.2"/>
+ <g stroke="#64371e" stroke-width="1.75" fill="none" opacity=".7"><path d="M-10 -26Q-28 -126 1 -188M0 -16C-17 -113 0 -170 6 -188M7 -23Q-6 -105 12 -185M-14 -73Q-4 -46 -6 -30"/></g>
+ <path d="M-11 -172L18 -177Q13 -188 4 -189Q-5 -191 -11 -172" fill="#cc9c52" stroke="#664925" stroke-width="1.3"/>
+ <ellipse cx="-3" cy="-113" rx="8" ry="12" fill="#d2af64" stroke="#70482b"/><path d="M-9 -113L-3 -121L3 -113L-3 -105Z" fill="#712e27"/>
+ </g>
+
+ <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#655326"/><stop offset=".08" stop-color="#bb843d"/><stop offset=".26" stop-color="#f6da8a"/><stop offset=".54" stop-color="#d89f50"/><stop offset=".84" stop-color="#966124"/><stop offset="1" stop-color="#624019"/></linearGradient>
+ <linearGradient id="cool" x2="0" y2="1"><stop stop-color="#2a423e"/><stop offset=".19" stop-color="#90ab9e"/><stop offset=".37" stop-color="#d7e3d2"/><stop offset=".49" stop-color="#96b6aa"/><stop offset=".95" stop-color="#3c544e"/><stop offset="1" stop-color="#253535"/></linearGradient>
+ <radialGradient id="pin"><stop stop-color="#bdcfc2"/><stop offset=".5" stop-color="#9bad9c"/><stop offset=".92" stop-color="#4f6562"/><stop offset="1" stop-color="#1b3030"/></radialGradient>
+ <linearGradient id="housing" x2=".28" y2="1"><stop stop-color="#1f4f4e"/><stop offset="1" stop-color="#112e32"/></linearGradient>
+ <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" fill="none" stroke="#92bfb1" stroke-width="1" opacity=".23"/></pattern>
+ <g id="axle"><circle r="24" fill="url(#pin)" stroke="#d7e4c9" stroke-width="2"/><path d="M-17 0H17M0-17V17" stroke="#223b38" stroke-width="4"/><circle r="6" fill="#795332" stroke="#ffe294" stroke-width="3"/><circle cy="-17" r="4" fill="#ffe5a7"/></g>
+ <g id="screw"><circle r="7" stroke="#192925" stroke-width="2" fill="url(#pin)"/><path d="M-3 -3L3 3" stroke="#1b3337" stroke-width="2"/></g>
+</defs>
+<path d="M-900 -500H1800V1100H-900Z" fill="url(#housing)"/><path d="M-900 -500H1800V1100H-900Z" fill="url(#grid)"/>
+<g fill="none" stroke="#a9c5b9" opacity=".62">
+<path d="M183 85V437M15 265H823M466 96V408" stroke-dasharray="14 5 3 5"/>
+<circle cx="183" cy="265" r="157" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="466" cy="265" r="94" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M183 239L466 165M183 291L466 365" stroke-width="1.75" stroke-dasharray="10 8" />
+</g>
+<g id="machinePropeller">
+ <use href="#machBlade" transform="scale(.82)"/><use href="#machBlade" transform="scale(.82) rotate(180)"/>
+ <circle r="29" fill="url(#brass)" stroke="#6b4d2b" stroke-width="3"/><use href="#axle"/>
+</g>
+<g id="machineDot" transform="translate(134 199)">
+ <circle r="20" fill="#0c3332" stroke="white" stroke-width="3"/>
+ <path id="machineX" d="M-7 -7L7 7M-7 7L7 -7" stroke="#ff9867" stroke-width="5" stroke-linecap="round"/>
+ <circle id="machineSpot" r="9" fill="#ecdd9f"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M103 104Q200 55 275 114L271 95M275 114L253 116" stroke="#94c2b9" stroke-width="3"/>
+ <path d="M398 165Q464 122 531 165L525 147M531 165L512 166" stroke="#94c2b9" stroke-width="3"/>
+</g>
+<g id="machineCam">
+ <ellipse rx="90" ry="45" cy="4" fill="#785225" stroke="#15272b" stroke-width="3"/>
+ <ellipse rx="90" ry="45" fill="url(#brass)" stroke="#ffe59e" stroke-width="2"/>
+ <ellipse rx="79" ry="35" fill="none" stroke="#715027" stroke-width="2"/>
+ <path d="M-45 0H-70M45 0H70" stroke="#936832" stroke-width="8" stroke-linecap="round"/>
+ <use href="#screw" x="63"/><use href="#screw" x="-63"/>
+ <use href="#axle" transform="rotate(53.13)"/>
+</g>
+<g stroke="#122c2a" stroke-width="3">
+ <rect x="650" y="215" width="22" height="100" rx="8" fill="#63887d"/>
+ <use href="#screw" x="661" y="229"/><use href="#screw" x="661" y="301"/>
+ <rect x="642" y="239" width="28" height="52" rx="6" fill="url(#cool)"/>
+ <g id="machineRod">
+ <rect x="6" y="254" width="169" height="22" rx="5" fill="url(#cool)"/>
+ <rect x="1" y="208" width="19" height="114" rx="4" fill="url(#cool)" stroke="#a8c4ba" stroke-width="2"/>
+ <path d="M19 240L42 253V277L19 290Z" fill="#a87333"/>
+ <rect x="34" y="244" width="12" height="42" rx="4" fill="url(#brass)"/>
+ <rect x="163" y="249" width="26" height="32" rx="10" fill="url(#brass)" />
+ </g>
+ <path id="machineSpringShadow" fill="none" stroke="#0f292a" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+ <path id="machineSpring" fill="none" stroke="#d6e7dc" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75"/>
+ <path d="M693 151H749V176H693Z" fill="url(#cool)"/>
+ <g id="machineLever">
+ <path d="M-13 0Q0-25 13 0L9 132Q0 148-9 132Z" fill="#9eaab6" stroke="#ebead0" stroke-width="2"/>
+ <path d="M0 72V107" stroke-linecap="round" stroke="#334646" stroke-width="12"/>
+ <circle r="10" fill="url(#brass)"/><use href="#screw" />
+ </g>
+ <g id="machineBolt"><circle r="9" fill="#e1ae53"/><circle r="4" fill="#594128"/></g>
+ <g id="machineLight"><rect x="753" y="288" width="55" height="41" rx="9" fill="url(#cool)"/><circle cx="781" cy="308" r="14" id="lamp" fill="#7e8d87"/><circle cx="777" cy="304" r="4" fill="white" opacity=".5"/></g>
+</g>
+<g stroke="#b3d2c4" fill="none" stroke-width="2">
+ <path d="M466 72V124M617 135V229M770 391V345M617 392V301"/>
+
+</g>
+<g fill="#f3eed8" font-weight="bold" font-size="24" text-anchor="middle" font-family="Arial,sans-serif">
+ <text id="pLabel" x="183" y="52"></text>
+ <text id="camLabel" x="466" y="52" fill="#ffe09b"></text>
+ <text id="rodLabel" x="617" y="121"></text>
+ <text id="springLabel" x="617" y="421"></text>
+ <text id="leverLabel" x="770" y="421"></text>
+ <rect id="inStatus" x="34" y="457" width="298" height="57" rx="13" fill="#22685a" stroke="#89a99c"/>
+ <rect id="outStatus" x="360" y="457" width="462" height="57" rx="13" fill="#244945" stroke="#89a99c"/>
+ <text id="inputText" x="183" y="494"></text>
+ <text id="outputText" x="591" y="494"></text>
+</g>
+</svg>
+
+<div class="control"><button id="play"></button><button id="step"></button><label for="slider"><span id="position"></span> <span id="dial"></span></label>
+<input id="slider" type="range" min="0" max="359" value="0" step="1"></div></figure>
+<aside><div class="over" id="overline"></div><h2 id="name"></h2><p id="desc"></p>
+<div class="live"><div id="key"></div><p id="change"></p><div class="jump"><button id="near"></button><button id="gap"></button></div></div>
+<p id="example"></p></aside></div>
+<div class="bottom"><div><h3 id="past"></h3><p id="story"></p></div>
+<div class="quiz"><h3 id="qa"></h3><p id="question"></p><button id="one"></button><button id="two"></button><p id="reply" aria-live="polite"></p></div></div>
+<details><summary id="sources"></summary><p id="limitations"></p>
+<a target="_blank" rel="noopener" href="https://rafa.org.uk/blog/2024/04/09/the-invention-that-turned-the-tide-of-aerial-combat/">Harry Raffal · RAF Museum</a>　<a target="_blank" rel="noopener" href="https://greatwarflyingmuseum.org/the-aircraft/royal-aircraft-factory-se5a/description-and-specifications/">Great War Flying Museum · S.E.5a</a>　<a target="_blank" rel="noopener" href="https://www.rafmuseum.org.uk/documents/Research/RAF-Historical-Society-Journals/Journal_45_Seminar_conventional_weapons.pdf#page=40">RAF Historical Society · Journal 45</a>　<a target="_blank" rel="noopener" href="https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-LPS47657/pdf/GOVPUB-D301-PURL-LPS47657.pdf#page=75">I. B. Holley · Ideas and Weapons</a></details>
+<div class="foot"><a class="back" target="_blank" rel="noopener" id="fleet"></a><a class="back" id="back"></a></div></main>
+<footer>Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let language='hu';try{if(localStorage.getItem('tar-lang')==='en')language='en'}catch{}
+const langArg=new URLSearchParams(location.search).get('lang');
+if(['hu','en'].includes(langArg))language=langArg;
+const T=(hu,en)=>language==='en'?en:hu;
+const put=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
+let above=new URLSearchParams(location.search).get('view')==='over',playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,angle=11,answer=0,prev=0,frame=0,state='';
+let inside=new URLSearchParams(location.search).get('view')==='inside';
+function mechanism(){
+ const show=inside;
+ $('inside').setAttribute('aria-pressed',String(show));
+ $('stage').style.display=show?'none':'';
+ $('machine').style.display=show?'':'none';
+ $('step').title=T('Tíz fokkal tovább','Move ten degrees');
+ put('inside',T('Belső szerkezet','Inside the mechanism'));
+ put('machineTitle',T('A légcsavar és a vele együtt forgó bütykös tárcsa. A tárcsa ide-oda mozgatja a tolórudat, amely egy rövid jelet továbbít.','The propeller and a cam rotating with it. The cam moves a pushrod back and forth, transmitting a brief pulse.'));
+ if(!inside)return;
+ put('pLabel',T('Légcsavar','Propeller'));
+ put('camLabel',T('Bütykös tárcsa','Cam'));
+ put('rodLabel',T('Tolórúd','Pushrod'));
+ put('springLabel',T('Rugó','Spring'));
+ put('leverLabel',T('Jel','Signal'));
+ put('overline',T('02 · Metszet','02 · Cutaway'));
+ put('name',T('A forgásból rövid jel lesz','How rotation becomes a pulse'));
+ put('desc',T('A pilóta bekapcsolta a szerkezetet. A légcsavarral együtt forgó tárcsa kiemelkedése, a bütyök, időnként eltolta a rudat. A rúd egy karon át rövid jelet adott az elsütőszerkezetnek. A rugó visszatérítette a rudat.','The pilot engaged the gear. As the cam turned with the propeller, its raised part pushed the rod at intervals. The rod sent a brief pulse through a lever to the firing mechanism. A spring returned the rod.'));
+ put('example',T('A korai Fokker gépek mechanikus rendszerét szemléltetjük. A brit S.E.5a Constantinesco-szerkezetében olajjal töltött vezetékben terjedő nyomáshullám vitte tovább a jelet.','This illustrates the principle of the early mechanical Fokker gear. In the British S.E.5a’s Constantinesco gear, a pressure wave carried the pulse through an oil-filled pipe.'));
+ put('near',T('Lapát a pontnál','Blade at mark'));
+ put('gap',T('A jel pillanata','Signal pulse'));
+ put('past',T('Mit mutat a metszet?','Reading the cutaway'));
+ put('story',T('A bal oldali kör a légcsavar által bejárt területet jelzi. A jobb oldalon kinagyítva látszik, hogyan változtatja a tárcsa a forgást oda-vissza mozgássá. Állítsd meg a képet, és húzd el a csúszkát! Figyeld meg, hogy a két tengelyen a kis sárga pont együtt fordul.','The circle on the left shows the area swept by the blades. The enlarged detail on the right shows how a cam converts rotation into back-and-forth motion. Pause and move the slider. Notice how the little yellow marks on the two shafts turn together.'));
+}
+function paintMechanism(q,blocked){
+ const phase=angle-53.13,r=phase*Math.PI/180;
+ const pos=Math.hypot(90*Math.cos(r),45*Math.sin(r)),x=466+pos,bolt=x+175;
+ const setT=(id,val)=>$(id).setAttribute('transform',val);
+ setT('machinePropeller','translate(183 265) rotate('+angle+')');
+ setT('machineCam','translate(466 265) rotate('+phase+')');
+ // Shaft index and propeller move together. The oval and the linkage travel are enlarged.
+ setT('machineRod','translate('+x+' 0)');
+ setT('machineLever','translate(721 176) rotate('+(-Math.atan2(bolt-721,89)*180/Math.PI)+')');
+ setT('machineBolt','translate('+bolt+' 265)');
+ let coils='M'+(x+46)+' 265';
+ for(let i=0;i<11;i++)coils+=' L'+(x+46+(642-x-46)*(i+.5)/11)+' '+(i%2?282:248);
+ for(let id of ['machineSpringShadow','machineSpring'])$(id).setAttribute('d',coils+' L642 265');
+ const pulse=q>=78&&q<=102;
+ const next=blocked?'closed':pulse?'send':q<90?'push':'return';
+ if(state!==next){
+  state=next;
+  const signal=pulse?T('Jel az elsütőszerkezetnek','Firing pulse'):T('Nincs jel','No pulse');
+  put('inputText',blocked?T('Lapát az útban','Blade in the way'):T('Szabad a rés','Gap clear'));
+  put('outputText',signal);
+  $('machineX').style.display=blocked?'':'none';
+  $('machineSpot').style.display=blocked?'none':'';
+  $('machineSpot').setAttribute('fill',pulse?'#ffe477':'#a9d2b9');
+  $('inStatus').setAttribute('fill',blocked?'#933b25':'#116651');
+  $('outStatus').setAttribute('fill',pulse?'#945117':'#254649');
+  $('lamp').setAttribute('fill',pulse?'#ffcd51':'#7e8d87');
+  put('key',blocked?T('A rúd alaphelyzetben van','Rod retracted'):pulse?T('A kar elmozdul','Lever displaced'):q<90?T('A bütyök tolja a rudat','Cam pushes the rod'):T('A rugó visszatolja a rudat','Spring returns the rod'));
+  $('key').className=blocked?'closed':pulse?'':'high';
+  put('change',blocked?T('A lapát eltakarja a jelölt pontot. A rúd visszahúzódott, a kar nem ad jelet.','A blade covers the marked point. The rod is back and the lever sends no pulse.'):pulse?T('A rúd kitéríti a kart. A sárga fény egyetlen rövid jelet szemléltet, éppen két lapát között.','The rod moves the lever. The amber light represents a single brief pulse between the blades.'):q<90?T('A lapát már elhaladt. A rés nyitva van, de a rúd még úton van, a rugó összenyomódik.','The blade has passed. The gap is open, but the rod is still moving and the spring is compressing.'):T('A bütyök továbbfordult. A kar visszatér, a jel már megszűnt, pedig a rés egy ideig még nyitva marad.','The cam has turned further. The lever returns and the pulse has ended even though the gap is still clear.'));
+ }
+}
+function selectView(id){
+ inside=id==='inside';above=id==='over';
+ try{const u=new URL(location.href);u.searchParams.set('view',id);history.replaceState(null,'',u.href)}catch(e){}
+ label()
+}
+
+function label(){
+ document.documentElement.lang=language;document.title=T('A légcsavar és a géppuska','The propeller and the machine gun')+' · v2';
+ try{localStorage.setItem('tar-lang',language)}catch{}
+ const offline=location.protocol==='file:',home=(offline?'https://athoshu.github.io/tankonyv/':'./')+'?lang='+language;
+ $('book').href=home;$('back').href=home+'#tema/elso-vilaghaboru';
+ $('fleet').href='./Haditechnika'+(offline?'_v2':'')+'.html?lang='+language+'&war=1&type=planes';
+ put('book',T('Tankönyv','Textbook'));put('brand',T('Haditechnológia','Military technology'));put('back',T('← I. világháború','← First World War'));put('fleet',T('Repülőgépek','Aircraft'));
+  $('lang').innerHTML='<svg viewBox="0 0 30 18" aria-hidden="true">'+T('<path fill="#18376a" d="M0 0h30v18H0z"/><path stroke="white" stroke-width="4" d="M0 0l30 18M30 0L0 18"/><path stroke="#b22038" stroke-width="1.5" d="M0 0l30 18M30 0L0 18"/><path stroke="white" stroke-width="6" d="M15 0v18M0 9h30"/><path stroke="#b22038" stroke-width="3.5" d="M15 0v18M0 9h30"/>','<path fill="#ce2939" d="M0 0h30v6H0z"/><path fill="white" d="M0 6h30v6H0z"/><path fill="#477050" d="M0 12h30v6H0z"/>')+'</svg>'+T('EN','HU');
+ put('lesson',T('17. lecke · I. világháború','Lesson 17 · First World War'));put('h',T('Hogyan maradt ép a légcsavar?','How did the propeller survive?'));
+ put('synchron',T('Szinkronizálás','Synchronisation'));put('over',T('A légcsavar fölött','Above the propeller'));
+ put('art',T('Kétfedelű repülőgép szemből. A jelölt pont a géppuska helyét mutatja.','Biplane seen from the front. A ring marks the position of the gun.'));
+ put('aLabel',T('SZEMBŐL','FRONT VIEW'));put('bLabel',T('LASSÍTOTT SZEMLÉLTETÉS','SLOW MOTION'));
+ put('step',T('Léptetés','Step'));put('position',T('A légcsavar helyzete','Propeller position'));
+ put('overline',above?T('03 · Elhelyezés','03 · Position'):T('01 · Időzítés','01 · Timing'));
+ put('name',above?T('A forgó körön kívül','Outside the swept circle'):T('Két lapát között','Between the blades'));
+ put('desc',above?T('A felső szárnyra szerelt géppuska a légcsavar fölött tüzelt. Kövesd a lapát végét! Eléri-e valaha a kék karikát?','A gun on the top wing fired above the propeller. Follow the blade tip. Can it ever reach the blue ring?'):T('A gép orrán lévő géppuska előtt újra és újra elhaladt egy lapát. A motorral összekapcsolt szerkezet a lövéseket a lapátok közötti résekhez igazította.','A blade repeatedly passed in front of the gun on the nose. A device linked to the engine timed the shots so that they passed through the gaps between blades.'));
+ put('near',T('Lapát a pontnál','Blade at the mark'));put('gap',T('Rés a pontnál','Gap at the mark'));
+ put('example',T('A brit S.E.5a mindkét megoldást alkalmazta. A törzsön lévő Vickers géppuskát szinkronizálták, a felső szárnyon lévő Lewis a légcsavar fölött tüzelt.','The British S.E.5a used both solutions. Its fuselage-mounted Vickers was synchronised, while the Lewis on the top wing fired above the propeller.'));
+ put('past',T('Miért volt ez újítás?','Why did it matter?'));put('story',T('A pilóta az egész repülőgép elfordításával célozhatott. A korai kísérleteknél fémlemezekkel védték a légcsavar lapátjait a becsapódó lövedékektől. A szinkronizáló szerkezet már a találkozást igyekezett megelőzni. A meghibásodás veszélye így is megmaradt.','The pilot could aim by turning the whole aircraft. Early experiments used metal plates to deflect bullets striking the blades. Synchronisation aimed to avoid a collision in the first place. Malfunctions were still possible.'));
+ put('qa',T('Próbáld ki!','Try it'));put('question',T('Melyik megoldásnál marad a jelölt pont egy teljes fordulat alatt végig szabadon?','Which arrangement keeps the marked point clear throughout a full turn?'));
+ put('one',T('A törzsön','On the fuselage'));put('two',T('A felső szárnyon','On the top wing'));
+ put('sources',T('A modell értelmezése és forrásai','About the model and sources'));
+ put('limitations',T('A rajz egy kétfedelű gép egyszerűsített szembenézeti ábrája. A szaggatott kör a lapátvégek pályája. A jelzett pont a géppuska vonalát mutatja, a fényjel a lövés lehetőségét jelképezi. A szemléltetés a jel késését és a lövedék útját elhagyja. A mozgás és a méretek jelképesek.','This schematic front view of a biplane shows the circle described by the blade tips. The marker represents the line of fire and the light indicates an opportunity for a shot. The drawing omits delays and projectile travel. Motion and proportions are illustrative.'));
+ $('synchron').setAttribute('aria-pressed',String(!above&&!inside));$('over').setAttribute('aria-pressed',String(above));
+ $('dot').setAttribute('transform',above?'translate(425 31)':'translate(365 198)');$('message').setAttribute('transform',above?'translate(559 111)':'translate(31 130)');
+ $('leader').setAttribute('d',above?'M449 31H680V111':'M278 157H308L344 189');
+ put('near',above?T('Lapát függőlegesen','Vertical blade'):T('Lapát a pontnál','Blade at the mark'));
+ put('gap',above?T('Lapát vízszintesen','Horizontal blade'):T('Rés a pontnál','Gap at the mark'));
+ put('limitations',$('limitations').textContent+' '+T('A metszet külön nézetben mutatja a meghajtás elvét. A jelzőfény szemléltető jel, a tárcsa alakja és a rúd mozgása eltúlzott. A valódi szerkezetek kialakítása típusonként eltért.','The separate cutaway illustrates the drive principle. The light is symbolic. The cam shape and rod travel are exaggerated. Actual arrangements varied from one aircraft type to another.'));
+ mechanism();state='';quiz();paint()
+}
+function quiz(){
+ for(let [i,k] of ['one','two'].entries())$(k).setAttribute('aria-pressed',String(i+1===answer));
+ put('reply',answer===0?'':answer===2?T('Így van! A felső géppuska vonala a szaggatott kör fölött halad.','Correct. The upper gun fires above the dashed circle.'):T('Állítsd a lapátot a törzsön lévő pont elé! Ezt a helyet időnként eltakarja.','Move a blade in front of the fuselage marker. It periodically covers that point.'))
+}
+function paint(){
+ const d=Math.round(angle)%360, q=(angle+36.87)%180, blocked=q<14||q>166;
+ $('rotor').setAttribute('transform','rotate('+angle+')');$('slider').value=d;put('dial',d+'°');
+ put('play',playing?T('II Szünet','II Pause'):T('▶︎ Indítás','▶︎ Play'));
+ if(inside){paintMechanism(q,blocked);return}
+ let next=above?'high':blocked?'closed':'clear';
+ if(state!==next){
+  state=next;
+  let c=above?'#20577c':blocked?'#9b3b20':'#106653';
+  $('dot').style.color=c;$('box').setAttribute('fill',c);$('key').className=state;
+  $('cross').style.display=state==='closed'?'':'none';
+  $('spot').style.display=state==='closed'?'none':'';
+  put('signal',above?T('A kör fölött','Above the arc'):blocked?T('Lapát az útban','Blade in the way'):T('Szabad a rés','Gap clear'));
+  put('key',above?T('Mindig szabad','Always clear'):blocked?T('Nincs lövés','No shot'):T('Szabad az út','Clear path'));
+  put('change',above?T('A lapát a körön belül marad. Itt nincs szükség a légcsavarhoz igazított időzítésre.','The blade stays inside the circle. No timing with the propeller is needed here.'):blocked?T('A lapát áthalad a jelölt helyen. A szerkezet ilyenkor nem ad jelet a lövéshez.','A blade passes over the mark. The mechanism sends no firing signal during this interval.'):T('A lapát elhaladt. A résen át most átférhet egy lövedék.','The blade has passed. A projectile could now pass through the gap.'))
+ }
+ const a=above?angle%90/90:(q-14)/152;
+ $('wave').setAttribute('r',String(8+Math.max(a,0)*26));$('wave').setAttribute('opacity',state==='closed'?0:Math.max(0,1-a));
+ put('play',playing?T('II Szünet','II Pause'):T('▶︎ Indítás','▶︎ Play'))
+}
+function animate(now){if(!playing)return;angle=(angle+(prev?Math.min(50,now-prev):0)*.043)%360;prev=now;paint();frame=requestAnimationFrame(animate)}
+function pauseAt(d){playing=false;cancelAnimationFrame(frame);angle=d;paint()}
+$('play').onclick=()=>{if(playing)pauseAt(angle);else{playing=true;prev=0;frame=requestAnimationFrame(animate);paint()}};
+$('slider').oninput=e=>pauseAt(+e.target.value);$('step').onclick=()=>pauseAt((angle+10)%360);
+$('near').onclick=()=>pauseAt(above?0:323);$('gap').onclick=()=>pauseAt(above?90:53);
+for(const id of ['over','synchron','inside'])$(id).onclick=()=>selectView(id);
+$('one').onclick=()=>{answer=1;quiz()};$('two').onclick=()=>{answer=2;quiz()};
+$('lang').onclick=()=>{language=T('en','hu');try{const u=new URL(location.href);u.searchParams.set('lang',language);history.replaceState(null,'',u.href)}catch(e){}label()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAt(angle)});
+label();if(playing)frame=requestAnimationFrame(animate);
+</script></body></html>
