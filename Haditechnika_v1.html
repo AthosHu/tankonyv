@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Haditechnológia · Tankönyv v1</title>
+<style>
+:root{--ink:#163e3c;--green:#21675f;--gold:#ab7630;--soft:#667671;--line:#dfded0;--white:#fffdf6;--serif:Georgia,'Times New Roman',serif;color:var(--ink);font:16px Arial,Helvetica,sans-serif;background:#f7f4e9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 10%,#fffdf7,transparent 90%);min-height:100vh}
+button,a,select{color:inherit;font:inherit;touch-action:manipulation;cursor:pointer}
+a{color:var(--green)}button{border:0;background:none;padding:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #c18629;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:normal;text-wrap:balance}
+.wrap{width:min(94%,1500px);margin:auto}
+header{background:#fffcf5f7;box-shadow:0 1px 0 #20382f19;position:sticky;top:0;z-index:11}
+header .wrap,.tools,.brand,.btn,.book,.lang,.box,.pager,.title,.meta,.mid,.foot,.views,.row,.introLink,.tag{display:flex;align-items:center}
+header .wrap{height:70px;justify-content:space-between}
+.brand{gap:12px}
+.brand>span:first-child{width:40px;height:44px;background:var(--ink);border-radius:13px 13px 6px 13px;transform:rotate(-4deg);display:grid;place-items:center}
+.brand svg{height:36px;width:36px;stroke:#f5d47c;stroke-width:2}
+.brand b{font:bold 28px/1 var(--serif);letter-spacing:-.9px}
+.brand b i{font-style:normal;color:var(--gold)}
+.brand small,.cap,.kicker{display:block;font:700 11px/1.35 Arial,sans-serif;letter-spacing:1.65px;text-transform:uppercase}
+.brand small{font-size:9px;margin-top:3px}
+.ver{padding:3px 6px;border:1px solid #dadccf;color:#5a706b;border-radius:6px;align-self:flex-start;font:bold 11px/1 Arial;margin-top:3px}
+.tools{gap:9px}
+.btn,.book,.lang,.box,.views{min-height:39px;background:#fffdf6eb;border:1px solid #d5dacd;justify-content:center;gap:8px;border-radius:10px;font-size:14px;font-weight:600;transition:background .15s,box-shadow .15s}
+.btn,.book,.lang{padding:8px 13px;text-decoration:none;color:var(--ink)}
+.lang svg{width:22px;height:15px;stroke:none;border-radius:2px;box-shadow:0 0 0 1px #0001}
+.box{width:40px}
+button:hover,.book:hover,.btn:hover,.box:hover{background:#edf1e8}
+.brand>*+*,.tools>*+*,.btn svg+span,.lang svg+span,.book svg+span{margin-left:8px}
+.brand,.tools,.btn,.book,.lang{gap:0}
+main.wrap{padding:18px 0 51px;width:min(94%,1380px)}
+.intro,.rail,.helper,.pairline,.flow,.zoom,.group,.stats .metric,.meta{display:flex;align-items:center}
+.intro,.rail,.helper,.pairline,.stats .metric{justify-content:space-between}
+.intro,.rail,.helper,.pairline,.flow{flex-wrap:wrap}
+.intro,.pairline,.rail{margin-bottom:13px}
+.cap{color:#8e5028;letter-spacing:1.55px}
+#topic{text-decoration:none}#topic:hover{text-decoration:underline}
+h1{font-size:clamp(34px,3.2vw,47px);line-height:1.1;letter-spacing:-1.3px;margin-top:3px}
+h2{font-size:clamp(22px,1.9vw,29px);line-height:1.16;letter-spacing:-.7px;margin:0 0 6px}
+.group{border:1px solid #dbdbca;padding:3px;background:#fffcf5;border-radius:12px}
+.group button,#presets button{font-weight:bold;font-size:14px;border-radius:9px;padding:10px 15px;min-height:36px}
+.group button[aria-pressed=true],#next{background:var(--ink);color:#fffdf6}
+#next:hover,.group button[aria-pressed=true]:hover{background:var(--green)}
+.flow>*+*{margin-left:7px}.intro>*{margin-top:5px}
+#presets button{background:transparent;color:#48625a;border:1px solid #dbdbca;font-size:13px;min-height:34px;padding:7px 12px;border-radius:20px;margin-top:4px}
+#presets button[aria-pressed=true],#presets button:hover{background:#f4e8d2;border-color:#c1a175;color:#743d1a}
+#presets .cap{margin-right:3px}
+#prop{color:#6b3f1e;text-decoration:none;background:#fff2cf;border-color:#dbbf84;font-size:14px}
+#prop:hover{background:#f4e2b7}
+.rail{padding-top:12px;border-top:1px solid #dadac7}
+#actions .btn[aria-pressed=true]{background:#e2eee6;color:#184f45;border-color:#9bbcae}
+#actions .btn[aria-pressed=false]{background:#fffaf0;color:#556159}
+#actions .btn svg,#actions .box svg{width:18px;height:18px}
+.pair,.study{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card,.stats,.test{--tone:#95512b;--top:#fff9ed;--grid:#9760340b;--dot:#d19a68;--back:#f5ebdb;box-shadow:0 8px 26px #49310b07;background:#fffdf6;border:1px solid #dfdac9;border-radius:18px;overflow:hidden}
+.card:last-child{--tone:#176060;--top:#f5fbf4;--grid:#13645409;--dot:#6aa59c;--back:#e6f0e9}
+.head{padding:15px 20px 12px}
+.badge{color:#fffdf6;background:var(--tone);font:bold 20px Georgia;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex-shrink:0;margin-right:10px}
+.badge:last-child{margin-left:10px;margin-right:0}
+.card .cap{color:var(--tone);letter-spacing:1.25px}.kind{font-weight:500;line-height:1.35;color:#495c57;font-size:14px}
+select{display:block;width:100%;margin:12px 0 0;padding:9px 36px 9px 11px;border:1px solid #c9ccbe;background-color:#f8f6ec;border-radius:9px;font-size:17px;font-weight:bold;white-space:nowrap;text-overflow:ellipsis}
+.scene{height:clamp(283px,38vh,476px);position:relative;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) center/23px 23px,linear-gradient(var(--grid) 1px,transparent 1px) center/23px 23px,radial-gradient(ellipse at 42% 34%,var(--top),var(--back));border-block:1px solid var(--line);overflow:hidden}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline-offset:-4px}
+.zoom{position:absolute;right:9px;bottom:9px}
+.zoom .box{height:32px;min-height:32px;width:33px;border-radius:8px;color:var(--tone)}
+.zoom>*+*{margin-left:4px}.zoom svg{width:17px;height:17px}
+.measure{position:absolute;bottom:11px;left:15px;font:bold 12px Arial;color:var(--tone);text-align:center;pointer-events:none}
+.measure:after{content:'';display:block;box-sizing:border-box;height:7px;border:2px solid currentColor;border-top:none;margin-top:2px}
+.description{padding:16px 21px 19px}
+.description h2{color:var(--tone)}
+.description p,details p,#question,#feedback,#compare{font-size:16px;line-height:1.48;color:#304e48}
+.helper{padding:12px 0 17px}
+#hint{font:14px/1.4 Arial;color:#4f625b}#hint svg{margin-right:7px}
+#hint button{margin-left:12px;text-decoration:underline;color:var(--green)}
+.helper button{font-size:13px}
+.study{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.stats,.test{padding:20px}
+.stats .cap,.test .cap{margin-bottom:12px}
+.metric{margin:11px 0}
+.codeName{font-weight:bold;font-size:14px;min-width:0;display:flex;align-items:center;flex:1}
+.codeName:last-child{justify-content:flex-end;text-align:right}
+.codeName .badge{width:24px;height:24px;font-size:15px}
+.bar{flex:1;min-width:0;display:flex;justify-content:flex-end;align-items:center}
+.bar:last-child{flex-direction:row-reverse}
+.bar strong{font-size:14px;white-space:nowrap;min-width:67px}
+.bar:last-child strong{text-align:right}
+.bar .line{height:9px;flex:1;border-radius:4px;overflow:hidden;background:#ecebdd}
+.line span{height:100%;display:block;background:#b7754f;float:right;border-radius:4px}
+.bar:last-child .line span{background:#438579;float:left}
+.metric .unit{font-size:14px;font-weight:bold;width:130px;text-align:center;padding:0 5px}
+#compare{font-size:15px;margin-top:19px;border-top:1px solid var(--line);padding-top:12px}
+.test .cap{color:#195b4c}.test .cap svg{margin-right:6px}
+#question{font-weight:bold}
+#answers{margin-top:10px}
+.choice{padding:9px 13px;border:1px solid var(--line);border-radius:8px;text-align:left;width:100%;background:#fffcf6;line-height:1.36;font-weight:bold;font-size:14px}
+.choice+.choice{margin-top:5px}.choice:hover{background:#f7f3e7}
+.choice span{display:inline-block;width:25px;color:#91522c}
+.choice.correct{color:#205939;border-color:#559881;background:#e6f3eb}
+.choice.wrong{color:#802606;border-color:#bc856d;background:#fcf1e7}
+#feedback{font-size:14px;margin:8px 0}
+#next{min-height:36px;font-size:13px}
+details{margin-top:14px;border-block:1px solid var(--line);padding:16px 6px 20px;scroll-margin-top:85px}
+summary{font-size:15px;font-weight:bold;cursor:pointer}
+details p{max-width:85ch;font-size:15px;margin-top:12px}
+#links a{margin:12px 12px 2px 0;display:inline-block;font-size:14px}
+footer{position:fixed;bottom:0;right:0;font:10px Georgia;color:#5d645e;background:#fffcf4da;z-index:12;padding:5px 9px;border-top-left-radius:9px;pointer-events:none}
+body.solo .pair{display:block}body.solo .scene{height:min(64vh,800px)}body.solo .study{display:none}
+@media(max-width:1100px){
+ .flow>*+*{margin-left:5px}.group button{font-size:13px;padding:9px 11px}#presets .cap{display:none}.scene{height:clamp(275px,37vw,370px)}
+ .intro{align-items:flex-end}.pair,.study{gap:12px}.stats,.test{padding:16px}.head,.description{padding:14px}
+ .metric .unit{width:108px;font-size:13px}.bar strong{font-size:13px;min-width:61px}
+ #prop{margin-top:6px}
+}
+@media(max-width:910px){
+ .study{grid-template-columns:1fr}.description p{font-size:15px}.intro{display:block}.intro .flow{margin-top:12px}.head .meta{min-height:58px}.kind{font-size:13px}.head select{font-size:15px;padding-right:10px;margin-top:4px}
+ .helper .group,#actions{margin-top:5px}
+}
+@media(max-width:700px){
+ header .wrap{height:57px}.brand b{font-size:20px}.brand>span:first-child,.book svg{display:none}.book svg+span,.brand>div{margin-left:0}.tools>*+*{margin-left:4px}.box,.btn,.book,.lang{padding:7px;min-height:36px;font-size:13px}.box{width:36px}.wrap,main.wrap{width:95%}main.wrap{padding-top:10px}.intro{margin-bottom:8px}.cap{font-size:10px;letter-spacing:1px}h1{font-size:32px}
+ .intro .flow,.rail{display:grid;grid-template-columns:1fr;gap:6px}.intro .flow>*+*{margin-left:0}.intro .flow{margin-top:8px}#views,#actions,.helper .group{width:100%}.group button{flex:1;padding:7px 4px;min-height:32px;font-size:13px}.pairline{margin:0 0 8px}
+ #presets{width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}
+ #presets button{white-space:nowrap;font-size:12px;min-height:32px;padding:7px 10px}
+ #actions .btn{flex:1}#actions .btn svg{width:15px;height:15px}.rail{margin-bottom:9px;padding-top:6px}#actions{margin-top:0}
+ .scene{height:clamp(190px,47vw,260px)}.zoom{bottom:6px;right:5px;left:5px;justify-content:flex-end}.zoom .box{height:29px;min-height:29px;width:31px}.zoom svg{height:15px;width:15px}.measure{top:7px;bottom:auto;left:7px;font-size:10px}.measure:after{height:5px;margin-top:0}
+ .pair{gap:6px}.card{border-radius:13px}.card .badge{font-size:15px;width:23px;height:23px;margin-right:6px}.head,.description{padding:10px 8px}.head .meta{min-height:83px;align-items:flex-start}.card .cap{font-size:10px;letter-spacing:.7px}.card .kind{font-size:12px;margin-top:2px}
+ .head select{font-size:14px;padding:8px 2px;min-height:38px}.description p{font-size:14px;line-height:1.4}.description h2{font-size:20px;overflow-wrap:anywhere;letter-spacing:-.5px}#hint{font-size:13px}
+ .helper .group button{flex:auto;font-size:12px}.helper{padding:10px 0}.study{gap:9px}
+ .metric .unit{font-size:12px;width:92px}.bar{display:block}.bar strong{display:block;min-width:0;margin-bottom:3px}.codeName{font-size:12px}.codeName .badge{display:none}
+ .bar .line{height:6px}.stats,.test{padding:13px}#compare{font-size:14px}
+ body.solo .scene{height:50vh}body.solo .head .meta{min-height:0}body.solo .description p{font-size:16px}
+}
+@media(min-width:541px) and (max-width:700px){.intro .flow{grid-template-columns:1fr 1fr}.head .meta{min-height:67px}}
+@media(max-width:407px){.brand b{font-size:17px}.brand small{letter-spacing:.5px;font-size:8px}.lang,.book{padding-inline:6px;font-size:12px}.ver{margin-top:0}.lang svg{width:17px}.ver{font-size:10px;padding:3px 4px}}
+@media(max-width:361px){.brand b{font-size:16px;display:block;max-width:76px;line-height:.95}.brand small,.btn svg{display:none}.btn svg+span{margin-left:0}.tools>*+*{margin-left:3px}.head .meta{min-height:100px}.head{padding:8px 5px}.head .meta .badge{display:none}.group button{font-size:12px;padding-inline:2px}.intro h1{font-size:29px}.description p{font-size:13px}.description h2{font-size:17px}}
+
+#actions .btn[aria-pressed=true]:hover{background:#d5e7db}
+.head .meta{min-height:40px}
+@media(min-width:701px) and (max-width:930px){.head .meta{min-height:64px}}
+@media(max-width:700px){
+ #presets{scrollbar-width:none;padding-bottom:0}#presets::-webkit-scrollbar{display:none}
+ .head .meta{min-height:71px}.head .meta>div{min-width:0;overflow-wrap:anywhere}
+ .head{padding:9px 7px}.head .cap{font-size:10px;letter-spacing:.3px}.head .kind{font-size:12px}
+ #prop{min-height:30px;font-size:12px;padding:4px 11px}
+ .intro h1{font-size:28px}.group button{min-height:31px}
+ .head select{font-size:13px;font-weight:bold}
+ footer{font:9px Arial;text-align:right}
+}
+@media(max-width:370px){.head .meta{min-height:78px}.intro h1{font-size:27px}.head .kind{font-size:11px}}
+
+</style></head><body>
+<header><div class="wrap"><div class="brand"><span><svg viewBox="0 0 40 40"><path d="M10 7h20M10 33h20M13 8c0 8 3 8 7 12-4 4-7 4-7 12M27 8c0 8-3 8-7 12 4 4 7 4 7 12"/><path d="m14 30 6-6 6 6Z" fill="#f5d47c"/></svg></span>
+<div><b id="brandName">Időutazó<i>.</i></b><small id="sub">Haditechnológia</small></div><span class="ver">v1</span></div>
+<nav class="tools"><a class="book" target="_top" id="book" href="https://athoshu.github.io/tankonyv/?lang=hu"></a><button class="lang" id="lang"></button><button class="box" id="help"></button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><a id="topic" class="cap"></a><h1 id="heading"></h1></div>
+<div class="flow"><div class="group" id="war"><button id="w1"></button><button id="w2"></button></div><div class="group" id="categories"><button id="tanks"></button><button id="planes"></button></div></div></div>
+<div class="pairline"><div id="presets" class="flow"></div><a id="prop" class="btn"></a></div>
+<div class="rail"><div class="group" id="views"><button id="a3d"></button><button id="aside"></button><button id="afront"></button><button id="aplan"></button></div><div class="flow" id="actions"><button id="same" class="btn"></button><button id="sync" class="btn"></button><button id="swap" class="box"></button></div></div>
+<div class="pair">
+<section class="card" id="card0">
+<div class="head"><div class="meta"><span class="badge">A</span><div><div class="cap" id="country0"></div><div class="kind" id="kind0"></div></div></div>
+<select id="pick0"></select></div>
+<div class="scene" id="scene0"><canvas id="cv0" width="1" height="1" role="img" tabindex="0"></canvas>
+<div class="measure" id="scale0"></div>
+<div class="zoom"><button class="box" id="minus0"></button><button class="box" id="plus0"></button><button class="box" id="big0"></button></div>
+</div><div class="description"><h2 id="name0"></h2><p id="desc0"></p></div>
+</section>
+<section class="card" id="card1">
+<div class="head"><div class="meta"><span class="badge">B</span><div><div class="cap" id="country1"></div><div class="kind" id="kind1"></div></div></div>
+<select id="pick1"></select></div>
+<div class="scene" id="scene1"><canvas id="cv1" width="1" height="1" role="img" tabindex="0"></canvas>
+<div class="measure" id="scale1"></div>
+<div class="zoom"><button class="box" id="minus1"></button><button class="box" id="plus1"></button><button class="box" id="big1"></button></div>
+</div><div class="description"><h2 id="name1"></h2><p id="desc1"></p></div>
+</section>
+</div>
+<div class="helper"><div id="hint"></div><div class="group"><button id="h0"></button><button id="h1"></button><button id="h2"></button></div></div>
+<div class="study"><section class="stats"><div class="cap" id="numbers"></div><div id="measurements"></div><p id="compare"></p></section>
+<section class="test"><div class="cap" id="quizTitle"></div><p id="question"></p><div id="answers"></div><p id="feedback" aria-live="polite"></p><button id="next" class="btn"></button></section>
+</div>
+<details id="sources"><summary id="summary"></summary><p id="controls"></p><p id="method"></p><div id="links"></div></details>
+</main><footer>Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.</footer>
+
+<script>
+"use strict";
+const PI=Math.PI,TAU=PI*2, sin=Math.sin,cos=Math.cos,clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+const stone=0xe6d4b8,face=0xf3e3c9,light=0xffefd2,cream=0xefe0c5,trim=0xc6b397,shade=0x988369,shadow=0x635951,dark=0x353544,
+ slate=0x587189,cap=0x849ca9,metal=0x40576b,edge=0xa9bbc0,wood=0x644337,gold=0xd9a044,copper=0x509084;
+function makeModel(canvas,key){
+let data=new Float32Array(12*45000),pointer=0,origin=[0,0,0],ca=1,sa=0,tier=0,part=0;
+function at(x,y,z,angle,fn){
+ const o=origin,u=ca,v=sa;
+ origin=world(x,y,z);ca=cos(angle)*u-sin(angle)*v;sa=sin(angle)*u+cos(angle)*v; fn();origin=o;ca=u;sa=v;
+}
+function world(x,y,z){return [origin[0]+x*ca+z*sa,origin[1]+y,origin[2]-x*sa+z*ca]}
+function tri(a,b,c,k){
+ let d=data,i=pointer;
+ for(const p of [a,b,c]){d[i++]=origin[0]+p[0]*ca+p[2]*sa;d[i++]=origin[1]+p[1];d[i++]=origin[2]-p[0]*sa+p[2]*ca}
+ d[i++]=k;d[i++]=tier;d[i++]=part;pointer=i;
+}
+function quad(a,b,c,d,k){tri(a,b,c,k);tri(a,c,d,k)}
+function fine(f){let o=tier;tier=1;f();tier=o}
+function detail(n,f){let o=part;part=n;f();part=o}
+function flat(x,y,z,w,h,k){quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],k)}
+function solid(a,b,k,base=true){
+ let n=a.length;
+ for(let i=0;i<n;i++){let j=(i+1)%n;quad(a[i],a[j],b[j],b[i],k)}
+ for(let i=2;i<n;i++){tri(b[0],b[i-1],b[i],k);if(base)tri(a[0],a[i-1],a[i],k)}
+}
+function box(x,y,z,w,h,d,k=stone,bevel=0){
+ const corners=(X,Y,Z)=>[[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
+ solid(corners(w/2,y,d/2),corners(w/2-bevel,y+h,d/2-bevel),k);
+}
+function cone(x,y,z,r,h,R,n=8,k=stone,ang=PI/n){
+ let a=[],b=[];
+ for(let i=0;i<n;i++){
+ let u=sin(TAU*i/n+ang),v=cos(TAU*i/n+ang);
+ a.push([x+r*u,y,z+r*v]);b.push([x+R*u,y+h,z+R*v]);}
+ solid(a,b,k,false)
+}
+function beam(a,b,w,k,depth=w){
+ let dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz);if(len<.0001)return;
+ dx/=len;dy/=len;dz/=len;let f=Math.hypot(dx,dy),u=f?-dy/f:1,v=f?dx/f:0;
+ let corners=(p)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[p[0]+(i*w*u-j*depth*v*dz)/2,p[1]+(i*w*v+j*depth*u*dz)/2,p[2]+j*depth*f/2]);
+ solid(corners(a),corners(b),k,false)
+}
+function stick(x,y,z,X,Y,w,k){let u=y-Y,v=X-x,a=.5*w/Math.hypot(u,v);u*=a;v*=a;quad([x+u,y+v,z],[X+u,Y+v,z],[X-u,Y-v,z],[x-u,y-v,z],k)}
+const black=0x202c30,iron=0x566162,rubber=0x343b3b,silver=0xacb9bc,white=0xf5eddb,red=0xc43325,navy=0x224972,brown=0x8e552f,glass=0x519199,amber=0xf4bc37,pm=[-1,1];
+function tint(c,m){return (Math.min(255,(c>>16)*m)<<16)+(Math.min(255,(c>>8&255)*m)<<8)+Math.floor(Math.min(255,(c&255)*m))}
+function arr(n,f){return Array.from({length:n},(_,i)=>f(i*TAU/n,i))}
+function prism(p,z,d,c){solid(p.map(([x,y])=>[x,y,z-d*.5]),p.map(([x,y])=>[x,y,z+d*.5]),c)}
+function axle(x,y,z,r,d,c,n=16){prism(arr(n,a=>[x+r*cos(a),y+r*sin(a)]),z,d,c)}
+function tube(x,y,z,L,r,R,c,n=14){
+ let loop=(x,r)=>arr(n,a=>[x,y+cos(a)*r,z+sin(a)*r]);solid(loop(x,r),loop(x+L,R),c)
+}
+function ridges(x,y,z,dx,dz,count,width,c){for(let i=0;i<count;i++)box(x+(i-(count-1)*.5)*dx,y,z,width,.037,dz,c)}
+function mark(kind,r,point,horizontal=false){
+ let offset=0;
+ function P(x,y){let v=point(x,y);if(horizontal)v[1]+=offset;else v[2]+=Math.sign(v[2])*offset;return v}
+
+ let map=pts=>{offset+=r*.0018;return pts.map(([x,y])=>P(x*r,y*r))};
+ let face2=(pts,c)=>{let p=map(pts),o=P(0,0);for(let i=0;i<p.length;i++)tri(o,p[i],p[(i+1)%p.length],c)};
+ let rect=(x,y,w,h,c)=>quad(...map([[x-w,y-h],[x+w,y-h],[x+w,y+h],[x-w,y+h]]),c);
+ let circle=(s,c)=>face2(arr(32,a=>[s*cos(a),s*sin(a)]),c);
+ let star=()=>face2(arr(10,(a,i)=>[(i%2?.4:1)*sin(a),(i%2?.4:1)*cos(a)]),kind==='ru'?red:white);
+ if(kind==='de'||kind==='iron'){
+ rect(0,0,.34,1,white);rect(0,0,1,.34,white);rect(0,0,.18,.98,black);rect(0,0,.98,.18,black);
+ if(kind==='iron')for(let s of pm){rect(s*.89,0,.1,.4,black);rect(0,s*.89,.4,.1,black)}
+ }else if(kind==='hu'){
+ for(let [f,c] of [[1,red],[.77,white],[.5,0x378656]])face2([[-f,-f*.72],[f,-f*.72],[0,f]],c)
+ }else if(kind==='jp'){circle(1,white);circle(.93,red)}
+ else if(kind==='gb'||kind==='fr'){circle(1,kind==='fr'?red:navy);circle(.68,white);circle(.32,kind==='fr'?navy:red)}
+ else if(kind==='us'){rect(0,0,1.9,.38,navy);rect(0,0,1.78,.27,white);circle(1,navy);star()}
+ else star()
+}
+function badge(kind,x,y,z,r){mark(kind,r,(a,b)=>[x+a,y+b,z])}
+
+
+function buildTank(key){
+ const cfg={
+  mk1:[7.95,3.98,2.44,0x897e5b],mk4:[8.05,3.90,2.46,0x827550],ft:[4.12,1.74,2.14,0x96944e],a7:[7.34,3.1,3.3,0x87845f],
+  toldi:[4.75,2.14,1.88,0x81864d],tiger:[6.31,3.7,2.98,0xb59a65],t34:[6.08,3,2.72,0x657950],m4:[5.84,2.62,2.75,0x687853],
+  matilda:[5.61,2.59,2.51,0xd1b582],b1:[6.37,2.46,2.79,0x718365],ha:[4.38,2.06,2.15,0x9c874c]
+ }[key];
+ let [L,W,H,C]=cfg,D=tint(C,.73),E=tint(C,1.16);
+ function wheel(x,y,z,r,w,s,c=C,style=0){
+  axle(x,y,z,r,w,rubber,22);
+  let u=z+s*w*.51;axle(x,y,u,r*.83,.038,c,20);axle(x,y,u+s*.025,r*.64,.025,tint(c,.73));
+  axle(x,y,u+s*.048,r*.3,.052,c,12);
+  if(style===1)for(let [a] of arr(8,a=>[a]))beam([x,y,u+s*.06],[x+cos(a)*r*.75,y+sin(a)*r*.75,u+s*.06],r*.11,c);
+  if(style===2)fine(()=>{for(let [a] of arr(8,a=>[a]))axle(x+cos(a)*r*.48,y+sin(a)*r*.48,u+s*.042,r*.094,.015,black,7)})
+ }
+ function track(p,z,w,s,d=.08){
+  for(let i=0;i<p.length;i++){
+   let [x,y]=p[i],[X,Y]=p[(i+1)%p.length],len=Math.hypot(X-x,Y-y),n=Math.ceil(len/.165);
+   beam([x,y,z],[X,Y,z],d,rubber,w);
+   for(let j=0;j<=n;j++){
+    let t=j/n,a=x+(X-x)*t,b=y+(Y-y)*t;
+    beam([a,b,z-w*.511],[a,b,z+w*.511],d*1.14,iron,.068);
+    fine(()=>axle(a,b,z+s*w*.52,d*.31,.018,silver,6))
+   }
+  }
+ }
+ function gun(x,y,z,len,r,c=C,brake=false){
+  tube(x-len,y,z,len,r,r*1.24,c);
+  tube(x-len*.38,y,z,len*.38,r*1.46,r*1.52,D);
+  if(brake){tube(x-len,y,z,.32,r*1.69,r*1.66,c);for(let s of pm)flat(x-len+.17,y-r*.56,z+s*r*1.66,.13,r*1.1,black)}
+  tube(x-len-.008,y,z,.01,r*.72,r*.76,black,12)
+ }
+ function hatch(x,y,z,r,h=.16,c=C){
+  cone(x,y,z,r,h,r,15,c);cone(x,y+h,z,r*1.04,.04,r*1.01,15,E);
+  box(x,y+h+.04,z,r*.7,.044,r*.16,D)
+ }
+ if(key==='mk1'||key==='mk4'){
+ let early=key==='mk1',l=L/2,u=early?.54:.49;
+ let P=[[-l+.03,1.63],[-l+.17,1.96],[-l+.58,2.15],[-1.95,2.27],[l-.3,1.67],[l-.03,1.4],[l-.15,1.03],[1.84,.11],[1.48,.06],[-1.66,.06],[-2.2,.26],[-l+.22,1.29]];
+ prism(P.map(([x,y])=>[x*.89,y*.79+.32]),0,1.72,C);
+ box(-2.39,1.68,0,1.03,.76,1.53,C,.09);box(-2.92,2.11,0,.045,.086,1.27,black);
+ for(let s of pm){
+ let z=(1.34-u/2)*s;
+ detail(1,()=>{
+ prism(P.map(([x,y])=>[x*.981,y*.968+.038]),z,u-.038,C);
+ track(P,z,u,s,.123);
+ let z2=1.34*s;
+ for(let j=0;j<10;j++){let x=-2.83+j*.626;box(x,Math.abs(x)>2?.87:.42,z2,.046,Math.abs(x)>2?.87:1.26,.035,D);
+ fine(()=>{for(let k=0;k<6;k++)axle(x,.65+(Math.abs(x)>2?.35:0)+k*.137,z2+s*.036,.023,.025,E,6)})}
+ for(let i=0;i<P.length;i++){
+ let [a,b]=P[i],[c,d]=P[(i+1)%P.length];
+ beam([a*.942,b*.82+.22,z2],[c*.942,d*.82+.22,z2],.058,D)
+ }
+ for(let [x,y] of [[-l+.56,1.65],[l-.52,1.34]]){axle(x,y,z2,.28,.09,D);axle(x,y,z2+s*.065,.115,.08,E)}
+ if(!early)for(let j=0;j<3;j++)flat(-2.99+j*.195,.95,z2+s*.035,.2,1.02,j===1?red:white)
+ });
+ detail(2,()=>{
+ box(-.49,.62,1.58*s,early?2.54:2.16,1.18,.81,C,.055);
+ box(-.49,1.8,1.58*s,early?2.57:2.23,.055,.87,D);
+ cone(-1.43,.88,1.7*s,.305,.8,.305,16,D);gun(-1.58,1.32,1.73*s,early?1.39:.78,.082,iron);
+ box(.11,.77,1.976*s,.86,.92,.07,D);
+ box(.11,.81,2.016*s,.77,.825,.036,C);flat(.07,1.32,2.041*s,.14,.12,black);
+ for(let j=0;j<2;j++)box(.42,.93+j*.49,s*2.045,.22,.11,.08,D)
+ })
+ }
+ ridges(.79,2.026,0,.158,1.03,7,.074,iron);
+ if(early){
+ for(let s of pm){let z=.84*s;beam([3.15,1.41,z*.42],[5.3,.65,z],.17,D);wheel(5.3,.62,z,.61,.20,s,D,1)}
+ beam([5.3,.62,-.89],[5.3,.62,.89],.14,iron)
+ }else{
+ tube(-.25,2.19,0,1.83,.14,.14,iron);tube(1.38,2.19,0,1.86,.058,.06,iron);
+ for(let s of pm){
+ beam([-2.27,2.41,s*1.17],[2.65,2.17,s*1.17],.068,D);
+ for(let [a,b] of [[-2.21,2.41],[-.65,2.33],[1.08,2.25],[2.58,2.17]])beam([a,b,s*1.17],[a,b-.42,s*.83],.062,D)
+ }
+ }
+ return
+ }
+ if(key==='a7'){
+ detail(1,()=>{for(let s of pm){
+ let z=1.02*s;track([[-3.14,.42],[-2.87,.88],[2.87,.88],[3.14,.42],[2.67,.055],[-2.67,.055]],z,.54,s);
+ for(let i=0;i<16;i++)wheel(-2.76+i*.368,.34,z,.19,.4,s,D)
+ }});
+ let poly=[[-L/2,1.1],[-3.16,2.63],[3.16,2.63],[L/2,1.1],[2.88,.54],[-2.88,.54]];
+ prism(poly,0,W,C);
+ for(let s of pm){
+ let z=s*1.559;
+ for(let j=0;j<12;j++){let x=-3.03+j*.55;box(x,.92,z,.033,1.69,.035,D);
+ fine(()=>{for(let u=0;u<11;u++)axle(x,1.02+u*.14,z+s*.023,.025,.02,E,5)})}
+ for(let j of [-2.7,-1.8,1.74,2.65]){flat(j,1.64,z+s*.023,.45,.48,D);flat(j,1.74,z+s*.033,.26,.23,black);axle(j,1.85,z+s*.18,.047,.39,iron)}
+ flat(1.13,.97,z+s*.022,.54,1.34,D);flat(1.13,1.02,z+s*.028,.49,1.24,E);
+ badge('iron',0,1.61,z+s*.058,.46);
+ for(let i=-1;i<=1;i++)box(i*2.6,2.625,.86*s,1.04,.084,.39,D)
+ }
+ detail(2,()=>{box(-.1,2.61,0,2.04,.65,1.76,D,.1);box(-.1,3.22,0,2.05,.08,1.79,E);
+ for(let s of pm)flat(-.1,2.95,s*.87,1.56,.096,black)});
+ box(-3.43,1.39,0,.53,.73,.92,D);gun(-3.57,1.75,0,.77,.075);
+ return
+ }
+ let ft=key==='ft',b1=key==='b1',tig=key==='tiger',sov=key==='t34',sher=key==='m4',mat=key==='matilda',ha=key==='ha',to=key==='toldi';
+ let n=ft?9:b1?15:tig?8:sov?5:sher?6:mat?10:4;
+ let base=H*(ft?.646:b1?.696:tig?.575:sov?.61:sher?.666:mat?.636:.615);
+ let l=L*.5,w=W*(tig?.196:ft?.181:to?.139:mat?.138:.17),z=W*.5-w*.5,top=ft?1.36:b1?1.91:base*.773;
+ let p=ft?[[-1.98,.96],[-1.86,1.24],[-1.56,1.37],[1.57,.96],[1.96,.79],[1.96,.47],[1.28,.062],[-1.31,.062],[-1.89,.59]]:b1?[[-3.09,1.55],[-2.86,1.91],[2.93,1.9],[3.1,1.42],[3.01,.59],[2.42,.06],[-2.69,.06],[-3.03,.86]]:
+ [[-l+.07,top*.66],[-l+.29,top*.93],[-l+.62,top],[l-.48,top],[l-.09,top*.73],[l-.11,top*.47],[l*.72,.06],[-l*.73,.06]];
+ detail(1,()=>{for(let s of pm){
+ track(p,z*s,w,s,.098);
+ let dx=(ft?2.51:L*.74)/n,r=ft?.137:Math.min((top-.1)*.46,dx*(tig?.9:.488));
+ for(let j=0;j<n;j++){
+ let x=dx*(j-(n-1)*.5);
+ wheel(x,r+.094,(z+(tig&&j%2===0?.066:0))*s,r,w*.79,s,C,sov||tig?2:0)
+ }
+ if(!ft)for(let j=0;j<4;j++)axle(l*(j/2-.75),top-.18,s*z,.121,w*.82,rubber);
+ let id=ft?[[-1.57,.935,.399],[1.635,.647,.302]]:b1?[[-2.63,1.39,.45],[2.53,1.32,.44]]:[[-l+.42,top*.68,top*.27],[l-.43,top*.64,top*.27]];
+ for(let [x,y,r] of id)wheel(x,y,s*z,r,w*.82,s,D,1);
+ if(b1||ft){box(0,.37,s*z,L*.69,ft?.18:1.39,w*1.04,D);if(ft){beam([-1.53,.89,s*z],[-1.26,.42,s*z],.1,C);for(let j=0;j<5;j++)axle(-.86+j*.48,1.145-.054*j,z*s,.11,w*.82,D)}
+ else{
+ box(0,.41,s*z,L*.63,1.29,w*1.09,C);
+ for(let j=0;j<20;j++)box(-1.8+j*.186,.48,s*(W*.5+.03),.045,1.05,.046,D)
+ }}
+ if(sher||ha||to)for(let i=0;i<n;i+=2){
+ let x=dx*(i+1-n*.5),a=s*(W*.5+.019);
+ for(let m of pm)beam([x,top*.74,a],[x+dx*.5*m,r+.13,a],.096,C);box(x,top*.59,a,.33,.23,.098,D)
+ }
+ }});
+ box(0,.42,0,L*.79,base-.47,W-w*1.95,D);
+ let a=ft?.69:b1?.87:tig?.85:sov?.69:mat?.71:.7;
+ let pf=tig?[[-l*.94,base*.605],[-l*.918,base*.751],[-l*.706,base*.781],[-l*.692,base],[l*.956,base],[l*.921,base*.568],[-l*.812,base*.368]]:[[-l*.96,base*.69],[-l*a,base],[l*.77,base],[l*.937,base*.78],[l*.72,base*.49],[-l*.7,base*.49]];
+ prism(pf,0,W-w*(ft||b1?2.04:sov?1.52:.73),C);
+ if(ft){
+ box(-.29,.932,0,1.77,.5,.92,C,.089);for(let s of pm){beam([1.13,.85,s*.31],[2.83,1.09,s*.31],.13,D);beam([1.76,.46,s*.31],[2.6,1.02,s*.31],.124,D)}
+ box(2.42,.99,0,.92,.09,.7,D)
+ }else if(b1){
+ box(-2.01,1.78,.46,1.1,.37,.77,E,.07);box(-2.57,1.92,.47,.045,.12,.48,black);gun(-2.62,1.15,-.34,.69,.14,D);box(-2.74,.94,-.34,.47,.52,.62,D)
+ }else for(let s of pm){
+ box(0,top+.018,s*z,L*.982,.076,w*1.15,E);
+ if(mat){
+  prism([[-2.71,1.14],[-2.12,1.47],[2.53,1.38],[2.57,.51],[1.9,.37],[-2.1,.37]],s*(W*.491),.081,C);
+  for(let j=-2;j<3;j++){flat(j*.815,.782,s*W*.508,.71,.44,D);flat(j*.815,.807,s*W*.51,.64,.368,0xacb6a4)}
+  flat(-1.5,.419,s*W*.511,1.024,.09,0x355360)
+ }
+ if(sov){
+ beam([-2.12,base,s*1.06],[-2.88,base*.69,s*1.06],.067,E);
+ for(let j=0;j<2;j++)tube(.77+j*.99,1.535,s*1.258,.88,.186,.186,D)
+ }
+ if(tig||sher){box(.61,1.26,s*(W*.474),1.01,.33,.17,C);if(sher)badge('star',1.05,1.48,s*W*.458,.164)}
+ }
+ if(tig){
+ box(-l*.706,base*.794,-.51,.123,.241,.655,D);box(-l*.733,base*.847,-.51,.022,.056,.432,black);
+ tube(-l*.744,base*.883,.69,.27,.112,.12,D);
+ for(let side of pm){
+ let w0=W*.325*side;
+ box(-.632*l,base,w0,.574,.062,.5,D);box(-.632*l,base+.051,w0,.485,.033,.42,C);
+ tube(-.62*l-.12,base+.119,w0,.34,.047,.046,iron);
+ tube(-.819*l-.087,base*.793,w0,.176,.108,.103,D);
+ tube(-.819*l-.092,base*.793,w0,.021,.081,.081,0xdedbc3);
+ box(.194*l,base*.847,side*W*.365,4.52,.083,.086,D);
+ }
+ for(let a of [-1,1])for(let b of [.47,.747]){
+ box(l*b,base+.01,a*.85,.682,.05,.725,D);
+ for(let i=0;i<8;i++)box(l*b+.077*(i-3.5),base+.061,a*.85,.042,.044,.648,E)
+ }
+ }else if(!ft&&!b1){
+ for(let side of pm){
+ let a=-l*(mat?.54:.497),b=side*W*.207;
+ box(a,base,b,.378,.06,.298,D);box(a,base+.058,b,.331,.038,.263,C);
+ tube(a-.158,base+.112,b,.148,.037,.036,iron);
+ if(side===-1||sher){tube(-l*.854,base*.855,b,.208,.084,.085,D);tube(-l*.865,base*.855,b,.037,.066,.066,0xe6dbad)}
+ beam([.12*l,base*.898,side*W*(sov?.372:.439)],[.68*l,base*.898,side*W*(sov?.372:.439)],.054,D)
+ }
+ }
+ let tx=ft?-.33:b1?-1.19:tig?-.32:sov?-.67:ha?-.55:-.37,tw=W*(ft?.59:b1?.555:tig?.58:sov?.69:mat?.58:.635),th=H-base-.218;
+ ridges(l*.59,base+.008,0,.093,W*.355,ft?6:10,.049,D);
+ for(let s of pm){box(l*.59,base+.026,s*W*.214,L*.214,.074,.127,E);box(l*.92,base*.764,s*.33,.186,.17,.23,D)}
+ detail(2,()=>{
+ hatch(tx,base-.035,0,tw*.448,.11,D);
+ at(tx,base+.061,ha?-.103:0,0,()=>{
+ let r=tw*.5,taper=tig?.989:sov?.83:ft?.82:.864;
+ function ring(y,f){return arr(ft?8:tig?24:to?6:16,a=>[cos(a)*r*f*(sov?1.236:1.045)+(sov?.155:0),y,sin(a)*r*f])}
+ solid(ring(0,.958),ring(th*.25,1.012),C);solid(ring(th*.25,1.012),ring(th*.906,taper),C);
+ if(sov||tig||sher)box(r*.736,.11,0,r*.86,.659*th,r*1.22,C,.02);
+ hatch(ft?0:r*.23,th*.903,ft?0:-.29*r,r*(ft?.434:.319),ft?.194:.144);
+ if(!ft)hatch(r*.12,th*.91,r*.39,r*.262,.049,D);
+ box(-r,.144*th,0,r*.482,th*.66,r*.864,D,.03);
+ let len=tig?3.96:sov?3.42:sher?2.094:b1?.687:ft?.48:mat?1.34:ha?.69:1.14;
+ gun(-r*1.09,th*.49,0,len,r*.092,C,tig);
+ for(let s of pm){
+ let z=s*(r*(tig?1.013:to?.926:.986)+.009);
+ if(!b1&&!ft&&!ha&&!mat)badge(tig?'de':sov?'ru':to?'hu':'star',0,th*.484,z,r*.251);
+ if(mat)flat(0,th*.328,z,.31,.132,0x406073);
+ if(ha||ft){for(let j=0;j<5;j++)axle(-.255+j*.122,th*.24,s*r*.971,.021,.036,E,5)}
+ }
+ if(tig)for(let j=0;j<3;j++)box(r*.987,.166,.326*(j-1),.072,.421,.179,rubber);
+ })
+ });
+ if(to){for(let s of pm){beam([tx-.34,H-.034,s*.477],[tx+.39,H-.034,s*.477],.031,D);for(let x of [-.34,.39])beam([tx+x,H-.034,s*.477],[tx+x,H-.35,s*.477],.031,D)}}
+}
+
+
+function buildPlane(key){
+ let cfg={
+ fokker:[5.77,7.19,3,'iron',0xc53a27,0xd64431,0xcdc0a3,0x793329],
+ spad:[6.25,8.08,2,'fr',0xb28b56,0x798655,0xeedbaa,0xb4823d],
+ se5:[6.38,8.11,2,'gb',0x6d7346,0x788352,0xe7dcb7,0x926036],
+ bf:[8.64,9.87,1,'de',0x879583,0x647259,0xaabdc1,0xe7b632],
+ stuka:[11.0,13.8,1,'de',0x485c4c,0x6b8164,0xa8c1be,0xd69a28],
+ spit:[9.12,11.23,1,'gb',0x796749,0x536e54,0xc0c8b3,0x303d38],
+ il:[11.65,14.6,1,'ru',0x6d8050,0x566044,0x9dbaba,0xde4027],
+ zero:[9.12,11,1,'jp',0x33564c,0x426950,0xbfc4b6,0x99a3a5],
+ p51:[9.83,11.28,1,'us',0xc7c9c5,0xc4cdcc,0x9eaead,0xc63828],
+ b17:[22.7,31.63,1,'us',0x727c52,0x7d845d,0xa8b5a3,0x343c35],
+ b29:[30.18,43.05,1,'us',0xc6cece,0xcdd1d0,0xb5c3c4,0x454a48]
+ }[key];
+ let [L,S,N,kind,C,A,U,F]=cfg;
+ let early=N>1,multi=L>18,stuka=key==='stuka',sp=key==='spit',il=key==='il',bf=key==='bf',p=key==='p51',fo=key==='fokker',se=key==='se5',zero=key==='zero',sup=key==='b29';
+ let D=tint(C,.62),W=S*.5,mid=-L*(early?.198:multi?.121:.149),rad=L*(early?.077:multi?.056:.068),nose=-.5*L,tail=.5*L;
+ function tubeHull(seq,col,base=col,k=20){
+ let loop=([x,y,r,d])=>arr(k,a=>[x,y+cos(a)*r,sin(a)*d]);
+ for(let j=0;j<seq.length-1;j++){
+ let a=loop(seq[j]),b=loop(seq[j+1]);
+ for(let i=0;i<k;i++){let h=(i+1)%k;
+ let c=Array.isArray(col)?col[j]:col;
+ quad(a[i],a[h],b[h],b[i],cos((i+.5)*TAU/k)<-.43?base:c)
+ }}
+ }
+ function profile(s,t,y,hh,w,offset=0){
+ let chord=L*(early?.221:multi?.23:sp?.258:.249);
+ let alpha=sp?Math.max(.097,Math.sqrt(Math.max(0,1-t*t))):early?(t>.94?1-.40*(t-.94)/.06:1):bf?1-.598*t:zero?(1-t*.43)*(1-Math.pow(t,13)*.75):multi?1-.658*t:stuka?1-.540*t:il?1-.657*t:1-.667*t;
+ if(p&&t<.395)alpha+=.16*(1-t/.395);
+ let x=mid+L*t*(early?.007:multi?.079:il?.092:sp?.033:.048)+offset;
+ let h=y+(stuka?(t<.32?-t*.215:(t-.32)*.177-.0688):early?se?t*.058:t*.012:t*.083)*w;
+ return [x-chord*alpha*.486,x+chord*alpha*.514,h,w*t*s,hh*(1-t*.58)]
+ }
+ function mainWing(y,w,u,off,which){
+ let count=early?21:34;
+ for(let s of pm){
+ let f=t=>profile(s,t,y,u,w,off);
+ let ring=([l,r,h,z,d])=>[[l,h,z],[l+(r-l)*.11,h+d*.71,z],[l+(r-l)*.288,h+d,z],[l+(r-l)*.76,h+d*.402,z],[r,h,z],[r,h-d*.091,z],[l+(r-l)*.203,h-d*.27,z]];
+ let patch=(t,r)=>{let [l,k,h,z,ht]=f(t);h+=ht*(r<.11?r/.11*.71:r<.288?.71+(r-.11)/.178*.29:r<.76?1-(r-.288)*1.267:.402-(r-.76)*1.675);return [l+(k-l)*r,h+.0009*L,z]};
+ for(let j=0;j<count;j++){
+ let t=j/count,v=(j+1)/count,a=ring(f(t)),b=ring(f(v));
+ let top=(sp||stuka||il||bf||key==='spad')&&Math.sin(t*16+s*.9)<-.19?C:A;
+ for(let i=0;i<a.length;i++){let h=(i+1)%a.length;
+ let color=i>=4?U:i===3&&t>.584?tint(top,.923):top;
+ quad(a[i],a[h],b[h],b[i],color)
+ }
+ if(j===count-1)for(let k=2;k<b.length;k++)tri(b[0],b[k-1],b[k],D);
+ if(early||j%5===1)fine(()=>{for(let m=0;m<4;m++)beam(a[m],a[m+1],L*(early?.00178:.00089),tint(top,early?1.044:.82))});
+ if(t>.55)beam(patch(t,.761),patch(v,.761),L*.0016,D);
+ if(zero&&t<.58)beam(a[0],b[0],L*.011,amber,L*.01);
+ }
+ let [l,r,h,z,d]=f(.717),rr=(r-l)*(multi?.252:early?.36:.309);
+ if(which===N-1&&(kind!=='us'||s<0)){
+ let P=(x,b)=>{
+ let t=.717+b/w*s,[tl,tr,th,tz,td]=f(t),b1=((r+l)*.5+x-tl)/(tr-tl);
+ let [px,py,pz]=patch(t,b1);return [px,py+L*.004,pz]
+ };
+ mark(kind,rr,P,true)
+ }
+ }
+ }
+ function profileStab(t){
+ let x=L*(.359+.048*t),a=(multi?.198:early?.178:.164)*L*(1-(early?.51:.63)*t);
+ return [x-a*.5,x+a*.5,(bf?.044:.021)*L,W*t*(multi?.308:early?.358:.401)]
+ }
+ function stab(){
+ for(let s of pm){
+ let f=t=>{let [l,r,y,z]=profileStab(t);return [[l,y,s*z],[l+.092*L*(1-t*.6),y+L*.0135,s*z],[r,y,s*z],[l+.029*L,y-L*.007,s*z]]};
+ for(let i=0;i<7;i++){let a=f(i/7),b=f((i+1)/7);solid(a,b,i<6?C:tint(C,.94))}
+ }
+ let pts=(sup?[[.18,.038],[.31,.088],[.406,.24],[.456,.254],[.50,.238],[.5,-.039],[.382,-.028]]:key==='b17'?[[.142,.035],[.268,.065],[.359,.153],[.398,.194],[.448,.204],[.493,.176],[.499,-.031],[.353,-.043]]:fo?[[.352,0],[.369,.098],[.398,.144],[.432,.158],[.466,.145],[.494,.092],[.5,.029],[.485,-.069],[.42,-.084]]:sp?[[.307,0],[.384,.104],[.429,.131],[.478,.107],[.499,.06],[.491,-.053],[.407,-.041]]:early?[[.332,0],[.411,.145],[.458,.145],[.494,.13],[.493,-.048],[.414,-.049]]:p?[[.273,.018],[.37,.054],[.428,.174],[.493,.177],[.49,-.039],[.392,-.044]]:[[.309,.011],[.367,.062],[.421,.164],[.463,.17],[.497,.127],[.499,-.037],[.379,-.04]]);
+ prism(pts.map(([x,y])=>[x*L,y*L]),0,L*.012,fo?white:C);
+ for(let s of pm){
+ let z=L*.0067*s;
+ if(fo)badge('iron',L*.425,L*.064,z,.045*L);
+ if(se||key==='spad'||sp){for(let i=0;i<3;i++)flat(L*(.418+i*.02),L*.04,z,L*.021,L*.052,(kind==='fr'?[navy,white,red]:[red,white,navy])[i])}
+ if(il)badge('ru',.439*L,.076*L,z,.047*L);
+ if(sup||key==='b17'){flat(.425*L,.075*L,z,.086*L,.022*L,sup?navy:amber)}
+ beam([.451*L,.005*L,z],[.451*L,(sup?.221:sp?.117:.132)*L,z],.0013*L,D)
+ }
+ }
+ function prop(x,y,z,r,n){
+ tube(x-.13*r,y,z,r*.21,.086*r,.122*r,metal);
+ for(let j=0;j<n;j++){
+ let a=(n===2?.71:.305)+j*TAU/n;
+ let point=(t,b,h=0)=>[x+h*r,y+r*(t*sin(a)+b*cos(a)),z+r*(t*cos(a)-b*sin(a))];
+ let profile=[[.054,.021],[.31,.075],[.66,.083],[.96,.044],[1,.012],[.995,-.029],[.381,-.05],[.058,-.024]];
+ solid(profile.map(([t,b])=>point(t,b,b*.31)),profile.map(([t,b])=>point(t,b,b*.31+.021)),early?brown:black);
+ if(!early)quad(point(.91,-.028,-.044),point(.91,.047,-.044),point(.964,.039,-.041),point(.972,-.028,-.041),amber)
+ }
+ if(!early&&!multi&&!zero)tube(x-.314*r,y,z,.296*r,.012*r,.159*r,F);
+ else tube(x-.127*r,y,z,.105*r,.043*r,.095*r,early?gold:silver)
+ }
+ function canopy(x,y,z,len,h,w,colors=glass){
+ at(x,y,z,0,()=>{
+ let a=Array.isArray(colors)?colors[0]:colors;
+ let ribs=early?[[-.5,0],[-.41,.84],[.28,1],[.5,0]]:p?[[-.5,0],[-.345,.859],[-.15,1],[.211,.839],[.5,.012]]:bf?[[-.5,.02],[-.286,.956],[.28,.97],[.5,.024]]:[[-.5,.045],[-.371,.789],[-.192,1],[.19,.979],[.372,.75],[.5,.03]];
+ let R=([t,f])=>arr(12,u=>[t*len,cos(u)*f*h,sin(u)*w*Math.sqrt(f)]);
+ for(let i=0;i<ribs.length-1;i++){
+ let ring=R(ribs[i]),next=R(ribs[i+1]);
+ solid(ring,next,i===ribs.length-2&&bf?D:a);
+ if(i>0&&(!p||i===1))for(let j=0;j<ring.length;j++){let v=ring[j],u=ring[(j+1)%ring.length];beam(v,u,L*.0037,C)}
+ for(let j of [0,2,10])if(!p)beam(ring[j],next[j],L*.0027,C)
+ }
+ })
+ }
+ function gear(x,y,w,big=false){
+ for(let s of pm){
+ let z=w*s,r=early?L*.059:L*.039,base=y-r*1.95;
+ if(!big){
+ for(let t of pm)beam([x+.081*L*t,y,.036*L*s],[x,base,z],.014*L,D);
+ axle(x,base,z,r,r*.44,black,24);axle(x,base,z+s*r*.225,r*.68,.023,C,20);axle(x,base,z+s*r*.28,r*.23,.053,iron,14)
+ }else{
+ box(x,base,z,r*.81,r*2,r*.799,D);
+ prism([[x-r,base],[x-r*.61,base+r],[x+r*.17,base+1.026*r],[x+1.68*r,base+.24*r],[x+1.68*r,base-.29*r],[x-.81*r,base-.41*r]],z,r*.89,C);
+ axle(x,base,z,r*.99,r*.49,black,22)
+ }
+ }
+ if(!big){axle(x,y-rad*1.52,0,.0265*L,2*w,fo?A:iron);beam([L*.37,-L*.03,0],[L*.425,-L*.11,0],L*.014,brown)}
+ else{beam([.37*L,-.01*L,0],[.385*L,-.084*L,0],.011*L,iron);axle(.385*L,-.084*L,0,L*.023,L*.016,black)}
+ }
+ let cabinBase=-.016,newNose=nose+L*(early?.043:.071);
+ let seq;
+ if(multi){
+ seq=[[-.5,0,.002,.003],[-.49,0,.028,.031],[-.458,.006,.046,.048],[-.417,.007,.054,.051],[-.323,.006,.061,.055],[-.149,0,.065,.056],[.08,.004,.061,.053],[.263,.006,.042,.032],[.36,.009,.029,.026],[.472,.011,.018,.014],[.49,.012,.003,.003]];
+ }else if(early){
+ seq=[[-.452,-.003,.071,.061],[-.37,.001,.083,.069],[-.198,0,.089,.073],[-.086,0,.078,.068],[.106,.013,.067,.048],[.409,.008,.021,.014],[.469,0,.015,.008]]
+ }else{
+ seq=[[-.44,0,zero?.085:.043,zero?.076:.045],[-.358,0,.071,.063],[-.185,-.006,.082,.062],[-.048,-.002,.087,.063],[.078,.011,.072,.054],[.324,.016,.045,.029],[.451,.011,.023,.017],[.468,.006,.026,.004]]
+ }
+ tubeHull(seq.map(v=>v.map(t=>t*L)),multi?[glass,glass,sup?glass:C,C,C,C,C,C,C,D]:bf?[amber,C,C,C,C,C,C]:C,U,early?8:22);
+ if(!multi){
+ let x=early?-.468:zero?-.465:-.446;
+ let r=L*(early?.207:stuka?.159:.161);
+ detail(2,()=>{
+ if(fo||zero||early){tube(-.465*L,0,0,L*.105,L*.079,L*.081,fo?red:zero?black:C,24);tube(-.468*L,0,0,L*.01,L*.067,L*.067,iron,20)}
+ else{tube(-.466*L,0,0,L*.081,L*.037,L*.062,bf?amber:C,16)}
+ prop((early?-.471:zero?-.47:-.448)*L,0,0,r,early?2:p?4:3)
+ });
+ if(early){
+  gear(-.262*L,-.05*L,L*.142);
+  cone(-.108*L,.072*L,0,.057*L,.008*L,.056*L,16,black);
+  box(-.066*L,.071*L,0,.026*L,.034*L,.069*L,brown);
+  box(-.161*L,.074*L,0,.011*L,.039*L,.084*L,glass);
+  if(se){tube(-.284*L,.174*L,0,.184*L,.008*L,.008*L,black);beam([-.101*L,.088*L,0],[-.126*L,.172*L,0],.006*L,iron)}
+  for(let s of pm)if(!se||s>0)tube(-.349*L,.078*L,.027*L*s,.174*L,L*.0075,L*.0075,black)
+ }else{
+ canopy(L*(stuka||il?-.039:-.051),L*.056,0,L*(stuka?.316:il?.267:zero?.241:p?.208:.19),L*(p?.069:.06),L*.047);
+ if(stuka)gear(-.19*L,-.06*L,.186*L,true);
+ if(p){prism([[-.14*L,-.063*L],[.232*L,-.018*L],[.155*L,-.086*L],[-.098*L,-.111*L]],0,.078*L,C);box(-.111*L,-.104*L,0,.015*L,.028*L,.072*L,black)}
+ if(stuka||bf||il){box(-.327*L,-.083*L,0,.132*L,.046*L,.071*L,bf?amber:D,.011*L);box(-.398*L,-.078*L,0,.014*L,.028*L,.059*L,black)}
+ if(!zero)for(let s of pm)for(let i=0;i<6;i++)tube((- .378+.021*i)*L,.026*L,.058*L*s,.018*L,.0066*L,.0078*L,iron,7);
+ beam([.064*L,.04*L,0],[.094*L,.154*L,0],L*.0053,D)
+ }
+ }else{
+  if(!sup)canopy(-.332*L,.054*L,0,.155*L,.029*L,.042*L);
+  for(let i=-1;i<4;i++)for(let s of pm)flat((.006+i*.056)*L,.011*L,s*L*.054,L*.018,L*.019,glass);
+  for(let s of pm)for(let i=0;i<2;i++){
+   let x=L*(i?(sup?-.244:-.253):(sup?-.329:-.334)),y=L*(i?.014:-.004),z=W*s*(i?.527:.278),r=L*(sup?.038:.047);
+   detail(2,()=>{
+    tube(x,y,z,L*.116,r,r,sup?silver:D);tube(x+L*.116,y,z,L*.169,r,r*.22,C);
+    tube(x-.009*L,y,z,.014*L,r*.997,r*1.05,sup?silver:C);tube(x-.011*L,y,z,.01*L,r*.86,r*.85,iron);
+    prop(x-.023*L,y,z,(sup?.078:.081)*L,sup?4:3)
+   })
+  }
+  for(let j of sup?[-.194,.153]:[-.218]){hump(j,.057);function hump(x,y){cone(x*L,y*L,0,.024*L,.0151*L,.017*L,15,sup?C:glass)}}
+  if(!sup)cone(.027*L,-.079*L,0,.013*L,.029*L,.028*L,13,glass);
+  if(sup){for(let s of pm)beam([-.428*L,.042*L,s*.016*L],[-.48*L,-.009*L,s*.036*L],.003*L,D);beam([-.465*L,.014*L,-.044*L],[-.465*L,.014*L,.044*L],.003*L,D)}
+ }
+ detail(1,()=>{
+ let yValues=N===3?[-.081,.053,.177]:N===2?[-.061,.158]:[multi?-.008:-.047];
+ for(let i=0;i<N;i++)mainWing(yValues[i]*L,W*(fo?.806+i*.097:1),L*(early?.012:.0173),early?(.025-.039*i)*L:0,i);
+ if(early)for(let s of pm){
+ let d=(fo?.611:se?.684:.704)*W;
+ if(fo)beam([mid+.024*L,-.077*L,d*s],[mid-.066*L,.184*L,d*s],L*.028,D,L*.014);
+ else for(let j of pm){
+ let x=mid+L*j*.069;
+ for(let z of se?[d]:[.412*W,d])beam([x+.025*L,-.061*L+(se?z*.058:0),z*s],[x-.012*L,.158*L+(se?z*.058:0),z*s],L*.009,brown,.016*L);
+ beam([x,-.061*L,s*.124*L],[x-.012*L,.158*L+(se?d*.058:0),s*d],L*.0027,iron);
+ beam([x-.021*L,.158*L,s*.124*L],[x+.026*L,-.061*L+(se?d*.058:0),s*d],L*.0027,iron)
+ }
+ for(let j of pm)beam([mid+j*.064*L,.019*L,s*.058*L],[mid-.033*L+j*.061*L,yValues[N-1]*L,s*.134*L],L*.009,D)
+ }
+ });
+ stab();
+ for(let s of pm){
+ let x=L*(multi?.166:.166),y=L*.012;
+ let r=L*(multi?.034:early?.042:kind==='us'?.031:.039);
+ let z=L*(multi?.048:early?.045:.0485)*s;
+ mark(kind,r,(a,b)=>[x+a,y+b,z-s*(.099*a+.138*b*b/r)]);
+ if((p||bf||fo)&&!multi){for(let x of p?[.236,.269,.302]:[.253]){
+ let r=(.055-(x-.078)*.109)*L;tube(x*L,.013*L,0,.015*L,r*1.21,r*1.17,p?black:bf?amber:white)
+ }}
+ }
+}
+
+
+ if(isPlane(key))buildPlane(key);else buildTank(key);
+ if(pointer>data.length)throw Error(key+' '+pointer/12);
+ let low=[Infinity,Infinity,Infinity],high3=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<pointer;i+=12)for(let j=0;j<9;j++){let v=data[i+j],k=j%3;if(!Number.isFinite(v))throw Error(key+' NaN');low[k]=Math.min(low[k],v);high3[k]=Math.max(high3[k],v)}
+ const area=Math.max(high3[1]-low[1],high3[0]-low[0],high3[2]-low[2]),span3=area*1.72;
+// A small orthographic renderer. A depth buffer resolves occlusion, including the open spaces under the flyers.
+// Cached sunlight depth, soft contact shading and supersampling are independent of browser GPU settings.
+let mesh=data.subarray(0,pointer);data=null;
+const count=mesh.length/12,normals=new Float32Array(count*3),sunSize=1050;
+let cache={},sunDepth=null;
+function axes(a,b){
+ return [[cos(a),0,-sin(a)], [sin(a)*sin(b),-cos(b),cos(a)*sin(b)],[sin(a)*cos(b),sin(b),cos(a)*cos(b)]]
+}
+const sun=axes(.58,.87);
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+for(let i=0,j=0;i<mesh.length;i+=12,j+=3){
+ let u=mesh[i+3]-mesh[i],v=mesh[i+4]-mesh[i+1],w=mesh[i+5]-mesh[i+2],x=mesh[i+6]-mesh[i],y=mesh[i+7]-mesh[i+1],z=mesh[i+8]-mesh[i+2];
+ let A=v*z-w*y,B=w*x-u*z,C=u*y-v*x,F=1/(Math.sqrt(A*A+B*B+C*C)||1);
+ if(F>(11*(110/area)**2)&&!mesh[i+11])mesh[i+10]=1;
+ normals[j]=A*F;normals[j+1]=B*F;normals[j+2]=C*F;
+}
+function raster(basis,W,H,s,tx,ty,shadowOnly,fast=false){
+ let [X,Y,Z]=basis,L=W*H,M=mesh;
+ let depth,ids;
+ if(shadowOnly)depth=new Float32Array(L);
+ else{
+ if(!cache.depth||cache.depth.length<L){cache.depth=new Float32Array(L);cache.ids=new Int32Array(L)}
+ depth=cache.depth;ids=cache.ids;
+ }
+ depth.fill(-999,0,L);
+ for(let i=0;i<M.length;i+=12){
+ if(fast&&M[i+10])continue;
+ let x=M[i],y=M[i+1],z=M[i+2],x1=M[i+3],y1=M[i+4],z1=M[i+5],x2=M[i+6],y2=M[i+7],z2=M[i+8];
+ let a=(x*X[0]+z*X[2])*s+tx,b=(x1*X[0]+z1*X[2])*s+tx,c=(x2*X[0]+z2*X[2])*s+tx;
+ let left=Math.max(0,Math.ceil(Math.min(a,b,c))),right=Math.min(W-1,Math.floor(Math.max(a,b,c)));
+ if(left>right)continue;
+ let d=(x*Y[0]+y*Y[1]+z*Y[2])*s+ty,e=(x1*Y[0]+y1*Y[1]+z1*Y[2])*s+ty,f=(x2*Y[0]+y2*Y[1]+z2*Y[2])*s+ty;
+ let top=Math.max(0,Math.ceil(Math.min(d,e,f))),bot=Math.min(H-1,Math.floor(Math.max(d,e,f)));
+ if(top>bot)continue;
+ let g=x*Z[0]+y*Z[1]+z*Z[2],h=x1*Z[0]+y1*Z[1]+z1*Z[2]-g,k=x2*Z[0]+y2*Z[1]+z2*Z[2]-g;
+ b-=a;c-=a;e-=d;f-=d;
+ let det=b*f-c*e;
+ if(Math.abs(det)<.00001)continue;
+ let du=f/det,dv=-e/det,dt=-c/det,dw=b/det;
+ let U=(left-a)*du+(top-d)*dt,V=(left-a)*dv+(top-d)*dw;
+ for(let row=top;row<=bot;row++,U+=dt,V+=dw){
+ let p=row*W+left,u=U,v=V;
+ for(let col=left;col<=right;col++,p++,u+=du,v+=dv){
+ if(u<-.000001||v<-.000001||u+v>1.000001)continue;
+ let D=g+h*u+k*v;
+ if(D>depth[p]){depth[p]=D;if(!shadowOnly)ids[p]=i}
+ }
+ }
+ }
+ return depth
+}
+const sLight=sunSize/span3,tLight=sunSize*.5,oLight=tLight-sun[1][1]*sLight*(high3[1]+low[1])*.5;
+function prepareSun(){sunDepth=raster(sun,sunSize,sunSize,sLight,tLight,oLight,true)}
+const ctx=canvas.getContext('2d',{alpha:true});
+let mapping,frameW,frameH,pixelScale;
+function paint(view,fast=false,highlight=0){
+ let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ let ds=fast?Math.min(1,Math.sqrt(95000/(w*h))):Math.min(2.12,Math.sqrt(1040000/(w*h)));
+ let W=Math.round(w*ds),H=Math.round(h*ds);
+ if(W!==canvas.width||H!==canvas.height){canvas.width=W;canvas.height=H}
+ const [ang,elev,x,y,z,span,wide]=view,A=axes(ang,elev);
+ let s=Math.min(H/span,W/wide),tx=W*.5-dot(A[0],[x,y,z])*s,ty=H*.5-dot(A[1],[x,y,z])*s;
+ const map=P=>[(dot(A[0],P)*s+tx)*w/W,(dot(A[1],P)*s+ty)*h/H,dot(A[2],P)];
+ mapping=map;frameW=w;frameH=h;pixelScale=s/ds;
+ let depth=raster(A,W,H,s,tx,ty,false,fast),ids=cache.ids;
+ let frame=ctx.createImageData(W,H),pix=frame.data;
+ const [[a,b,c],[d,e,f],[u,v,l]]=sun.map(t=>[dot(t,A[0])/s,dot(t,A[1])/s,dot(t,A[2])]);
+ let sunX=sun[2][0],sunY=sun[2][1],sunZ=sun[2][2];
+ let radius=clamp(Math.round(s*area*.0051),3,18),n2=Math.max(1,radius>>1),near=[-n2,n2,W*n2,-W*n2],far=[radius*W+radius,radius*W-radius,-radius*W+radius,-radius*W-radius];
+ let offsets=near.concat(far);const ss=sunSize;
+ let last=-1,bright=0,amb=0,lit=0,base=0,tone=0,R=0,G=0,B=0,wall=false,ns=0,ns2=0,selected=false;
+ for(let j=0,p=0;j<H;j++){
+ let dy=j-ty;
+ for(let i=0;i<W;i++,p++){
+ let Z=depth[p];if(Z===-999)continue;
+ let id=ids[p];
+ if(id!==last){
+ last=id;
+ let q=id>>2,x=normals[q],y=normals[q+1],z=normals[q+2];
+ if(x*A[2][0]+y*A[2][1]+z*A[2][2]<0){x=-x;y=-y;z=-z}
+ ns=x*sunX+y*sunY+z*sunZ;
+ amb=.724+.097*y-.044*x+.049*z;
+ lit=.411*Math.max(0,ns);
+ let col=mesh[id+9];
+ R=col>>16;G=(col>>8)&255;B=col&255;
+ selected=highlight>0&&mesh[id+11]===highlight;
+ wall=false&&R>214&&B>152&&R>B+20&&Math.abs(y)<.08;
+ ns2=(.048+.073*(1-Math.max(0,ns)))*area/112;
+ }
+ let dx=i-tx;
+ let occ=0,visible=1;
+ if(sunDepth&&lit>.002){
+ let Lx=(a*dx+b*dy+c*Z)*sLight+tLight,Ly=(d*dx+e*dy+f*Z)*sLight+oLight;
+ let k=(Ly|0)*ss+(Lx|0),D=u*dx+v*dy+l*Z+ns2;
+ if(fast)visible=sunDepth[k]>D?.08:1;
+ else{
+ let m=Lx-(Lx|0),n=Ly-(Ly|0);
+ visible=1-.9*((sunDepth[k]>D?(1-m)*(1-n):0)+(sunDepth[k+1]>D?m*(1-n):0)+(sunDepth[k+ss]>D?(1-m)*n:0)+(sunDepth[k+ss+1]>D?m*n:0));
+ }
+ }
+ let grit=0;
+ if(!fast){
+ for(let f=0;f<8;f++){
+ let off=offsets[f],delta=depth[p+off]-Z,delta2=depth[p-off]-Z;
+ if(delta>area*.0008&&delta<area*.125&&!(Math.abs(delta+delta2)<.065))occ+=1/(1+delta*.22);
+ }
+ grit=(((i*251+j*619+i*j*37)&31)-15.5)*.155;
+ if(wall){
+ let Y=dy*A[1][1]/s+A[2][1]*Z;
+ let X=dx*A[0][0]/s+dy*A[1][0]/s+A[2][0]*Z;
+ let T=dx*A[0][2]/s+dy*A[1][2]/s+A[2][2]*Z;
+ let row=Math.floor(Y*1.78),cell=Math.floor((X+T)*.78+(row%2)*.5);
+ grit+=((row*11+cell*3+941)&7)-3.4;
+ if(Y*1.78-row<.047||(X+T)*.78+(row%2)*.5-cell<.024)grit-=9;
+ }
+ }
+ let t=amb+lit*visible-occ*.057,blue=(1-visible)*.054+(.2-ns)*.047;
+ let r=R*t+grit,g=G*(t+.25*blue)+grit,bl=B*(t+blue)+grit;
+ if(selected){r=r*.79+49;g=g*.53+12;bl=bl*.26+5}
+ let pos=4*p;pix[pos]=r;pix[pos+1]=g;pix[pos+2]=bl;pix[pos+3]=255;
+ }
+ }
+ ctx.putImageData(frame,0,0);
+}
+prepareSun();
+
+function bounds(a,b){
+ let [X,Y]=axes(a,b),l=Infinity,r=-Infinity,t=Infinity,d=-Infinity;
+ for(let i=0;i<mesh.length;i+=12)for(let j=i;j<i+9;j+=3){
+ let x=mesh[j]*X[0]+mesh[j+2]*X[2],y=mesh[j]*Y[0]+mesh[j+1]*Y[1]+mesh[j+2]*Y[2];
+ if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>d)d=y
+ }
+ return [(r-l),(d-t),...X.map((q,i)=>(q*(r+l)+Y[i]*(t+d))*.5)]
+}
+return {paint,mesh,axes,area,bounds,low,high:high3,project:p=>mapping(p),unit:()=>pixelScale};
+}
+const $=id=>document.getElementById(id);
+let language='hu';
+try{if(localStorage.getItem('tar-lang')==='en')language='en'}catch(e){}
+const langArg=new URLSearchParams(location.search).get('lang');
+if(['hu','en'].includes(langArg))language=langArg;
+const T=(hu,en)=>language==='en'?en:hu;
+const icons={
+ book:'M12 6C9 4 5 4 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3 0-7 0-10 2Zm0 0v14',
+ pin:'M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Zm-5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+ right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',down:'m5 9 7 7 7-7',
+ next:'M4 12h16m-7-7 7 7-7 7',prev:'M20 12H4m7-7-7 7 7 7',close:'M5 5l14 14M5 19 19 5',
+ plus:'M4 12h16M12 4v16',minus:'M4 12h16',rotate:'M3.3 10a9 9 0 1 1 1.3 7M3.3 4v6H9',
+ expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',reduce:'M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3',
+ eye:'M2 12q10-15 20 0-10 15-20 0Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+ off:'M3 3l18 18M6 7q-3 2-4 5 4 7 10 7 3 0 5-2M9 5q8-2 13 7l-2 3M10 10q-2 5 4 4',
+ cube:'M12 2 2.9 7v10l9.1 5 9.1-5V7ZM3 7l9 5 9-5M12 12v10',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9.1 9a3 3 0 1 1 4.9 2.4c-1.6 1-2 1.6-2 2.6m0 3v.2',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.1',
+ move:'M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3M12 2v20m-3-3 3 3 3-3M9 5l3-3 3 3',
+ zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5M7 10h6m-3-3v6',
+ quiz:'M8 5H5v16h14V5h-3M8 3h8v4H8zM8 14l3 3 5-6',
+ list:'M4 6h1m0 6H4m0 6h1M9 6h11M9 12h11M9 18h11'
+};
+function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+function ornament(){
+ let text='<svg viewBox="-25 -25 50 50" aria-hidden="true"><circle r="23"/><circle r="20.5"/><circle r="4.3"/>';
+ for(let a=0;a<360;a+=30)text+='<path d="M0 -4.4Q-7 -14 0 -19.5Q7 -14 0 -4.4Z" transform="rotate('+a+')"/>';
+ return text+'</svg>'
+}
+const flag=()=>language==='en'?'<svg viewBox="0 0 30 18"><path fill="#cd3147" d="M0 0h30v6H0z"/><path fill="white" d="M0 6h30v6H0z"/><path fill="#477050" d="M0 12h30v6H0z"/></svg>':'<svg viewBox="0 0 30 18" style="stroke-linecap:butt"><path fill="#16417a" d="M0 0h30v18H0z"/><path stroke="white" stroke-width="4" d="m0 0 30 18M30 0 0 18"/><path stroke="#cd2743" stroke-width="1.5" d="m0 0 30 18M30 0 0 18"/><path stroke="#fff" stroke-width="6" d="M15 0v18M0 9h30"/><path stroke="#cd2743" stroke-width="3.5" d="M15 0v18M0 9h30"/></svg>';
+const refs=["https://tankmuseum.org/tank-nuts/tank-collection/mark-i", "https://tankmuseum.org/tank_collection/mark-iv/", "https://tankmuseum.org/tank-nuts/tank-collection/renault-ft-17", "https://www.museum.qld.gov.au/learn-and-discover/queensland-stories/mephisto", "https://www.museumofflight.org/exhibits-and-events/aircraft/fokker-dri-reproduction", "https://www.museumofflight.org/Exhibits-and-Events/Aircraft/spad-xiii-s13", "https://www.museumofflight.org/exhibits-and-events/aircraft/royal-aircraft-factory-se5a-reproduction", "https://katonahoseink.militaria.hu/cms/1938-m-toldi-konnyuharckocsi", "https://tankmuseum.org/tank-nuts/tank-collection/tiger-i", "https://tankmuseum.org/tank-nuts/tank-collection/t-34-85", "https://tankmuseum.org/tank-nuts/tank-collection/m4-sherman", "https://tankmuseum.org/tank-nuts/tank-collection/matilda-ii", "https://museedesblindes.fr/les_chars/b1-bis/", "https://tankmuseum.org/tank-nuts/tank-collection/ha-go/", "https://www.rafmuseum.org.uk/london/exhibition-items/messerschmitt-bf-109e-4-b/", "https://www.rafmuseum.org.uk/our-collection/supporting-research/archive-exhibitions/ju-87d/", "https://www.rafmuseum.org.uk/london/exhibition-items/supermarine-spitfire-mk-ia/", "https://www.ilmailumuseot.fi/tuotteet.html?id=20737%2F277968", "https://planesoffame.org/aircraft/plane-A6M5", "https://www.museumofflight.org/exhibits-and-events/aircraft/north-american-p-51d-mustang", "https://www.museumofflight.org/exhibits-and-events/aircraft/boeing-b-17f-flying-fortress", "https://www.museumofflight.org/exhibits-and-events/aircraft/boeing-b-29-superfortress"];
+const KEYS='mk1 mk4 ft a7 fokker spad se5 toldi tiger t34 m4 matilda b1 ha bf stuka spit il zero p51 b17 b29'.split(' '),isPlane=k=>{let i=KEYS.indexOf(k);return i>=4&&i<7||i>=14};
+const raw=[
+ ['Mark I','gb',28,8,0,'Nehéz harckocsi','Heavy tank','A rombusz alakú lánctalp az árok áthidalását segítette. Keresd meg a hátul vontatott két kormánykereket! A britek 1916-ban, a Somme-nál vetették be először.','The rhomboid tracks helped the tank cross trenches. Look for its pair of trailing steering wheels. Britain first used the Mark I on the Somme in 1916.'],
+ ['Mark IV','gb',28,8,0,'Nehéz harckocsi','Heavy tank','Az 1917-es cambrai csatában már tömegesen használták. A Mark I hátsó kormánykerekei eltűntek. A torony helyett a két oldalon látsz kiugró páncélozott fülkéket.','Used in large numbers at Cambrai in 1917. The Mark I’s rear steering wheels are gone. Look for the two armoured side compartments, called sponsons, in place of a turret.'],
+ ['Renault FT','fr',7.2,2,1,'Könnyű harckocsi','Light tank','A vezető elöl, a parancsnok a körbeforgó toronyban ült. A motor hátul kapott helyet. Melyik későbbi harckocsin ismered fel ugyanezt az elrendezést?','The driver sat at the front and the commander in a rotating turret. The engine was at the back. Can you spot this arrangement on a later tank?'],
+ ['A7V','de',33.4,18,0,'Nehéz harckocsi','Heavy tank','A dobozszerű, magas test tetején rögzített vezetőfülke állt. Az ausztrál múzeumban őrzött Mephisto adatai alapján 18 ember osztozott a belső téren.','A fixed driving compartment sat on top of the tall, box-like hull. The Australian museum’s surviving Mephisto had a crew of eighteen sharing that space.'],
+ ['Fokker Dr.I','de',7.19,1,3,'Háromfedelű vadászgép','Triplane fighter','Szemből számold meg az egymás fölötti szárnyakat! A három szint kis fesztáv mellett is nagy szárnyfelületet adott. A vörös festés Manfred von Richthofen gépét idézi.','Count the layers of wings from the front. Three levels provided a large wing area despite the short span. The red paint recalls Manfred von Richthofen’s aircraft.'],
+ ['SPAD XIII','fr',8.08,1,2,'Kétfedelű vadászgép','Biplane fighter','A két szárnyat dúcok és huzalok kapcsolták össze. Az erős szerkezet és a nagy sebesség a francia tervezésű gépet amerikai repülőszázadoknál is népszerűvé tette.','Struts and wires connected the wings. Speed and a strong structure made this French design popular with American squadrons too.'],
+ ['Royal Aircraft Factory S.E.5a','gb',8.11,1,2,'Kétfedelű vadászgép','Biplane fighter','A felső szárny fölé is került géppuska. Ennek lövedékei eleve a légcsavar fölött haladtak el. A törzsön lévő másik fegyverhez szinkronizálás kellett.','One gun sat on top of the upper wing and fired above the propeller. A second gun on the fuselage needed synchronisation.'],
+ ['38 M Toldi','hu',8.5,3,1,'Könnyű harckocsi · Toldi I','Light tank · Toldi I','A magyar ipar a svéd Landsverk L–60 alapján gyártotta. Oldalról nézd meg a négy nagy futógörgőt! A könnyű típust felderítésre is használták.','Hungarian factories based the Toldi on the Swedish Landsverk L–60. Look for four large road wheels on each side. Its roles included reconnaissance.'],
+ ['Tiger I','de',57,5,1,'Nehéz harckocsi','Heavy tank','A széles lánctalp alatt több sorban, egymást átfedve sorakoztak a futógörgők. Hasonlítsd össze a közel függőleges homlokpáncélt a T–34/85 döntött lemezeivel!','The wide tracks ran over several overlapping rows of road wheels. Compare the nearly vertical front armour with the sloping plates of the T-34/85.'],
+ ['T–34/85','su',32,5,1,'Közepes harckocsi','Medium tank','Oldalról jól látszik az öt nagy futógörgő és a döntött homlokpáncél. A T–34 korábbi változatához képest nagyobb toronyban már három embernek jutott hely.','Look at the five large road wheels and sloping front. Compared with the earlier T-34, the enlarged turret now accommodated three crew members.'],
+ ['M4 Sherman','us',31,5,1,'Közepes harckocsi · M4A3','Medium tank · M4A3','Figyeld meg a három pár futógörgőt mindkét oldalon! A Sherman sokféle változatát a szövetségesek több hadszíntéren is bevetették.','Look for three pairs of road wheels on each side. Allied forces used many different versions of the Sherman across several theatres of war.'],
+ ['Matilda II','gb',26.9,4,1,'Gyalogsági harckocsi','Infantry tank','A hosszan elnyúló oldalpáncél szinte teljesen eltakarja a futóművet. A gyalogságot kísérő harckocsi tervezésekor a páncélvédelmet a sebességnél fontosabbnak tartották.','A long armoured skirt hides most of the suspension. As this tank was designed to accompany infantry, its designers gave protection priority over speed.'],
+ ['Char B1 bis','fr',31.5,4,1,'Nehéz harckocsi','Heavy tank','A lánctalp szinte az egész testet körbefogja. Elöl két külön szinten látsz lövegcsövet. Az egyik a forgó toronyhoz, a másik a harckocsitesthez tartozott.','Its tracks wrap around almost the entire hull. Look at the front to see two gun barrels on different levels. One was in the turret and one in the hull.'],
+ ['Type 95 Ha-Go','jp',7.4,3,1,'Könnyű harckocsi','Light tank','A kis, oldalra eltolt torony jól látszik felülről. A csendes-óceáni hadszíntéren is bevetett japán típus méretét azonos léptékben vesd össze a Shermanével!','The small, offset turret is easiest to see from above. Compare this Japanese tank from the Pacific theatre with the Sherman at the same scale.'],
+ ['Messerschmitt Bf 109','de',9.87,1,1,'Vadászgép · E–4','Fighter · E-4','Az angliai csata egyik német vadászgépe. A korai E változat szögletes szárnyvégeit felülnézetben vesd össze a Spitfire ívelt körvonalával!','A German fighter from the Battle of Britain. Look down at the angular wingtips of the early E variant and compare them with the curves of the Spitfire.'],
+ ['Junkers Ju 87 Stuka','de',13.8,2,1,'Zuhanóbombázó','Dive bomber','A szárny a törzstől lefelé, majd a futóműtől felfelé halad. Szemből ezért egy fordított sirályszárnyra emlékeztet. A futómű repülés közben is kint maradt.','The wings slope down from the fuselage and up beyond the wheels. From the front this makes an inverted gull shape. The landing gear stayed down during flight.'],
+ ['Supermarine Spitfire','gb',11.23,1,1,'Vadászgép · Mk Ia','Fighter · Mk Ia','A brit vadászgép szárnya felülről közel ellipszis alakú. A gép az angliai csatában a Hurricane mellett fontos szerepet játszott a brit légtér védelmében.','The nearly elliptical wing becomes clear from above. Alongside the Hurricane, this fighter played an important role in defending British airspace during the Battle of Britain.'],
+ ['Iljusin Il–2 Sturmovik','su',14.6,2,1,'Kétüléses csatarepülőgép','Two-seat ground-attack aircraft','A szárazföldi csapatok támogatására készült gépnél a motor és a pilóta körüli páncél a szerkezet része volt. Itt a későbbi, kétüléses változat hosszú kabinját látod.','Armour around the engine and pilot formed part of the structure of this ground-support aircraft. The long cockpit here represents a later two-seat version.'],
+ ['Mitsubishi A6M Zero','jp',11,1,1,'Haditengerészeti vadászgép · A6M5','Naval fighter · A6M5','A repülőgép-hordozóról is üzemelő japán vadászgép csillagmotorját kerek burkolat fedi. Szemből miben különbözik az orra a Spitfire-étől?','This Japanese fighter could operate from aircraft carriers. A round cowling covers its radial engine. Viewed from the front, how does its nose differ from the Spitfire’s?'],
+ ['North American P–51 Mustang','us',11.28,1,1,'Kísérővadász · P–51D','Escort fighter · P-51D','A nagy hatótávolságú vadászgép bombázókat is kísért. A D változat buborék alakú kabintetejét és a törzs alatti feltűnő hűtőbeömlőt oldalról keresd meg!','This long-range fighter escorted bombers. Use the side view to spot the D model’s bubble canopy and the prominent radiator intake below the fuselage.'],
+ ['Boeing B–17 Flying Fortress','us',31.63,10,1,'Nehézbombázó · B–17F','Heavy bomber · B-17F','A „Repülő erőd” négy motorját a szárnyakra szerelték. A pilótakabin lépcsőzetesen kiemelkedik a törzsből. A személyzet tagjai a gép orrától a farokrészig helyezkedtek el.','The Flying Fortress had four wing-mounted engines. Notice how the cockpit rises above the nose. Crew stations extended from the nose to the tail.'],
+ ['Boeing B–29 Superfortress','us',43.05,11,1,'Nehézbombázó','Heavy bomber','Az orr üvegezése követi a törzs ívét. A túlnyomásos kabin a nagy magasságban repülő személyzetet segítette. Azonos léptékben nézd meg mellette a Fokker Dr.I-et!','Glazing follows the curve of the nose. Pressurised compartments helped the crew at high altitude. Compare its size with a Fokker Dr.I at the same scale.']
+];
+const country={hu:['Magyarország','Hungary'],gb:['Nagy-Britannia','Britain'],de:['Németország','Germany'],fr:['Franciaország','France'],us:['Egyesült Államok','United States'],su:['Szovjetunió','Soviet Union'],jp:['Japán','Japan']};
+const extra={
+ mk1:'https://tanks-encyclopedia.com/ww1/uk/tank-mark-i',
+ toldi:'https://epa.oszk.hu/00000/00018/00246/pdf/EPA00018_hadtortenelmi_1970_04_576-624.pdf#page=8',
+ t34:'https://muzeumgryf.pl/en/eksponaty/t-3485-en/',
+ m4:'https://www.nationalww2museum.org/visit/museum-campus/us-freedom-pavilion/vehicles-war/m4-sherman-tank',
+ b1:'https://tankmuseum.org/tank-nuts/tank-collection/char-b-1-bis',
+ spit:'https://www.sciencemuseum.org.uk/sites/default/files/2025-11/Flight-Large%20Print%20Book%202%20of%203-DIGITAL.pdf#page=86',
+ b17:'https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/195966/boeing-b-17f-memphis-belle/',
+ b29:'https://www.armyaircorpsmuseum.org/b-29_super_fortress.cfm'
+};
+const DATA=Object.fromEntries(KEYS.map((k,i)=>[k,raw[i]]));
+const getName=k=>language==='en'?(k==='il'?'Ilyushin Il-2 Shturmovik':DATA[k][0].replace(/–/g,'-')):DATA[k][0];
+const warOf=k=>KEYS.indexOf(k)<7?1:2;
+function records(k){
+ let [name,c,main,crew,layout,h,e]=DATA[k],plane=isPlane(k),engines=['b29','b17'].includes(k)?4:1;
+ return [[plane?T('Fesztáv','Wingspan'):T('Tömeg','Mass'),main,plane?'m':'t'],[T('Személyzet','Crew'),crew,T('fő','')],plane?[T('Motorok','Engines'),engines,'']:[T('Forgótorony','Rotating turret'),layout,''],plane?[T('Szárnyszintek','Wing levels'),layout,'']:null].filter(Boolean)
+}
+
+const both=[0,1],cv=both.map(i=>$('cv'+i)),args=new URLSearchParams(location.search);
+let war=args.get('war')==='2'?2:1,plane=args.get('type')==='planes',sync=true,same=true,solo=-1,highlight=0,mode=0;
+let models=[],ids=[],states=[],qindex=0,answer=-1;
+const selected={};
+const modes=['a3d','aside','afront','aplan'];
+icons.scale='M2 5h20v14H2zM6 5v8m4-8v4m4-4v8m4-8v4';
+icons.sync='M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2';
+icons.swap='M3 8h17l-5-5M21 16H4l5 5';
+function set(id,txt){$(id).textContent=txt}
+function label(id,str){let el=$(id);el.title=str;el.setAttribute('aria-label',str)}
+function button(id,glyph,name,show=false){
+ $(id).innerHTML=icon(glyph)+(show?'<span>'+name+'</span>':'');label(id,name)
+}
+function on(id,value){$(id).setAttribute('aria-pressed',String(value))}
+function ww(n){return n===1?T('I. világháború','First World War'):T('II. világháború','Second World War')}
+function available(){return KEYS.filter(k=>isPlane(k)===plane&&warOf(k)<=war)}
+function examples(){return plane?(war===1?[['fokker','spad'],['fokker','se5'],['spad','se5']]:[['bf','spit'],['b17','b29'],['fokker','b29'],['p51','zero']]):(war===1?[['mk1','ft'],['mk1','mk4'],['ft','a7']]:[['toldi','tiger'],['t34','tiger'],['ft','m4'],['mk4','b1']])}
+const short=k=>({fokker:'Dr.I',spad:'SPAD XIII',se5:'S.E.5a',bf:'Bf 109',spit:'Spitfire',b17:'B–17',b29:'B–29',il:'Il–2',zero:'Zero',p51:'Mustang',toldi:'Toldi',stuka:'Stuka',ft:'FT',m4:'Sherman'})[k]||getName(k);
+function writeQuery(){
+ try{
+ let u=new URL(location.href);
+ for(let [k,v] of Object.entries({war,type:plane?'planes':'tanks',lang:language,a:ids[0],b:ids[1]}))u.searchParams.set(k,v);
+ history.replaceState(null,'',u.href)
+ }catch(e){}
+}
+function choose(next){
+ if(!next){
+ let saved=selected[war+':'+plane];
+ next=saved||examples()[0]
+ }
+ ids=next.slice();selected[war+':'+plane]=ids.slice();
+ qindex=0;answer=-1;highlight=0;solo=-1;
+ for(let i of both){
+ if(!models[i]||models[i].key!==ids[i]){
+ const result=makeModel(cv[i],ids[i]);result.key=ids[i];models[i]=result
+ }}
+ textUI();view(0)
+}
+function selectSide(i,k){
+ const pair=ids.slice();
+ if(pair[1-i]===k)pair[1-i]=ids[i];
+ pair[i]=k;choose(pair)
+}
+function selects(i){
+ $('pick'+i).innerHTML=(war===1?[1]:[2,1]).map(n=>'<optgroup label="'+ww(n)+'">'+available().filter(k=>warOf(k)===n).map(k=>'<option value="'+k+'" '+(ids[i]===k?'selected':'')+'>'+(k==='se5'?'S.E.5a · Royal Aircraft Factory':getName(k))+'</option>').join('')+'</optgroup>').join('');
+ label('pick'+i,(i?'B':'A')+' · '+T('Válassz típust!','Choose a type'));
+}
+function updateButtons(){
+ on('same',same);on('sync',sync);
+ for(let i=0;i<4;i++)on(modes[i],mode===i);
+ for(let i=0;i<3;i++)on('h'+i,highlight===i);
+ document.body.classList.toggle('solo',solo!==-1);
+ for(let i of both){
+ $('card'+i).hidden=solo!==-1&&solo!==i;
+ button('big'+i,solo===i?'reduce':'expand',solo===i?T('Vissza a pároshoz','Back to both models'):T('Nagy nézet','Large view'));
+ }
+ $('same').disabled=$('sync').disabled=$('swap').disabled=solo!==-1;
+}
+function textUI(){
+ document.documentElement.lang=language;writeQuery();
+ try{localStorage.setItem('tar-lang',language)}catch(e){}
+ const site=(location.protocol==='file:'?'https://athoshu.github.io/tankonyv/':'./')+'?lang='+language;
+ const title=plane?T('Repülőgépek','Aircraft'):T('Harckocsik','Tanks');
+ document.title=title+' · '+ww(war)+' · '+T('Haditechnológia','Military technology')+' v1';
+ $('brandName').innerHTML=T('Időutazó','Time Traveller')+'<i>.</i>';
+ set('sub',T('Haditechnológia','Military technology'));
+ $('book').href=site;button('book','book',T('Tankönyv','Textbook'),true);
+ $('lang').innerHTML=flag()+'<span>'+T('EN','HU')+'</span>';label('lang',T('English','Magyar'));
+ button('help','help',T('Használat és források','Controls and sources'));
+ set('topic','← '+ww(war)+' · '+T(war===1?'17. lecke':'39. lecke',war===1?'Lesson 17':'Lesson 39'));
+ $('topic').href=site+'#tema/'+(war===1?'elso-vilaghaboru':'masodik-vilaghaboru');
+ set('heading',title);
+ set('tanks',T('Harckocsik','Tanks'));set('planes',T('Repülőgépek','Aircraft'));
+ for(let w of [1,2]){set('w'+w,ww(w));on('w'+w,war===w)}
+ on('tanks',!plane);on('planes',plane);
+ $('presets').innerHTML='<div class="cap">'+T('Javasolt párok','Suggested pairs')+'</div>';
+ for(let pair of examples()){
+ let b=document.createElement('button');b.textContent=pair.map(short).join(' · ');
+ b.setAttribute('aria-pressed',pair.every(k=>ids.includes(k)));b.onclick=()=>choose(pair);$('presets').append(b)
+ }
+ $('prop').hidden=!plane;
+ $('prop').href='./Legcsavar'+(location.protocol==='file:'?'_v1':'')+'.html?lang='+language;
+ button('prop','rotate',T('Lövés a légcsavar mögül','Firing through a propeller'),true);
+ set('a3d',T('Térben','3D view'));set('aside',T('Oldalról','Side'));set('afront',T('Szemből','Front'));set('aplan',T('Felülről','Top'));
+ button('same','scale',T('Azonos lépték','Same scale'),true);
+ button('sync','sync',T('Együtt forgatás','Rotate together'),true);
+ button('swap','swap',T('A két típus felcserélése','Swap the two types'));
+ for(let i of both){
+  let k=ids[i],d=DATA[k];selects(i);
+  set('country'+i,T(...country[d[1]])+' · '+ww(warOf(k)));
+  set('kind'+i,T(d[5],d[6]));
+  set('name'+i,getName(k));set('desc'+i,T(d[7],d[8]));
+  label('cv'+i,getName(k)+'. '+T('A nyilakkal forgathatod, a + és − billentyűvel nagyíthatsz vagy kicsinyíthetsz.','Use the arrows to rotate, plus and minus to zoom.'));
+  button('plus'+i,'plus',T('Nagyítás','Zoom in'));
+  button('minus'+i,'minus',T('Kicsinyítés','Zoom out'));
+ }
+ $('hint').innerHTML=icon('move')+T('Húzd a forgatáshoz. A görgővel vagy két ujjal nagyíthatsz.','Drag to rotate. Scroll or pinch to zoom.')+'<button id="reset">'+T('Alaphelyzet','Reset view')+'</button>';
+ $('reset').onclick=()=>view(0);
+ set('h0',T('Teljes modell','Whole model'));
+ set('h1',plane?T('Szárnyak','Wings'):T('Futómű','Running gear'));
+ set('h2',plane?T('Légcsavarok','Propellers'):T('Felépítmény','Superstructure'));
+ set('numbers',T('Adatok egymás mellett','Data comparison'));
+ set('summary',T('Útmutató, a makettek korlátai és források','Controls, limitations and sources'));
+ set('controls',T('Az A és a B legördülő listában külön választhatsz. Az első világháborús leckében csak az akkori típusokat látod. A másodikban mindkét háborúból választhatsz. A méretsáv a rajzolt modellen mért távolságot mutatja. Közös léptékben a nagyítás is együtt változik. A kétirányú nyíllal felcserélheted a két modell helyét.','Choose independently from the A and B menus. The first lesson includes First World War types only. The second includes both wars. The scale bar measures distance on the model. At the same scale, the two views zoom together. The arrow button swaps sides.'));
+ $('controls').textContent+=' '+T('Tartsd nyomva a Shift billentyűt húzás közben az eltoláshoz. A nyílbillentyűkkel forgathatsz, a + és − billentyűvel nagyíthatsz, a 0 visszaállítja a nézetet.','Hold Shift while dragging to pan. Arrow keys rotate, + and − zoom and 0 resets the view.');
+ set('method',T('A forgatható makettek mai, szemléltető rekonstrukciók. A fő arányok közelítőek, a részletek, a jelzések és a színek egyszerűsítettek. A táblázat egy-egy változat jellemző, kerekített adatait közli. A személyzet létszáma, a tömeg és a méret a felszereléstől, a feladattól és a változattól függhetett. A források más kivitelű példányokat és másolatokat is bemutathatnak.','These modern teaching models approximate the main proportions and simplify details, markings and colours. The comparison uses rounded figures for representative variants. Crew, mass and dimensions could vary with role, equipment and version. Museum pages may show other variants or replicas.'));
+ $('links').innerHTML=ids.map(k=>'<div>'+[refs[KEYS.indexOf(k)],extra[k]].filter(Boolean).map(url=>'<a href="'+url+'" rel="noopener noreferrer" target="_blank">'+getName(k)+' · '+new URL(url).hostname.replace(/^www\./,'')+' ↗</a>').join('')+'</div>').join('');
+ updateButtons();stats();quiz()
+}
+const num=n=>n.toLocaleString(T('hu-HU','en-US'),{maximumFractionDigits:2});
+function value(row){return num(row[1])+(row[2]?' '+row[2]:'')}
+function stats(){
+ const [a,b]=ids.map(records);
+ const bar=(row,top)=>'<div class="bar"><strong>'+value(row)+'</strong><div class="line"><span style="width:'+(100*row[1]/Math.max(1,top))+'%"></span></div></div>';
+ $('measurements').innerHTML='<div class="metric"><div class="codeName"><b class="badge">A</b>'+getName(ids[0])+'</div><div class="codeName">'+getName(ids[1])+'<b class="badge">B</b></div></div>'+a.map((row,i)=>{
+  let top=Math.max(row[1],b[i][1]);return '<div class="metric">'+bar(row,top)+'<span class="unit">'+row[0]+'</span>'+bar(b[i],top)+'</div>'
+ }).join('');
+ let d=Math.abs(a[0][1]-b[0][1]),q=Math.max(a[0][1],b[0][1])/Math.min(a[0][1],b[0][1]);
+ let label=plane?T('A fesztáv különbsége','Difference in wingspan'):T('A tömegkülönbség','Difference in mass');
+ let size=num(d)+' '+a[0][2],ratio=num(q);
+ set('compare',T(label+' '+size+'. '+(q===1?'A két adat azonos.':'A nagyobb és a kisebb érték aránya körülbelül '+ratio+' az 1-hez.'),label+' · '+size+'. '+(q===1?'The values are equal.':'The larger value is about '+ratio+' times the smaller one.')))
+}
+function quiz(){
+ let [a,b]=ids.map(records),n=a.length;
+ let qs=plane?[
+ T('Melyik gépnek nagyobb a fesztávja?','Which aircraft has a wider wingspan?'),
+ T('Melyiken utazott több ember a bemutatott változatokban?','Which of these versions had a larger crew?'),
+ T('Melyiknek volt több motorja?','Which had more engines?'),
+ T('Melyiken látsz több szárnyszintet?','Which has more levels of wings?')]:[
+ T('Melyik a nehezebb a megadott adatok szerint?','Which is heavier according to the figures?'),
+ T('Melyikhez kellett nagyobb személyzet?','Which had a larger crew?'),
+ T('Melyiken látsz több forgótornyot?','Which has more rotating turrets?')];
+ let own=a[qindex][1],other=b[qindex][1],correct=own===other?2:own>other?0:1;
+ $('quizTitle').innerHTML=icon('quiz')+' '+T('Próbáld ki','Test yourself')+' · '+(qindex+1)+' / '+n;
+ set('question',qs[qindex]);
+ $('answers').innerHTML=[...ids.map(getName),T('Azonos','The same')].map((s,i)=>'<button aria-pressed="'+(answer===i)+'" class="choice '+(answer===-1?'':i===correct?'correct':i===answer?'wrong':'')+'"><span>'+String.fromCharCode(i+65)+'</span>'+s+'</button>').join('');
+ Array.from($('answers').children).forEach((b,j)=>b.onclick=()=>{answer=j;quiz()});
+ set('feedback',answer<0?'':(answer===correct?T('Helyes! ','Correct! '):T('A helyes válasz ','The answer is ')+String.fromCharCode(65+correct)+'. ')+a[qindex][0]+' · A – '+value(a[qindex])+', B – '+value(b[qindex])+'.');
+ $('next').hidden=answer<0;set('next',qindex+1===n?T('Újrakezdés','Start again'):T('Következő kérdés','Next question'));
+ $('next').onclick=()=>{qindex=(qindex+1)%n;answer=-1;quiz()}
+}
+let frame=0,timer=0;
+function draw(fast=false){
+ cancelAnimationFrame(frame);clearTimeout(timer);
+ frame=requestAnimationFrame(()=>{
+ let visible=solo===-1?both:[solo];
+ let records=visible.map(i=>{
+ let {a,b,z,tx,ty}=states[i],m=models[i],w=cv[i].clientWidth,h=cv[i].clientHeight;
+ let [wide,tall,x,y,z0]=m.bounds(a,b);
+ let s=Math.min((w-16)/(wide*1.1),(h-(w<330?70:42))/(tall*1.09));
+ return {i,a,b,z,tx,ty,m,w,h,x,y,z0,s}
+ });
+ let shared=same?Math.min(...records.map(r=>r.s)):0;
+ for(let {i,a,b,z,tx,ty,m,w,h,x,y,z0,s} of records){
+ let k=(shared||s)*z;if(!w||!h||k<=0)continue;
+ let [U,V]=m.axes(a,b),origin=[x,y,z0].map((v,j)=>v-(U[j]*tx*w+V[j]*(ty*h-6))/k);
+ m.paint([a,b,...origin,h/k,w/k],fast,highlight);
+ const unit=m.unit();let step=[.025,.05,.1,.2,.5,1,2,5,10,20,50,100].filter(n=>n*unit<Math.min(96,w*.31)).pop()||.025;
+ $('scale'+i).style.width=Math.round(step*unit)+'px';
+ set('scale'+i,step<1?num(step*100)+' cm':num(step)+' m')
+ }
+ if(fast)timer=setTimeout(()=>draw(false),175)
+ })
+}
+function view(code){
+ mode=code;updateButtons();
+ let [a,b]=[[plane?-.81:-.56,plane?.483:.347],[0,0],[-PI/2,0],[0,PI/2]][mode];
+ states=both.map(i=>({a,b,z:1,tx:0,ty:0}));draw()
+}
+function rotate(i,dx,dy){
+ mode=-1;for(let k of modes)on(k,false);
+ for(let n of sync?both:[i]){
+ let v=states[n];v.a-=dx*.009;v.b=clamp(v.b+dy*.01,plane?-PI*.47:-.12,PI*.5)
+ }
+ draw(true)
+}
+function zoom(i,d){
+ for(let n of same?both:[i])states[n].z=clamp(states[n].z*d,.44,5);
+ draw(true)
+}
+function pan(i,dx,dy){
+ let v=states[i];v.tx=clamp(v.tx+dx/cv[i].clientWidth,-1,1);v.ty=clamp(v.ty+dy/cv[i].clientHeight,-1,1);draw(true)
+}
+function bind(i){
+ let el=cv[i],moves=new Map();
+ el.onpointerdown=e=>{if(e.button!==0)return;el.setPointerCapture(e.pointerId);moves.set(e.pointerId,[e.clientX,e.clientY])};
+ el.onpointermove=e=>{
+ const before=moves.get(e.pointerId);if(!before)return;
+ let dx=e.clientX-before[0],dy=e.clientY-before[1];
+ if(moves.size>1){
+ const [,p]=[...moves].find(([id])=>id!==e.pointerId);
+ zoom(i,Math.hypot(p[0]-e.clientX,p[1]-e.clientY)/Math.max(1,Math.hypot(p[0]-before[0],p[1]-before[1])));
+ pan(i,dx/2,dy/2)
+ }else if(e.shiftKey)pan(i,dx,dy);else rotate(i,dx,dy);
+ moves.set(e.pointerId,[e.clientX,e.clientY])
+ };
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>moves.delete(e.pointerId);
+ el.addEventListener('wheel',e=>{e.preventDefault();zoom(i,Math.exp(clamp(-e.deltaY*.0019,-.3,.3)))},{passive:false});
+ el.onkeydown=e=>{
+ let action={ArrowLeft:()=>rotate(i,-15,0),ArrowRight:()=>rotate(i,15,0),ArrowUp:()=>rotate(i,0,12),ArrowDown:()=>rotate(i,0,-12),'+':()=>zoom(i,1.25),'=':()=>zoom(i,1.25),'-':()=>zoom(i,.8),'0':()=>view(0)}[e.key];
+ if(action){e.preventDefault();action()}
+ };
+ $('pick'+i).onchange=e=>selectSide(i,e.target.value);
+ $('minus'+i).onclick=()=>zoom(i,.8);$('plus'+i).onclick=()=>zoom(i,1.25);
+ $('big'+i).onclick=()=>{solo=solo===i?-1:i;updateButtons();draw()}
+}
+for(let i of both)bind(i);
+for(let w of [1,2])$('w'+w).onclick=()=>{if(w!==war){war=w;choose()}};
+for(let p of [true,false])$(p?'planes':'tanks').onclick=()=>{if(p!==plane){plane=p;choose()}};
+for(let [n,key] of modes.entries())$(key).onclick=()=>view(n);
+for(let j of [0,1,2])$('h'+j).onclick=()=>{highlight=j;updateButtons();draw()};
+$('swap').onclick=()=>choose(ids.slice().reverse());
+$('same').onclick=()=>{same=!same;for(let state of states){state.tx=state.ty=0;state.z=1}updateButtons();draw()};
+$('sync').onclick=()=>{sync=!sync;if(sync){states[1].a=states[0].a;states[1].b=states[0].b}updateButtons();draw()};
+$('lang').onclick=()=>{language=T('en','hu');textUI();draw()};
+$('help').onclick=()=>{$('sources').open=true;$('sources').scrollIntoView();$('summary').focus()};
+window.addEventListener('resize',()=>draw(true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&solo>=0)$('big'+solo).click()});
+const initial=['a','b'].map(n=>args.get(n));
+choose(initial[0]!==initial[1]&&initial.every(k=>available().includes(k))?initial:undefined);
+
+</script></body></html>

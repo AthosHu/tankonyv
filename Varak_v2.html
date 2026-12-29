@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Végvárak · Tankönyv v2</title>
+<style>
+:root{--ink:#163e3c;--green:#21675f;--gold:#ab7630;--soft:#667671;--line:#dfded0;--white:#fffdf6;--serif:Georgia,'Times New Roman',serif;color:var(--ink);font:16px Arial,Helvetica,sans-serif;background:#f7f4e9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 10%,#fffdf7,transparent 90%);min-height:100vh}
+button,a,select{color:inherit;font:inherit;touch-action:manipulation;cursor:pointer}
+a{color:var(--green)}button{border:0;background:none;padding:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #c18629;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:normal;text-wrap:balance}
+.wrap{width:min(94%,1500px);margin:auto}
+header{background:#fffcf5f7;box-shadow:0 1px 0 #20382f19;position:sticky;top:0;z-index:11}
+header .wrap,.tools,.brand,.btn,.book,.lang,.box,.pager,.title,.meta,.mid,.foot,.views,.row,.introLink,.tag{display:flex;align-items:center}
+header .wrap{height:70px;justify-content:space-between}
+.brand{gap:12px}
+.brand>span:first-child{width:40px;height:44px;background:var(--ink);border-radius:13px 13px 6px 13px;transform:rotate(-4deg);display:grid;place-items:center}
+.brand svg{height:36px;width:36px;stroke:#f5d47c;stroke-width:2}
+.brand b{font:bold 28px/1 var(--serif);letter-spacing:-.9px}
+.brand b i{font-style:normal;color:var(--gold)}
+.brand small,.cap,.kicker{display:block;font:700 11px/1.35 Arial,sans-serif;letter-spacing:1.65px;text-transform:uppercase}
+.brand small{font-size:9px;margin-top:3px}
+.ver{padding:3px 6px;border:1px solid #dadccf;color:#5a706b;border-radius:6px;align-self:flex-start;font:bold 11px/1 Arial;margin-top:3px}
+.tools{gap:9px}
+.btn,.book,.lang,.box,.views{min-height:39px;background:#fffdf6eb;border:1px solid #d5dacd;justify-content:center;gap:8px;border-radius:10px;font-size:14px;font-weight:600;transition:background .15s,box-shadow .15s}
+.btn,.book,.lang{padding:8px 13px;text-decoration:none;color:var(--ink)}
+.lang svg{width:22px;height:15px;stroke:none;border-radius:2px;box-shadow:0 0 0 1px #0001}
+.box{width:40px}
+.btn:hover,.book:hover,.lang:hover,.box:hover,#switcher button:hover,#pages button:hover,.choice:hover{background:#e8efe7}
+.brand>*+*,.tools>*+*,.btn svg+span,.lang svg+span,.book svg+span{margin-left:8px}
+.brand,.tools,.btn,.book,.lang{gap:0}
+main.wrap{padding:27px 0 55px}
+.intro,.rail,.caption,.pager,#switcher,#pages,.qhead{display:flex;align-items:center;justify-content:space-between}
+.intro{margin:0 0 22px}
+.cap{color:#8f5e25;letter-spacing:1.55px}
+h1{font-size:clamp(34px,3.7vw,55px);line-height:1.1;letter-spacing:-1.3px;margin-top:5px}
+h2{font-size:clamp(26px,2.1vw,36px);line-height:1.12;letter-spacing:-.6px;margin:9px 0 14px}
+#switcher{border:1px solid #d5dacd;padding:4px;background:#fffcf5;border-radius:13px}
+#switcher button,#pages button{font-weight:bold;font-size:14px;border-radius:9px;padding:12px 19px}
+#switcher button[aria-pressed=true],#pages button[aria-pressed=true],#plan[aria-pressed=true],#next{background:var(--ink);color:#fffdf6}
+#next:hover,#switcher button[aria-pressed=true]:hover,#pages button[aria-pressed=true]:hover{background:var(--green)}
+.layout{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(330px,1fr);align-items:start;gap:21px}
+.reader,aside{border-radius:20px;box-shadow:0 9px 36px #52491d0a;border:1px solid var(--line);background:var(--white);overflow:hidden}
+.rail{padding:13px 15px}
+#pages button{border:1px solid var(--line);padding:10px 12px;min-width:40px;height:40px}
+#pages button+button{margin-left:6px}
+.scene{height:clamp(396px,56vh,720px);position:relative;background:linear-gradient(90deg,#a78f510f 1px,transparent 1px) center/30px 30px,linear-gradient(0deg,#a78f510f 1px,transparent 1px) center/30px 30px,radial-gradient(ellipse,#fffcf0,#f6eed9);overflow:hidden;isolation:isolate;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#cv{position:absolute;width:100%;height:100%;left:0;top:0;touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+#cv:focus-visible{outline-offset:-3px}
+.compass{position:absolute;left:15px;top:16px;text-align:center;font:bold 11px Georgia;color:#665d45;pointer-events:none}
+.compass svg{width:37px;height:37px;stroke-width:.7}
+.zoomer{position:absolute;right:13px;top:13px}
+.zoomer button{margin-bottom:5px}
+.zoomer button,#markersToggle{box-shadow:0 2px 6px #43380c0b}
+#markersToggle{position:absolute;bottom:14px;left:14px;width:40px}
+.pin{position:absolute;transform:translate(-50%,-100%);box-shadow:0 3px 8px #2b150d44;border:2px solid white;color:white;width:33px;height:33px;border-radius:50%;background:#a03e25;font:bold 16px Georgia;transition:background .1s}
+.pin:after{display:block;position:absolute;left:9px;bottom:-6px;content:"";border-top:6px solid white;border-left:5px solid transparent;border-right:5px solid transparent}
+.pin:hover,.pin:focus-visible{background:var(--green);z-index:2}
+.caption{font-size:13px;padding:15px 19px;color:#516661}
+#hint svg{margin-right:5px;width:17px}
+#simplified{font-style:italic}
+aside{padding:clamp(19px,2vw,30px)}
+#article p,details p,#instructions{line-height:1.55;font-size:16px;color:#263f3e}
+.task{background:#f3f0e2;border-radius:11px;padding:15px;font-size:15px;line-height:1.42;margin:18px 0}
+.task .cap{margin-bottom:6px}
+.pager{margin:15px 0 20px}
+#next{padding:10px 15px;max-width:84%;font-size:14px}
+#next svg{margin-left:8px}
+#quiz{border-top:1px solid var(--line);padding-top:17px}
+#quiz .cap{color:var(--green)}
+.qhead{font-size:13px;color:#68776c}
+.qhead svg{margin-right:7px}
+#quiz p{font-weight:bold;font-size:15px;line-height:1.4;margin:8px 0 12px}
+.choice{background:#fffef9;border-radius:9px;border:1px solid var(--line);padding:10px 12px;font-size:14px;display:block;text-align:left;width:100%;margin-top:5px}
+.choice span{margin-right:13px;color:#927031;font-weight:bold}
+.choice.correct{color:#1d523b;border-color:#50947c;background:#e4f2e7}
+.choice.wrong{color:#802606;border-color:#bc856d;background:#fcf1e7}
+#feedback{font-size:14px;line-height:1.45;margin-top:8px}
+#advance{margin-top:10px;padding:6px 11px;min-height:33px}
+details{border-block:1px solid var(--line);margin-top:20px;padding:15px 6px 16px;scroll-margin-top:85px}
+summary{font-size:15px;font-weight:bold;cursor:pointer}
+#instructions,details p{max-width:80ch;font-size:15px;margin-top:12px}
+#links a{margin:12px 20px 2px 0;display:inline-block;font-size:14px}
+footer{position:fixed;bottom:0;right:0;font:10px Georgia;color:#5d645e;background:#fffcf4da;z-index:12;padding:5px 9px;border-top-left-radius:9px;pointer-events:none}
+@media(min-width:950px){.reader{position:sticky;top:85px}}
+@media(max-width:949px){.layout{grid-template-columns:1fr;gap:14px}.scene{height:clamp(325px,54vw,518px)}#switcher button{padding:11px 12px}.intro{flex-wrap:wrap}}
+@media(max-width:700px){header .wrap{height:57px}.brand b{font-size:23px}.brand>span:first-child,.book span{display:none}.brand>div{margin-left:0}.tools>*+*{margin-left:4px}.box,.btn,.book,.lang{padding:7px;min-height:36px;font-size:13px}.box{width:36px}.wrap{width:95%}main.wrap{padding-top:13px}.intro{margin-bottom:11px;flex-direction:column;align-items:stretch}.intro>div{margin:3px 5px 11px}.cap{font-size:10px;letter-spacing:1.3px}h1{font-size:31px}#switcher button{flex:1 0 auto;padding:10px 4px;font-size:13px}.reader,aside{border-radius:14px}.rail{padding:9px}.scene{height:clamp(260px,72vw,375px)}#pages button{padding:5px;min-width:32px;height:36px;font-size:13px}#pages button+button{margin-left:3px}#plan svg{display:none}#plan span{margin:0}.compass{top:7px;left:7px}.compass svg{width:27px;height:27px}.zoomer{top:5px;right:5px}.zoomer .box,#markersToggle{width:32px;height:32px;min-height:32px;padding:5px}#markersToggle{bottom:6px;left:6px}.caption{font-size:11px;padding:9px}.pin{font-size:14px;width:29px;height:29px}.pin:after{left:7px}.caption svg{display:none}aside{padding:17px}#article p{font-size:15px}h2{font-size:26px;margin:7px 0}}
+@media(max-width:370px){#pages button{min-width:28px;padding:4px;font-size:12px}.rail{padding:6px}#plan{font-size:12px}.brand small{letter-spacing:.5px;font-size:8px}.brand b{font-size:20px}.lang svg{display:none}.lang span{margin-left:0!important}.caption{font-size:10px}footer{font-size:9px}}
+
+@media(max-width:700px){.brand b{font-size:20px}.book span,.lang svg{display:inline}.book svg{display:none}.book svg+span{margin:0}.lang span{margin-left:5px!important}.lang svg{width:17px}.brand>*+*{margin-left:4px}.ver{font-size:10px;padding:3px 4px}}
+@media(max-width:407px){.brand b{font-size:17px}.brand small{letter-spacing:.5px;font-size:8px}.lang,.book{padding-inline:6px;font-size:12px}.ver{margin-top:0}}
+@media(max-width:352px){.brand b{font-size:16px;display:block;max-width:76px;line-height:.95}.brand small{display:none}.tools>*+*{margin-left:3px}}
+
+#rivers span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;color:#154845;font:bold italic clamp(12px,1.3vw,20px) Georgia;letter-spacing:1px;background:#d8f6ecd9;border-radius:8px;padding:2px 6px}
+#viewModes,#fieldTabs,#fieldButtons{display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+#viewModes{margin:-5px auto 18px}
+#viewModes button,#fieldTabs button{border:1px solid #d5dacd;font-size:15px;line-height:1.28;font-weight:600;background:#fffcf5;padding:10px 16px}
+#viewModes button:first-child,#fieldTabs button:first-child{border-radius:11px 0 0 11px}
+#viewModes button:last-child,#fieldTabs button:last-child{border-radius:0 11px 11px 0}
+#viewModes button[aria-pressed=true],#fieldTabs button[aria-pressed=true]{background:var(--ink);color:#fffdf6}
+#viewModes button[aria-pressed=false]:hover,#fieldTabs button[aria-pressed=false]:hover{background:#e8efe7}
+#viewModes #gunViews[aria-pressed=false]{background:#f9e9c5;border-color:#c69147;color:#83411c}
+#fieldTabs,#fieldButtons{padding:10px}
+#fieldPic{background:radial-gradient(ellipse,#fffef7,#f5f0e2);border-block:1px solid var(--line);display:flex;justify-content:center}
+#fieldPic svg{display:block;width:100%;height:auto;max-height:min(55vh,640px);stroke:none;fill:none;stroke-width:1}
+#fieldPic text{stroke:none;font-family:Georgia,serif;font-weight:bold;text-anchor:middle}
+#fieldAction{background:#17584f;color:white;margin-right:8px}
+#fieldAction:hover{background:#21675f}
+#fieldReply{font-size:15px;padding:2px 18px 15px;line-height:1.38;color:#2c4945}
+@media(min-width:950px) and (max-width:1180px){#switcher button{padding:11px 12px}.intro h1{font-size:35px}}
+@media(max-width:949px){#switcher{margin-top:7px}.intro{align-items:flex-start}}
+@media(max-width:700px){#switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin:1px 0}#switcher button{padding:8px 2px}#viewModes{margin:0 auto 10px}#viewModes button,#fieldTabs button{font-size:13px;padding:9px 5px}#fieldTabs{padding:7px}#fieldPic svg{max-height:none}#fieldButtons{display:grid;grid-template-columns:1fr 1fr;padding:9px 7px}#fieldButtons button{font-size:13px;height:100%}#fieldReply{font-size:14px;padding:2px 11px 12px}#rivers span{font-size:11px;letter-spacing:0;padding:2px 3px}#fieldPic text{font-size:24px}#fieldTabs button{flex:1 0 50%;max-width:50%;min-height:53px;padding:5px}}
+@media(max-width:350px){.rail{flex-wrap:wrap}#pages button+button{margin-left:2px}#plan{padding-inline:3px}#viewModes button{font-size:12px;padding:9px 4px}#fieldButtons button{font-size:12px}}
+
+
+
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><div class="brand"><span><svg viewBox="0 0 40 40"><path d="M5 8v24h30V8h-4v5h-4V8h-4v9h-6V8h-4v5H9V8zm11 24v-6a4 4 0 0 1 8 0v6"/></svg></span>
+<div><b id="brandName">Időutazó<i>.</i></b><small id="sub">Végvárak</small></div><span class="ver">v2</span></div>
+<nav class="tools"><a class="book" target="_top" id="book" href="https://athoshu.github.io/tankonyv/?lang=hu"></a><button class="lang" id="lang"></button><button class="box" id="help"></button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><div class="cap" id="period"></div><h1 id="heading"></h1></div><nav id="switcher"></nav></div>
+<div id="viewModes" hidden><button id="models3"></button><button id="gunViews"></button></div>
+<section class="layout">
+<div class="reader">
+<div id="world3"><div class="rail"><nav id="pages"></nav><button class="btn" id="plan"></button></div>
+<div class="scene" id="scene">
+<canvas id="cv" tabindex="0"></canvas>
+<div id="rivers" hidden><span></span><span></span></div><div id="markers"></div>
+<div class="compass" aria-hidden="true"><div id="north"></div><svg viewBox="-20 -20 40 40"><circle r="17"/><path d="M0 -20v40M-20 0h40"/><path id="needle" d="M0 -17 5 10 0 5 -5 10Z" fill="currentColor"/></svg></div>
+<div class="zoomer"><button id="plus" class="box"></button><button id="minus" class="box"></button><button id="reset" class="box"></button></div>
+<button class="btn" id="markersToggle"></button>
+</div>
+<div class="caption"><span id="hint"></span><span id="simplified"></span></div>
+</div>
+<div id="fieldDiagram" hidden><nav id="fieldTabs"></nav><div id="fieldPic"></div>
+<div id="fieldButtons"><button id="fieldAction" class="btn"></button><button id="fieldLines" class="btn"></button></div>
+<p id="fieldReply" aria-live="polite"></p></div>
+</div>
+<aside>
+<div id="article" aria-live="polite"></div>
+<div class="pager"><button class="box" id="prev"></button><button class="btn" id="next"></button></div>
+<section id="quiz"></section>
+</aside>
+</section>
+<details id="sources"><summary id="summary"></summary><div id="instructions"></div><p id="method"></p><div id="links"></div></details>
+</main><footer>Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.</footer>
+
+<script>
+"use strict";
+// Coordinates are in approximate metres. The west façade faces +Z.
+const PI=Math.PI,TAU=PI*2, sin=Math.sin,cos=Math.cos,clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+const stone=0xe6d4b8,face=0xf3e3c9,light=0xffefd2,cream=0xefe0c5,trim=0xc6b397,shade=0x988369,shadow=0x635951,dark=0x353544,
+ slate=0x587189,cap=0x849ca9,metal=0x40576b,edge=0xa9bbc0,wood=0x644337,gold=0xd9a044,copper=0x509084;
+function makeModel(canvas,key){
+const isJak=false;
+let data=new Float32Array(12*135000),pointer=0,origin=[0,0,0],ca=1,sa=0,tier=0,part=0;
+function at(x,y,z,angle,fn){
+ const o=origin,u=ca,v=sa;
+ origin=world(x,y,z);ca=cos(angle)*u-sin(angle)*v;sa=sin(angle)*u+cos(angle)*v; fn();origin=o;ca=u;sa=v;
+}
+function world(x,y,z){return [origin[0]+x*ca+z*sa,origin[1]+y,origin[2]-x*sa+z*ca]}
+function tri(a,b,c,k){
+ let d=data,i=pointer;
+ for(const p of [a,b,c]){d[i++]=origin[0]+p[0]*ca+p[2]*sa;d[i++]=origin[1]+p[1];d[i++]=origin[2]-p[0]*sa+p[2]*ca}
+ d[i++]=k;d[i++]=tier;d[i++]=part;pointer=i;
+}
+function quad(a,b,c,d,k){tri(a,b,c,k);tri(a,c,d,k)}
+function fine(f){let o=tier;tier=1;f();tier=o}
+function detail(n,f){let o=part;part=n;f();part=o}
+function flat(x,y,z,w,h,k){quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],k)}
+function solid(a,b,k,base=true){
+ let n=a.length;
+ for(let i=0;i<n;i++){let j=(i+1)%n;quad(a[i],a[j],b[j],b[i],k)}
+ for(let i=2;i<n;i++){tri(b[0],b[i-1],b[i],k);if(base)tri(a[0],a[i-1],a[i],k)}
+}
+function box(x,y,z,w,h,d,k=stone,bevel=0){
+ const corners=(X,Y,Z)=>[[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
+ solid(corners(w/2,y,d/2),corners(w/2-bevel,y+h,d/2-bevel),k);
+}
+function cone(x,y,z,r,h,R,n=8,k=stone,ang=PI/n){
+ let a=[],b=[];
+ for(let i=0;i<n;i++){
+ let u=sin(TAU*i/n+ang),v=cos(TAU*i/n+ang);
+ a.push([x+r*u,y,z+r*v]);b.push([x+R*u,y+h,z+R*v]);}
+ solid(a,b,k,false)
+}
+function beam(a,b,w,k,depth=w){
+ let dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz);if(len<.0001)return;
+ dx/=len;dy/=len;dz/=len;let f=Math.hypot(dx,dy),u=f?-dy/f:1,v=f?dx/f:0;
+ let corners=(p)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[p[0]+(i*w*u-j*depth*v*dz)/2,p[1]+(i*w*v+j*depth*u*dz)/2,p[2]+j*depth*f/2]);
+ solid(corners(a),corners(b),k,false)
+}
+function stick(x,y,z,X,Y,w,k){let u=y-Y,v=X-x,a=.5*w/Math.hypot(u,v);u*=a;v*=a;quad([x+u,y+v,z],[X+u,Y+v,z],[X-u,Y-v,z],[x-u,y-v,z],k)}
+function arcPts(x,y,z,r,h,rise,n=7){
+ const t=[[x-r,y,z],[x-r,y+h,z]],c=(rise*rise-r*r)/(2*r),R=r+c,beta=Math.atan2(rise,c);
+ for(let i=1;i<=n;i++){let b=beta*i/n;t.push([x+c-R*cos(b),y+h+R*sin(b),z])}
+ for(let i=n-1;i>=0;i--){let b=beta*i/n;t.push([x-c+R*cos(b),y+h+R*sin(b),z])}
+ t.push([x+r,y,z]);return t
+}
+function arch(x,y,z,r,h,rise,k,n=7){
+ let t=arcPts(x,y,z,r,h,rise,n);for(let i=2;i<t.length;i++)tri(t[0],t[i-1],t[i],k)
+}
+function mould(x,y,z,r,h,rise,w,k,d=0,n=7) {
+ let a=arcPts(x,y,z,r,h,rise,n),b=arcPts(x,y,z+d,r+w,h,rise+w*1.14,n);
+ for(let i=1;i<b.length;i++)quad(a[i-1],a[i],b[i],b[i-1],k);
+}
+function disk(x,y,z,r,k,n=14){
+ for(let i=0;i<n;i++){let a=i*TAU/n,b=(i+1)*TAU/n;tri([x,y,z],[x+r*cos(a),y+r*sin(a),z],[x+r*cos(b),y+r*sin(b),z],k)}
+}
+
+// Custom, non-metric terrain and buildings for historical study.
+const tile=0xb85534,plaster=0xf5dfb3,olive=0x94a365,clay=0xbe9160,plank=0x95623c,oak=0x775135,sea=0x6da6a2;
+let seed=3412;function rnd(){return (seed=seed*16807%2147483647)/2147483647}
+function ring(x,z,r,n=18){return Array.from({length:n},(_,i)=>[x+r*cos(i*TAU/n),z+r*sin(i*TAU/n)])}
+function edges(p,f,close=true){for(let j=0;j<p.length-(close?0:1);j++)f(p[j],p[(j+1)%p.length],j)}
+function wedge(p,y,h,k,s=1,c=k,o){
+ let [x,z]=o||[p.reduce((a,b)=>a+b[0],0)/p.length,p.reduce((a,b)=>a+b[1],0)/p.length];
+ let v=a=>[x+(a[0]-x)*s,y,z+(a[1]-z)*s],u=a=>[a[0],y+h,a[1]];
+ edges(p,(a,b)=>{quad(v(a),v(b),u(b),u(a),k);tri([x,y+h,z],u(a),u(b),c);tri([x,y,z],v(a),v(b),k)})
+}
+function along(a,b,fn){
+ let [x,z]=a,[X,Z]=b;at((x+X)/2,0,(z+Z)/2,-Math.atan2(Z-z,X-x),()=>fn(Math.hypot(X-x,Z-z)))
+}
+function path(a,b,w,y=.035,k=0xedd4a1){along(a,b,l=>box(0,y-.05,0,l,.06,w,k))}
+function flag(x,y,z,r=1){
+ cone(x,y,z,.095*r,5.1*r,.07*r,6,oak);cone(x,y+5*r,z,.21*r,.32*r,0,6,gold);
+ for(let i=0;i<5;i++){
+ let P=(u,a)=>[x+u*r*.74,y+r*(4.88-u*.15-1.6*a*(1-u*.17)),z+sin(u*1.35)*r*.4];
+ quad(P(i,0),P(i+1,0),P(i+1,1),P(i,1),0xbc2922);
+ quad(P(i,.39).map((q,j)=>j===2?q+.018:q),P(i+1,.39).map((q,j)=>j===2?q+.018:q),P(i+1,.59).map((q,j)=>j===2?q+.018:q),P(i,.59).map((q,j)=>j===2?q+.018:q),0xffcf63)
+ }
+}
+function tree(x,y,z,h){
+ if(y===-8&&Math.hypot(x+76,z+43)<16)return;
+ let k=[0x476c49,0x537248,0x77904e,0x829e65,0x476e54][Math.floor(rnd()*5)];
+ cone(x,y,z,h*.045,h*.43,h*.025,5,oak);
+ cone(x,y+.22*h,z,h*.13,h*.31,h*.29,7,k);cone(x,y+.52*h,z,h*.29,h*.31,h*.21,7,k);cone(x,y+.825*h,z,h*.21,h*.21,h*.013,7,k)
+}
+function house(x,z,w,d,a=0,h=3,k=tile,y=0,big=false){
+ at(x,y,z,a,()=>{
+ const height=d*(big?.46:.57),end=w*.5,edge=d*.5;
+ box(0,0,0,w,h,d,big?plaster:face);
+ box(0,0,0,w+.12,.27,d+.12,shade);
+ let e=end+.31,u=edge+.29,v=big?e-d*.24:e-.1;
+ for(let s of [-1,1]){
+ quad([-e,h,s*u],[e,h,s*u],[v,h+height,0],[-v,h+height,0],k);
+ tri([e*s,h,u],[e*s,h,-u],[v*s,h+height,0],big?k:plaster);
+ box(0,h-.23,s*edge,w+.3,.23,.26,wood);
+ let n=Math.max(2,Math.floor(w/(big?2.54:2.1)));
+ for(let j=0;j<n;j++){
+ let t=w*((j+.5)/n-.5),door=j===Math.floor(n/2);
+ flat(t,door?0:h*.36,s*(edge+.02),door?1.18:.63,door?1.97:.85,door?oak:dark);
+ if(big){
+ arch(t,h*.6,s*(edge+.04),.44,1,.42,dark,4);
+ mould(t,h*.6,s*(edge+.04),.44,1,.42,.12,trim,.04*s,4);
+ flat(t,h*.6,s*(edge+.1),.072,1.42,light);
+ }else if(j===0||j===n-1)box(t-.68,0,s*edge,.14,h,.13,oak)
+ }
+ fine(()=>{for(let j=1;j<5;j++)box(0,h+height*j*.2,s*u*(1-j*.2),2*(e+(v-e)*j*.2),.07,.08,0x683221)})
+ }
+ box(0,h+height-.06,0,2*v,.15,.23,k);
+ if(w>6)box(-w*.27,h+.51*height,.43,.68,height*.7,.64,plaster);
+ if(big){
+  box(0,2.4,edge+.88,w,.24,1.8,plaster);
+  let n=Math.floor(w/3.2);
+  for(let i=0;i<n;i++){let t=w*((i+.5)/n-.5);box(t,0,edge+1.47,.38,2.44,.38,cream);box(t,2.22,edge+1.47,.7,.25,.7,light)}
+  box(0,2.93,edge+1.61,w,.15,.14,wood)
+ }
+ })
+}
+function bridge(a,b,w,y){
+ along(a,b,l=>{
+ box(0,y-.39,0,l,.34,w,oak);let n=Math.floor(l/2.5);
+ for(let j=0;j<n;j++)box(l*((j+.5)/n-.5),y-.09,0,l/n-.033,.095,w,j%2?plank:0xac7744);
+ for(let s of [-1,1]){
+ box(0,y+.61,s*w*.42,l,.15,.17,plank);
+ for(let j=0;j<=n;j++)box(l*(j/n-.5),-5,w*.42*s,.24,5.8+y,.24,wood)
+ }
+ })
+}
+function gate(x,z,a,y=0,h=7){
+ at(x,y,z,a,()=>{
+ box(0,0,0,6.6,h,5.5,plaster);
+ for(let s of [-1,1]){
+ arch(0,.01,s*2.8,1.59,2.38,1.21,wood);
+ mould(0,.01,s*2.8,1.59,2.38,1.21,.31,trim,.24*s);
+ for(let j=-1;j<2;j++)flat(j*1.73,h-2,s*2.8,.56,.95,dark)
+ }
+ box(0,h-.3,0,7.5,.4,6.5,oak);box(0,h,0,7.7,3.8,6.7,tile,3.22);flag(0,h+3.7,0,1.03)
+ })
+}
+function wall(a,b,h=6,w=2,y=0,type=0){
+ along(a,b,l=>{
+ let pal=type===1,front=-w*.5;
+ box(0,y-.35,0,l+.49,h+.35,w,pal?clay:stone);
+ if(pal){
+  let n=Math.round(l/.98);
+  for(let j=0;j<n;j++){
+   let x=l*((j+.5)/n-.5);
+   box(x,y-.15,front,.32,h+.51,.37,j%3===0?oak:plank);
+   fine(()=>box(x,y+h-.24,front+.16,.32,1+rnd()*.41,.35,plank))
+  }
+  for(let q of [.22,.66,.92])box(0,y+h*q,front-.22,l,.21,.23,oak);
+  box(0,y+h-.32,0,l+.26,.33,w,0xb99864)
+ }else{
+ box(0,y+h-.42,0,l+.4,.47,w+.35,trim);
+ box(0,y+h-.23,front+.23,l+.35,.89,.73,face);
+ let n=Math.max(1,Math.floor(l/3.24));
+ for(let j=0;j<n;j++){
+  let t=l*((j+.5)/n-.5);
+  box(t,y+h+.6,front+.23,l/n*.74,.82,.77,stone);
+  box(t,y+h+1.42,front+.23,l/n*.74+.05,.12,.87,cream);
+  flat(t,y+h+.58,front-.169,.18,.62,dark)
+ }
+ box(0,y+h-.5,front-.18,l+.31,.23,.23,cream)
+ }
+ })
+}
+function ringwall(p,h=6,w=2,y=0,type=0){edges(p,(a,b)=>wall(a,b,h,w,y,type))}
+function platform(p,h=6,y=0,pal=false){
+ wedge(p,y-.4,h+.4,pal?clay:stone,1.1,pal?0xab9f69:0xd9b987);
+ edges(p,(a,b)=>wall(a,b,h,.81,y,pal?1:0))
+}
+function drum(x,z,r,h=8,y=0){
+ cone(x,y,z,r+.23,h,r,18,stone);cone(x,y+h-.43,z,r+.38,.42,r+.4,18,trim);
+ cone(x,y+h-.03,z,r+.44,.32,r+.35,18,face);
+ for(let j=0;j<13;j++)at(x,y+h+.27,z,j*TAU/13,()=>box(0,0,r-.1,r*.37,1.03,.86,face))
+}
+function well(x,z,y){
+ cone(x,y,z,1.57,.82,1.45,12,trim);cone(x,y+.79,z,1.17,.08,1.11,12,dark);
+ for(let s of [-1,1])box(x+s*1.34,y,z,.21,2.96,.21,plank);box(x,y+2.9,z,3.74,.22,.21,wood);
+ for(let s of [-1,1])quad([x-2,y+2.6,z+s*1.25],[x+2,y+2.6,z+s*1.25],[x+2,y+3.6,z],[x-2,y+3.6,z],tile)
+}
+function eger(){
+ const west=[[-82,10],[-65,-31],[-30,-21],[-11,-20],[4,-23],[5,-7],[12,-6],[13,4],[4,9],[-8,37],[-58,52],[-69,49],[-76,36],[-84,19]];
+ const east=[[23,-29],[55,-43],[74,-58],[95,-16],[70,2],[21,60],[7,49],[29,-1]];
+ const contour=[[-107,8],[-94,-27],[-82,-58],[-46,-48],[-2,-42],[46,-59],[81,-71],[101,-39],[111,-10],[78,18],[31,74],[-10,63],[-66,69],[-86,56]];
+ wedge(contour,-15,2.3,0x7d583d,1.005,olive);
+ wedge(contour,-12.7,4.7,0x967655,.999,0x99a670);
+ for(let p of [west,east]){
+ let c=p===west?[-38,10]:[45,-9];
+ wedge(p,-8,7.82,0xb59c6d,1.16,0x92a368,c);
+ wedge(p,-.26,.27,0xd1bb83,1.04,0xd0bc8d,c);
+ }
+ for(let j=0;j<36;j++){let i=j%contour.length,a=contour[i],b=contour[(i+1)%contour.length],u=rnd();tree(.942*(a[0]+u*(b[0]-a[0])),-8,.942*(a[1]+u*(b[1]-a[1])),3+rnd()*4.1)}
+ ringwall(west,6.8,2.82);edges(east,(a,b,i)=>{if(i<=5)wall(a,b,5.8,2.36)});
+ wall(west[4],east[0],9,2.5,-4);wall(east[6],west[9],9,2.5,-4);
+ const palace=[-40,-16];
+ house(...palace,29,7.5,-.257,7,tile,0,true);
+ for(let i=0;i<3;i++)house(-62-i*3.6,-14+i*10,8.5,5,1.2,3.4,i%2?slate:tile);
+ for(let i=0;i<3;i++)house(-65+i*7,34+i*2,5.5,5,-.15,3.2,0x995031);
+ well(-44,7,0);
+ path([-43,46],[-45,-8],3.7);path([-70,22],[-2,22],3.8);
+ detail(1,()=>{
+ platform([[-88,10],[-82,12],[-82,24],[-88,27],[-93,19]],6.5,-.1);
+ flag(-91,7,18,1.32);
+ });
+ detail(2,()=>{
+ // The choir projected through the dividing wall. Roofs and ornament are conjectural.
+ box(-18,0,1,39,7.23,12,plaster);box(-18,7.2,1,39,2.5,8,face);
+ for(let s of [-1,1]){
+  quad([-38,9.7,1+s*4.44],[2,9.7,1+s*4.44],[2,13.3,1],[-38,13.3,1],0x83533d);
+  quad([-38,7.1,1+s*6.4],[2,7.1,1+s*6.4],[2,8.2,1+s*4],[-38,8.2,1+s*4],tile);
+  tri([-38,9.7,-3.44],[-38,9.7,5.44],[-38,13.3,1],face);
+  for(let i=0;i<7;i++){let x=-29+i*4.43;arch(x,3,1+s*6.1,.69,2.55,1.17,dark);box(x+1.94,0,1+s*6.1,.74,6.6,1.65,stone,.27)}
+  box(-34,0,1+s*4.8,5.74,13.3,5.4,stone);
+  box(-34,13.27,1+s*4.8,6.13,3.18,5.9,0x975333,2.8)
+ }
+ platform([[1,-6],[9,-6],[13,-3],[13,3],[8,7],[1,7]],8.1);
+ });
+ platform([[-70,-34],[-59,-31],[-65,-24],[-72,-28]],7.3);
+ detail(3,()=>{
+ path([-67,-29],[-77,-45],4.7,.1,clay);
+ cone(-76,-8,-43,10.33,13.42,7.4,14,clay);platform(ring(-76,-43,7.07,12),2.6,4.78,true);flag(-76,7.5,-43,1.34);
+ });
+ platform([[-2,-26],[10,-28],[8,-21],[-1,-19]],7);
+ drum(-28,-20,2.71,7.62);drum(-69,40,4.36,7.4);drum(-16,29,4.37,7.74);
+ platform([[-49,48],[-41,46],[-39,52],[-44,55],[-48,54]],7.2);
+ gate(-45,51,.23,3.1,5.7);
+ for(let [x,z] of [[74,-58],[95,-16]])drum(x,z,4.18,8);
+ for(let [x,z] of [[67,-31],[76,-13],[57,1],[37,22],[22,36]])drum(x,z,2.21,4.1);
+ const inner=[[26,-23],[67,-31],[76,-13],[57,1],[37,22],[22,36]];
+ edges(inner,(a,b)=>wall(a,b,3.27,1.4),false);
+ detail(4,()=>{
+ bridge([-.3,18],[21,25],4.53,1.4);
+ gate(0,18,1.14,1.4,6.6);
+ gate(47,32,.71,.24,6.7);
+ });
+ for(let i=0;i<4;i++){house(37+i*8,-16-i,6,5,.18,2.73,i%2?plank:tile);house(28+i*8,29-i*9,8.7,4,.83,2.85,i%2?tile:plank)}
+ for(let i=0;i<6;i++)house(35+i*6.5,-30-i*2.7,5,4,.39,3,i%2?slate:tile);
+ house(76,-33,17,5,2,.0+4,plank);
+ path([35,-25],[61,-31],3.1);path([22,21],[59,-27],2.08);
+ flag(75,9,-58,1.28)
+}
+function sziget(){
+ let marsh=[[-86,-108],[-64,-118],[29,-118],[75,-106],[89,-66],[82,24],[85,89],[58,115],[-49,116],[-85,94],[-88,33],[-80,-25]];
+ wedge(marsh,-8,2,0x76513a,1.003,0xa38160);wedge(marsh,-6,3.8,sea,1,sea);
+ for(let i=0;i<14;i++){
+ let x=i%2?66+rnd()*12:-68-rnd()*7,z=-92+rnd()*184;
+ let p=ring(x,z,3+rnd()*4.1,10);
+ wedge(p,-2.61,.62,0x627f51,1.02,0x799254);
+ for(let j=0;j<4;j++)tree(x-2+rnd()*4,-2,z-3+rnd()*6,3+rnd()*6);
+ for(let j=0;j<24;j++){
+ let a=rnd()*TAU,r=7+rnd()*4;
+ cone(x+r*cos(a),-2.25,z+r*sin(a),.28,.6+rnd()*1.7,.07,4,0xab9d53)
+ }
+ }
+ for(let j=0;j<330;j++){
+ let x=rnd()*146-73,z=rnd()*208-104;
+ box(x,-2.196,z,1+rnd()*4,.02,.14+rnd()*.12,rnd()>.5?0x9cbeba:0x5a9392)
+ }
+ function patch(p,h=4,w=2.7){
+ wedge(p,-3,3,clay,1.07,0xcac18a);ringwall(p,h,w,0,1)
+ }
+ function bast(x,z,r,a,h=4.75){
+ at(x,0,z,a,()=>{
+ let p=[[-.88*r,-.32*r],[.02*r,-1.16*r],[.92*r,-.47*r],[.71*r,.68*r],[-.65*r,.66*r]];
+ wedge(p,-3,3,clay,1.16,olive);platform(p,h,0,true)
+ })
+ }
+ // A diagram concentrating on the castle and its two town sectors.
+ const inner=[[-49,-95],[-28,-95],[-28,-75],[-49,-75]];
+ const mid=[[-22,-95],[-11,-95],[-11,-56],[-48,-56],[-48,-68],[-22,-68]];
+ const out=[[-2,-97],[44,-98],[47,-29],[-48,-31],[-49,-47],[-2,-47]];
+ detail(1,()=>{
+ patch(inner,3.91,2.52);
+ let x=-42,z=-88;
+ drum(x,z,3.4,11);
+ for(let i=0;i<12;i++)at(x,0,z,i*TAU/12,()=>{flat(0,7,3.54,.48,1.59,dark);flat(0,2.7,3.62,.31,.9,dark)});
+ for(let a of [-1,1])box(x+a,11,z,.34,4,.34,wood);
+ cone(x,14.4,z,2.43,3.81,.12,8,slate);cone(x,13,z,.91,1.25,.25,8,gold);
+ disk(x,9.7,z+3.46,.92,face);stick(x,9.66,z+3.49,x+.61,9.8,.12,dark);stick(x,9.66,z+3.49,x,10.35,.1,dark);
+ well(-42,-79,0);house(-33,-90,6,3.5,0,2.4,plank);flag(-48,4.2,-94,1.22)
+ });
+ wedge([[-22,-95],[-11,-95],[-11,-68],[-22,-68]],-3,3,clay,1.06,0xc9be80);
+ wedge([[-48,-68],[-11,-68],[-11,-56],[-48,-56]],-3,3,clay,1.08,0xc9be80);
+ ringwall(mid,3.86,2.7,0,1);
+ house(-36,-62.2,12,4,.04,3.1,tile);house(-19,-87,9,3,-PI*.5,3.2,tile);
+ bridge([-30,-80],[-20,-80],3.2,1.17);gate(-22,-80,-PI/2,1.05,4.81);
+ bridge([-17,-57],[-17,-44],3.6,1.13);gate(-17,-56,0,1.15,5.08);
+ wedge([[-2,-97],[44,-98],[46,-47],[-2,-47]],-3,3,clay,1.05,0xd1bb86);
+ wedge([[-49,-47],[46,-47],[47,-29],[-48,-31]],-3,3,clay,1.04,0xcdbc8b);
+ detail(2,()=>{
+ ringwall(out,4.25,4.1,0,1);bast(43,-96,8,.69);bast(45,-30,8,2.4);bast(-48,-32,7.23,-2.3);bast(-48,-94,6.12,-.66);
+ });
+ for(let i=0;i<3;i++){house(8+i*12,-88,9,4.7,0,2.96,i%2?plank:tile);house(8+i*12,-50,8,4.16,0,2.64,i%2?tile:plank);house(38,-78+i*10,8,4,PI/2,2.78,plank)}
+ for(let i=0;i<2;i++)house(-36+i*11,-38,8,5,0,3.1,tile);
+ house(11,-64,15,7,PI/2,4.51,tile);well(25,-70,0);
+ path([0,-38],[26,-38],2.2);path([22,-38],[22,-80],3.2);
+ const oldtown=[[-49,4],[41,4],[56,20],[47,51],[-36,52],[-56,35]];
+ patch(oldtown,3.1,2.18);
+ for(let i=0;i<3;i++)for(let j of [-3,-2,-1,1,2,3]){
+ let x=j*11.5,z=13+i*14;
+ house(x,z,6.6+rnd()*2.7,3.79+rnd(),rnd()*.32-.16,2.28+rnd()*.6,[plank,tile,0xb27745][Math.floor(rnd()*3)]);
+ if((i+j)%3===0)tree(x-5,0,z,4.81)
+ }
+ path([0,5],[0,51],3.61);path([-49,24],[52,24],3.16);
+ bast(-49,6,5.26,-.77,3.73);bast(43,7,5.6,.59,3.73);bast(-37,51,5.26,-2.21,3.73);bast(46,51,5.26,2.34,3.73);
+ const newer=[[-32,63],[38,63],[37,99],[-31,99]];
+ patch(newer,2.67,1.85);
+ path([0,63],[0,99],3.46);bridge([0,51],[0,64],3.8,.52);
+ detail(4,()=>{
+ for(let z of [72,87])for(let x of [-21,-10,10,21]){
+ house(x,z,7,4.35,rnd()*.46-.23,2.55,rnd()>.46?plank:tile);
+ if(rnd()>.3)tree(x+5,0,z,4+rnd()*3)
+ }
+ gate(0,63,0,.54,4.5);gate(0,52,0,.54,4.5)
+ });
+ detail(3,()=>{
+ bridge([0,-32],[0,5],4.7,1.1);gate(0,-29,0,1.1,5.42);gate(0,4,PI,1.1,4.6);gate(0,-13,0,1.1,4.94)
+ })
+}
+function cannon(x,z,y,a){
+ at(x,y,z,a,()=>{
+ box(0,.39,-.64,1.02,.52,3.54,wood);
+ for(let i of [-1,1])at(i*.73,.78,.08,PI*.5,()=>{
+ disk(0,0,i*.04,.82,oak);disk(0,0,i*.077,.66,0xbe874b);
+ for(let t=0;t<3;t++){let dx=.65*cos(t*PI/3),dy=.65*sin(t*PI/3);stick(-dx,-dy,i*.09,dx,dy,.084,wood)}
+ disk(0,0,i*.114,.18,dark,8)
+ });
+ for(let i of [-1,1])box(i*.58,.64,-.39,.19,.81,2.38,0x88592e);
+ function shaft(z,Z,r,R,k){
+ let ring=(w,r)=>Array.from({length:12},(_,i)=>[r*cos(i*PI/6),1.41+r*sin(i*PI/6)+.069*w,w]);
+ solid(ring(z,r),ring(Z,R),k)
+ }
+ shaft(-1.06,2.72,.58,.385,0x384546);shaft(-.98,-.78,.65,.64,0x70552b);shaft(2.56,2.84,.5,.5,0x66573c);
+ disk(0,1.61,2.85,.29,0x172b32)
+ })
+}
+function bastions(){
+ const offsets=[-49,0,49];
+ for(let which=0;which<3;which++)at(offsets[which],0,0,0,()=>{
+ let field=[[-23,-15],[23,-15],[23,14],[18,19],[-18,19],[-23,14]];
+ wedge(field,-4.4,1.61,oak,1,wood);wedge(field,-2.79,1,0xceac70,1,olive);wedge(field,-1.79,1.8,olive,1,0x91a365);
+ box(0,0,-8,45.9,1.28,13.7,0xccb482);
+ // Left, centre and right depict a rondel, straight-flanked bastion and orillon bastion.
+ for(let s of [-1,1]){
+ let a=s*22.87,b=s*(which===0?6.34:5.72);
+ wall([Math.max(a,b),-3.5],[Math.min(a,b),-3.5],5.35,3.4,0);
+ tree(s*19,0,11,5.1);tree(s*16.5,0,13,3.5)
+ }
+ if(which===0){
+ drum(0,1,8.48,6.42);flag(0,6.7,1,1.23);for(let i of [-1,1])cannon(i*6.37,1.45,6.72,i*PI/2);
+ for(let j=-4;j<=4;j++)at(0,0,1,j*.42,()=>{arch(0,3,8.76,.46,.54,.27,dark,3);mould(0,3,8.76,.46,.54,.27,.11,trim,.04,3)})
+ }else{
+ let cap=which===1?8:11.4;
+ const p=[[-6.3,-7],[6.3,-7],[6.3,1],[cap,1],[cap,5],[0,14],[-cap,5],[-cap,1],[-6.3,1]];
+ if(which===1){p[2]=[8,-7];p[0]=[-8,-7];p[8]=[-8,-3]}
+ let outline=which===1?[[-8,-7],[8,-7],[8,5],[0,14],[-8,5]]:p;
+ if(which===1)wedge(outline,0,6.1,stone,1.03,0xcaae7e);
+ else{
+ wedge([[-6.3,-7],[6.3,-7],[6.3,1],[-6.3,1]],0,6.1,stone,1,0xcaae7e);
+ wedge([[-cap,1],[cap,1],[cap,5],[0,14],[-cap,5]],0,6.1,stone,1,0xcaae7e)
+ }
+ edges(outline,(a,b,i)=>{if(i>0)wall(a,b,5.85,1.2)});
+ for(let s of [-1,1])at(s*(which===1?8.68:6.96),0,which===1?0:-.51,s*PI/2,()=>{
+ arch(0,3.1,.07,.63,.61,.53,dark);mould(0,3.1,.07,.63,.61,.53,.13,trim,.09)
+ });
+ flag(0,6.1,1,1.23);for(let i of [-1,1])cannon(i*(which===1?6.28:4.89),which===1?.4:-.43,6.18,i*PI/2)
+ }
+ })
+}
+
+
+// Belgrade c. 1456. Schematic relief, oriented north, around the Sava and Danube.
+function belgrade(){
+ const land=[[-90,48],[-107,-29],[-83,-72],[-46,-105],[-17,-88],[17,-45],[60,-69],[106,-77],[119,-58],[119,53],[70,109],[-47,109],[-86,89]];
+ const water=[[-127,-107],[-106,-128],[80,-128],[119,-87],[119,53],[70,109],[-102,109],[-127,90]];
+ wedge(water,-10,7,0x76513a,1,sea);
+ wedge(land,-4,4,0xae8753,1,0xb6b576,[0,11]);
+ const plain=[[-87,28],[-99,-29],[-75,-67],[-46,-96],[-22,-81],[21,-21],[-44,30]];
+ wedge(plain,-.4,.51,olive,1.035,0xd7bf91);
+ for(let i=0;i<470;i++){
+ let x=rnd()*226-115,z=rnd()*202-114;
+ if(x<-95||z<-42)box(x,-2.974,z,1+rnd()*3,.06,rnd()*.23+.11,rnd()>.5?0x9cbeba:0x5a9392)
+ }
+ // Walls and floor of the citadel and adjoining Upper Town.
+ const castle=[[-76,82],[-58,35],[-31,39],[-8,28],[1,46],[-15,62],[-42,74]];
+ const upper=[[-23,68],[-6,26],[43,-12],[80,25],[1,95]];
+ const hill=[[-79,84],[-65,32],[-30,34],[1,15],[45,-14],[89,24],[4,101],[-23,81]];
+ wedge(hill,-1,14,0xa7a572,1.17,0x9ca36c,[2,42]);
+ wedge(hill,12.9,5.1,0xc2aa81,1.042,0xadb37a,[2,42]);
+ wedge(castle,16,2.4,trim,1.04,0xd0b587);wedge(upper,16,2.4,trim,1.08,0xd5bd91);
+ function tower(x,z,y,h=12,w=6,a=0,roof=true){
+ at(x,y,z,a,()=>{
+ box(0,-.44,0,w,h+.44,w,stone);box(0,h-.6,0,w+.57,.71,w+.57,trim);
+ for(let j=0;j<4;j++)at(0,0,0,PI*j/2,()=>{
+ for(let k=0;k<2;k++)for(let f of [-1,1])flat(f*w*.205,h*(.42+.3*k),w*.5+.035,k?.62:.35,1.38,dark);
+ if(!roof)for(let k=-1;k<=1;k++)box(w*.36*k,h,w*.432,w*.26,1.13,.91,stone)
+ });
+ if(roof){box(0,h,0,w+.88,h*.49,w+.88,tile,w*.5+.32);cone(0,h*1.489,0,.32,.78,.23,5,gold)}
+ })
+ }
+ function ramp(a,b,y,h,n){
+ const pt=u=>[a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1])];
+ for(let i=0;i<n;i++)wall(pt(i/n),pt((i+1)/n),h+y*(i+.5)/n,2.15,0)
+ }
+ detail(1,()=>{
+ ringwall(castle,8.35,2.48,18.42);
+ for(let i of [0,1,3,5]){let [x,z]=castle[i];tower(x,z,18.42,i===1?19:12.45,i===1?9.8:6.4,.55,i!==5)}
+ flag(-58,47,35,1.36);
+ house(-46,49,17,7.44,.21,7.56,0xaf4229,18.42,true);
+ house(-60,67,13,5.21,1.19,4.36,slate,18.42);
+ gate(-16,57,.76,18.42,8.5);
+ wall([-30,39],[-21,63],6.1,2.06,18.42);
+ });
+ detail(2,()=>{
+ ringwall(upper,7.41,2.3,18.41);
+ edges(upper,(a,b,i)=>{
+ let n=i===3?5:3;
+ for(let j=0;j<n;j++){let u=j/n;
+ if(i===2&&j===1||i===3&&j===2||i===0&&j>0)continue;
+ tower(a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1]),18.44,11.39,5.96,.79,j===0)}
+ if(i===2||i===3){let dx=i===2?3.77:3.64,dz=i===2?-3.63:4.15;
+ wall([a[0]+dx,a[1]+dz],[b[0]+dx,b[1]+dz],4.33,1.8,17.4)}
+ });
+ gate(48.4,53,-.85,18.71,7.88);
+ gate(55.42,.4,-.79,18.55,7.14);
+ bridge([46.17,50.4],[62.7,69.36],5.02,19.5);
+ detail(0,()=>{
+ const hilltop=[[11,108],[90,42],[116,53],[70,109],[39,109]];
+ wedge(hilltop,-.45,17.92,0x939966,1,0xa9b571);
+ path([60,68],[79,94],4.6,17.57);
+ for(let i=0;i<15;i++)tree(42+rnd()*16,17.52,90+rnd()*4,3.8+rnd()*3);
+ for(let i=0;i<19;i++)tree(105+rnd()*8,0,-52+rnd()*91,4+rnd()*6);
+ path([66,-59],[98,-5],5,.17);path([98,-5],[94,48],5,.17);
+ path([59,-59],[7,-39],4,.17);
+ for(let i=0;i<4;i++){let x=i*9+31,z=-41-4*i;house(x,z,7,5,.36,3.88,i%2?plank:tile,0)}
+ for(let i=0;i<12;i++)tree(70+rnd()*19,0,-44+rnd()*18,3+rnd()*6);
+ });
+ 
+ });
+ path([0,72],[62,13],3.7,18.59);
+ path([56,0],[6,42],3,18.59);
+ path([14,18],[51,55],3.9,18.59);
+ for(let i=0;i<4;i++){
+ let x=3+i*11.72,z=55-i*10.91;
+ if(i!==2)house(x,z,11.75,6.12,.74,4.1,i%3===0?0x9b5434:tile,18.4);
+ if(i!==2)house(x+13,z+15,11.75,6.12,.74,4.14,i%3===0?slate:tile,18.4)
+ }
+ well(5,38,18.47);flag(43,35.42,-12,1.1);
+ // The fortified Lower Town and the military harbour.
+ detail(3,()=>{
+ edges(plain,(a,b,i)=>{if(i<=4||i===6)wall(a,b,5.67,1.88)});
+ for(let i of [0,1,2,3,4,5,6])tower(...plain[i],0,9.98,5.31,i%2?.46:.92,i%2===0);
+ ramp([-87,28],[-58,35],18.3,6.66,9);
+ ramp([21,-21],[43,-12],18.3,7.16,9);
+ gate(7.7,-39.51,-.93,.11,6.46);
+ gate(-88,-47,.99,.11,6.91);
+ });
+ path([-88,-47],[-23,13],3.14,.21);
+ path([-84,18],[-18,-71],3.69,.2);
+ path([-49,14],[7,-40],4.47,.2);
+ for(let i=-3;i<=2;i++)for(let j=-2;j<=2;j++){
+ let x=-51+i*10.24+j*7.68,z=-32-i*10.24+j*7.68;
+ if(x<-87||x>4||z<-78||z>19||i===-1&&j<=0||i===0&&j>=-2||i===1&&j>0||Math.hypot(x+69,z+26)<10)continue;
+ house(x,z,8.06+rnd()*3,4.25+rnd()*1.34,.78,3+rnd()*.94,[plank,tile,0xb27745,slate][Math.floor(rnd()*4)],.11);
+ if((i+j)%3===0)tree(x-4.1,.13,z-4.1,4.39)
+ }
+ let cx=-68,cz=-29;
+ house(cx,cz,15.92,7,.16,5.4,tile,.12);
+ cone(cx,5.32,cz,3.54,4.19,3.54,12,plaster);
+ for(let i=0;i<12;i++)at(cx,0,cz,PI*i/6,()=>arch(0,7.35,3.59,.48,1.17,.54,dark));
+ for(let i=0;i<6;i++)cone(cx,9.51+sin(i*PI/12)*3.96,cz,3.8*cos(i*PI/12),3.96*(sin((i+1)*PI/12)-sin(i*PI/12)),3.8*cos((i+1)*PI/12),12,slate);
+ box(cx,13.47,cz,.21,2.2,.23,wood);box(cx,14.68,cz,1.47,.23,.23,wood);
+ for(let j=0;j<15;j++){let x=-75+rnd()*21,z=13+rnd()*10;tree(x,0,z,3+rnd()*5.13)}
+ for(let j=0;j<10;j++)tree(-56+rnd()*41,0,97+rnd()*7,4.52+rnd()*5.31);
+ for(let i=0;i<12;i++)tree(-14+rnd()*17,0,-7+rnd()*10,4+rnd()*2.6);
+ for(let j=0;j<10;j++)tree(-28+rnd()*24,0,19+rnd()*5,4+rnd()*4);
+ path([-47,22],[-47,46],2.42,.51);
+ 
+ detail(4,()=>{
+ ramp([-91,56],[-76,82],18.2,5.85,8);
+ tower(-91,56,-.92,10.26,5.9,.26,false);
+ for(let z of [34,48])bridge([-83,z],[-106,z],3.61,.12);
+ for(let z of [41,55])boat(-100,z,0);
+ boat(-112,24,1.56);boat(-113,-26,1.52);boat(-62,-111,.75);boat(6,-89,-.42)
+ });
+ function boat(x,z,a){
+ at(x,-2.86,z,a,()=>{
+ let p=[[-9,0],[-5.22,-1.95],[5,-1.92],[9,0],[5.3,1.93],[-5.27,1.92]];
+ wedge(p,-.4,1.92,wood,.74,plank);
+ for(let i=-4;i<=4;i+=2){
+ box(i,1.52,0,.6,.31,3.57,oak);
+ for(let side of [-1,1])beam([i,1.85,0],[i+1.68,.22,side*4.86],.14,wood)
+ }
+ cone(-.3,1.55,0,.17,6.23,.1,5,oak);
+ quad([-.23,7.6,0],[3.3,3.5,0],[0,2.78,0],[-3.4,3.5,0],cream)
+ })
+ }
+}
+
+
+ ({eger,sziget,bastions,belgrade})[key]();
+ if(pointer>data.length)throw Error(key+' '+pointer/12);
+ let low=[Infinity,Infinity,Infinity],high3=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<pointer;i+=12)for(let j=0;j<9;j++){let v=data[i+j],k=j%3;if(!Number.isFinite(v))throw Error(key+' NaN');low[k]=Math.min(low[k],v);high3[k]=Math.max(high3[k],v)}
+ const area=Math.max(16,high3[1]-low[1],high3[0]-low[0],high3[2]-low[2]),span3=area*1.52;
+ // A small orthographic renderer. A depth buffer resolves occlusion, including the open spaces under the flyers.
+// Cached sunlight depth, soft contact shading and supersampling are independent of browser GPU settings.
+let mesh=data.subarray(0,pointer);data=null;
+const count=mesh.length/12,normals=new Float32Array(count*3),sunSize=1420;
+let cache={},sunDepth=null;
+function axes(a,b){
+ return [[cos(a),0,-sin(a)], [sin(a)*sin(b),-cos(b),cos(a)*sin(b)],[sin(a)*cos(b),sin(b),cos(a)*cos(b)]]
+}
+const sun=axes(.58,.87);
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+for(let i=0,j=0;i<mesh.length;i+=12,j+=3){
+ let u=mesh[i+3]-mesh[i],v=mesh[i+4]-mesh[i+1],w=mesh[i+5]-mesh[i+2],x=mesh[i+6]-mesh[i],y=mesh[i+7]-mesh[i+1],z=mesh[i+8]-mesh[i+2];
+ let A=v*z-w*y,B=w*x-u*z,C=u*y-v*x,F=1/(Math.sqrt(A*A+B*B+C*C)||1);
+ if(F>(15.5*(131/area)**2)&&!mesh[i+11])mesh[i+10]=1;
+ normals[j]=A*F;normals[j+1]=B*F;normals[j+2]=C*F;
+}
+function raster(basis,W,H,s,tx,ty,shadowOnly,fast=false){
+ let [X,Y,Z]=basis,L=W*H,M=mesh;
+ let depth,ids;
+ if(shadowOnly)depth=new Float32Array(L);
+ else{
+ if(!cache.depth||cache.depth.length<L){cache.depth=new Float32Array(L);cache.ids=new Int32Array(L)}
+ depth=cache.depth;ids=cache.ids;
+ }
+ depth.fill(-999,0,L);
+ for(let i=0;i<M.length;i+=12){
+ if(fast&&M[i+10])continue;
+ let x=M[i],y=M[i+1],z=M[i+2],x1=M[i+3],y1=M[i+4],z1=M[i+5],x2=M[i+6],y2=M[i+7],z2=M[i+8];
+ let a=(x*X[0]+z*X[2])*s+tx,b=(x1*X[0]+z1*X[2])*s+tx,c=(x2*X[0]+z2*X[2])*s+tx;
+ let left=Math.max(0,Math.ceil(Math.min(a,b,c))),right=Math.min(W-1,Math.floor(Math.max(a,b,c)));
+ if(left>right)continue;
+ let d=(x*Y[0]+y*Y[1]+z*Y[2])*s+ty,e=(x1*Y[0]+y1*Y[1]+z1*Y[2])*s+ty,f=(x2*Y[0]+y2*Y[1]+z2*Y[2])*s+ty;
+ let top=Math.max(0,Math.ceil(Math.min(d,e,f))),bot=Math.min(H-1,Math.floor(Math.max(d,e,f)));
+ if(top>bot)continue;
+ let g=x*Z[0]+y*Z[1]+z*Z[2],h=x1*Z[0]+y1*Z[1]+z1*Z[2]-g,k=x2*Z[0]+y2*Z[1]+z2*Z[2]-g;
+ b-=a;c-=a;e-=d;f-=d;
+ let det=b*f-c*e;
+ if(Math.abs(det)<.00001)continue;
+ let du=f/det,dv=-e/det,dt=-c/det,dw=b/det;
+ let U=(left-a)*du+(top-d)*dt,V=(left-a)*dv+(top-d)*dw;
+ for(let row=top;row<=bot;row++,U+=dt,V+=dw){
+ let p=row*W+left,u=U,v=V;
+ for(let col=left;col<=right;col++,p++,u+=du,v+=dv){
+ if(u<-.000001||v<-.000001||u+v>1.000001)continue;
+ let D=g+h*u+k*v;
+ if(D>depth[p]){depth[p]=D;if(!shadowOnly)ids[p]=i}
+ }
+ }
+ }
+ return depth
+}
+const sLight=sunSize/span3,tLight=sunSize*.5,oLight=tLight-sun[1][1]*sLight*(high3[1]+low[1])*.5;
+function prepareSun(){sunDepth=raster(sun,sunSize,sunSize,sLight,tLight,oLight,true)}
+const ctx=canvas.getContext('2d',{alpha:true});
+let mapping,frameW,frameH,pixelScale;
+function paint(view,fast=false,highlight=0){
+ let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ let ds=fast?Math.min(1,Math.sqrt(140000/(w*h))):Math.min(2.12,Math.sqrt(1450000/(w*h)));
+ let W=Math.round(w*ds),H=Math.round(h*ds);
+ if(W!==canvas.width||H!==canvas.height){canvas.width=W;canvas.height=H}
+ const [ang,elev,x,y,z,span,wide]=view,A=axes(ang,elev);
+ let s=Math.min(H/span,W/wide),tx=W*.5-dot(A[0],[x,y,z])*s,ty=H*.5-dot(A[1],[x,y,z])*s;
+ const map=P=>[(dot(A[0],P)*s+tx)*w/W,(dot(A[1],P)*s+ty)*h/H,dot(A[2],P)];
+ mapping=map;frameW=w;frameH=h;pixelScale=s/ds;
+ let depth=raster(A,W,H,s,tx,ty,false,fast),ids=cache.ids;
+ let frame=ctx.createImageData(W,H),pix=frame.data;
+ const [[a,b,c],[d,e,f],[u,v,l]]=sun.map(t=>[dot(t,A[0])/s,dot(t,A[1])/s,dot(t,A[2])]);
+ let sunX=sun[2][0],sunY=sun[2][1],sunZ=sun[2][2];
+ let radius=clamp(Math.round(s*area*.0042),3,18),n2=Math.max(1,radius>>1),near=[-n2,n2,W*n2,-W*n2],far=[radius*W+radius,radius*W-radius,-radius*W+radius,-radius*W-radius];
+ let offsets=near.concat(far);const ss=sunSize;
+ let last=-1,bright=0,amb=0,lit=0,base=0,tone=0,R=0,G=0,B=0,wall=false,ns=0,ns2=0,selected=false;
+ for(let j=0,p=0;j<H;j++){
+ let dy=j-ty;
+ for(let i=0;i<W;i++,p++){
+ let Z=depth[p];if(Z===-999)continue;
+ let id=ids[p];
+ if(id!==last){
+ last=id;
+ let q=id>>2,x=normals[q],y=normals[q+1],z=normals[q+2];
+ if(x*A[2][0]+y*A[2][1]+z*A[2][2]<0){x=-x;y=-y;z=-z}
+ ns=x*sunX+y*sunY+z*sunZ;
+ amb=.716+.097*y-.044*x+.049*z;
+ lit=.411*Math.max(0,ns);
+ let col=mesh[id+9];
+ R=col>>16;G=(col>>8)&255;B=col&255;
+ selected=highlight>0&&mesh[id+11]===highlight;
+ wall=R>214&&B>152&&R>B+20&&Math.abs(y)<.08;
+ ns2=(.046+.069*(1-Math.max(0,ns)))*area/132;
+ }
+ let dx=i-tx;
+ let occ=0,visible=1;
+ if(sunDepth&&lit>.002){
+ let Lx=(a*dx+b*dy+c*Z)*sLight+tLight,Ly=(d*dx+e*dy+f*Z)*sLight+oLight;
+ let k=(Ly|0)*ss+(Lx|0),D=u*dx+v*dy+l*Z+ns2;
+ if(fast)visible=sunDepth[k]>D?.08:1;
+ else{
+ let m=Lx-(Lx|0),n=Ly-(Ly|0);
+ visible=1-.9*((sunDepth[k]>D?(1-m)*(1-n):0)+(sunDepth[k+1]>D?m*(1-n):0)+(sunDepth[k+ss]>D?(1-m)*n:0)+(sunDepth[k+ss+1]>D?m*n:0));
+ }
+ }
+ let grit=0;
+ if(!fast){
+ for(let f=0;f<8;f++){
+ let off=offsets[f],delta=depth[p+off]-Z,delta2=depth[p-off]-Z;
+ if(delta>.045&&delta<area*.125&&!(Math.abs(delta+delta2)<.065))occ+=1/(1+delta*.22);
+ }
+ grit=(((i*251+j*619+i*j*37)&31)-15.5)*.24;
+ if(wall){
+ let Y=dy*A[1][1]/s+A[2][1]*Z;
+ let X=dx*A[0][0]/s+dy*A[1][0]/s+A[2][0]*Z;
+ let T=dx*A[0][2]/s+dy*A[1][2]/s+A[2][2]*Z;
+ let row=Math.floor(Y*2.7),cell=Math.floor((X+T)*1.27+(row%2)*.5);
+ grit+=(((row*11+cell*3+941)&7)-3.4)*2.12;
+ if(Y*2.7-row<.047||(X+T)*1.27+(row%2)*.5-cell<.024)grit-=9;
+ }
+ }
+ let t=amb+lit*visible-occ*.057,blue=(1-visible)*.054+(.2-ns)*.047;
+ let r=R*t+grit,g=G*(t+.25*blue)+grit,bl=B*(t+blue)+grit;
+ if(selected){r=r*.79+49;g=g*.53+12;bl=bl*.26+5}
+ let pos=4*p;pix[pos]=r;pix[pos+1]=g;pix[pos+2]=bl;pix[pos+3]=255;
+ }
+ }
+ ctx.putImageData(frame,0,0);
+}
+prepareSun();
+
+return {depth:(x,y)=>cache.depth[Math.floor(y*canvas.height/frameH)*canvas.width+Math.floor(x*canvas.width/frameW)],paint,mesh,axes,area,low,high:high3,project:p=>mapping(p),unit:()=>pixelScale};
+}
+const $=id=>document.getElementById(id);
+let language='hu';
+try{if(localStorage.getItem('tar-lang')==='en')language='en'}catch(e){}
+const langArg=new URLSearchParams(location.search).get('lang');
+if(['hu','en'].includes(langArg))language=langArg;
+const T=(hu,en)=>language==='en'?en:hu;
+const icons={
+ book:'M12 6C9 4 5 4 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3 0-7 0-10 2Zm0 0v14',
+ pin:'M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Zm-5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+ right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',down:'m5 9 7 7 7-7',
+ next:'M4 12h16m-7-7 7 7-7 7',prev:'M20 12H4m7-7-7 7 7 7',close:'M5 5l14 14M5 19 19 5',
+ plus:'M4 12h16M12 4v16',minus:'M4 12h16',rotate:'M3.3 10a9 9 0 1 1 1.3 7M3.3 4v6H9',
+ expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',reduce:'M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3',
+ eye:'M2 12q10-15 20 0-10 15-20 0Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+ off:'M3 3l18 18M6 7q-3 2-4 5 4 7 10 7 3 0 5-2M9 5q8-2 13 7l-2 3M10 10q-2 5 4 4',
+ cube:'M12 2 2.9 7v10l9.1 5 9.1-5V7ZM3 7l9 5 9-5M12 12v10',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9.1 9a3 3 0 1 1 4.9 2.4c-1.6 1-2 1.6-2 2.6m0 3v.2',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.1',
+ move:'M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3M12 2v20m-3-3 3 3 3-3M9 5l3-3 3 3',
+ zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5M7 10h6m-3-3v6',
+ quiz:'M8 5H5v16h14V5h-3M8 3h8v4H8zM8 14l3 3 5-6',
+ list:'M4 6h1m0 6H4m0 6h1M9 6h11M9 12h11M9 18h11'
+};
+function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+function ornament(){
+ let text='<svg viewBox="-25 -25 50 50" aria-hidden="true"><circle r="23"/><circle r="20.5"/><circle r="4.3"/>';
+ for(let a=0;a<360;a+=30)text+='<path d="M0 -4.4Q-7 -14 0 -19.5Q7 -14 0 -4.4Z" transform="rotate('+a+')"/>';
+ return text+'</svg>'
+}
+const flag=()=>language==='en'?'<svg viewBox="0 0 30 18"><path fill="#cd3147" d="M0 0h30v6H0z"/><path fill="white" d="M0 6h30v6H0z"/><path fill="#477050" d="M0 12h30v6H0z"/></svg>':'<svg viewBox="0 0 30 18" style="stroke-linecap:butt"><path fill="#16417a" d="M0 0h30v18H0z"/><path stroke="white" stroke-width="4" d="m0 0 30 18M30 0 0 18"/><path stroke="#cd2743" stroke-width="1.5" d="m0 0 30 18M30 0 0 18"/><path stroke="#fff" stroke-width="6" d="M15 0v18M0 9h30"/><path stroke="#cd2743" stroke-width="3.5" d="M15 0v18M0 9h30"/></svg>';
+function lessons(){
+ const note=(pin,view,title,text,task)=>({pin,view,title,text,task})
+ const b=(x,title,text,task)=>note([x,7,1],[-.48,.61,x,4,1,35,57],title,text,task)
+ return {
+
+ belgrade:{
+ name:T('Nándorfehérvár','Belgrade'),title:T('Nándorfehérvár','Belgrade Fortress'),year:'1456',
+ points:[
+ note(null,[-2.25,.71,0,7,-6,247,352],T('Két folyó találkozásánál','At the meeting of two rivers'),
+ T('<b>Nándorfehérvár</b> a mai Belgrád (Beograd, Београд). Az erősség a Duna és a Száva találkozásánál a Magyar Királyság déli védelmének kulcsa volt. II. Mehmed szultán 1456 júliusában ostrom alá vette. A magyar és szerb várvédőket <b>Szilágyi Mihály</b> vezette.','<b>Belgrade</b> (Beograd, Београд), known as Nándorfehérvár in Hungarian, guarded the southern frontier of the Kingdom of Hungary. It overlooked the confluence of the Danube and Sava. When Sultan Mehmed II besieged it in July 1456, <b>Mihály Szilágyi</b> commanded the Hungarian and Serbian defenders.'),
+ T('Válts felülnézetre! Melyik folyó érkezik délről? Nézd meg azt is, melyik részen jutottak fel a falak a magaslatra!','Switch to the plan view. Which river flows in from the south? Follow the walls as they climb the hill.')),
+ note([-58,44,35],[-2.63,.65,-36,23,53,79,123],T('A fellegvár','The citadel'),
+ T('A magaslat peremén <b>külön falak</b> védték a belső várat. A 15. század elején Lazarevics István szerb despota építtette át. Innen a két folyóra és az alsóvárosra is ráláttak. A középkori vár legnagyobb része azóta elpusztult.','On the edge of the hill, the citadel had <b>its own walls</b>. Serbian despot Stefan Lazarević rebuilt it in the early 15th century. It overlooked the two rivers and the Lower Town. Much of the medieval castle has since disappeared.'),
+ T('Keresd a zászlós tornyot! Melyik alacsonyabban fekvő várrész van közvetlenül alatta?','Find the tower with a flag. Which lower part of the fortress lies directly below it?')),
+ note([28,23,41],[.58,.74,30,19,43,123,176],T('A felsőváros','The Upper Town'),
+ T('A fennsíkon fekvő <b>felsőváros</b> felől szárazföldi út vezetett a várba. A kapukhoz hídon lehetett eljutni. A nagy ostromágyúk 1456-ban súlyosan megrongálták a falakat. Július 21-én az oszmánok rohamot indítottak.','The <b>Upper Town</b> on the plateau faced the overland approach. Bridges led to the gates. During the siege of 1456 heavy cannon badly damaged the walls. On 21 July the Ottomans launched a major assault.'),
+ T('Figyeld a külső és a belső falat a hídnál! Miért kellett a védőknek több fal is?','Find the inner and outer walls near the bridge. What advantage did a second wall offer the defenders?')),
+ note([-67,13,-29],[-2.94,.76,-41,3,-34,113,166],T('Az alsóváros','The Lower Town'),
+ T('A folyóparti, sűrűbben lakott <b>alsóvárosban</b> kereskedők és kézművesek éltek. Itt állt a belgrádi székesegyház is. Az itt élők házait a part mentén húzódó falak és tornyok védték.','Merchants and craftspeople lived in the densely populated <b>Lower Town</b> beside the river. Belgrade’s cathedral stood here too. Riverside walls and towers protected the houses.'),
+ T('A templom helyét a kupola jelzi. Mi választja el a házakat a felsővárostól?','Look for the dome marking the church. What separates these houses from the Upper Town?')),
+ note([-98,3,44],[-1.88,.62,-92,2,35,73,109],T('Kikötő és utánpótlás','Harbour and supplies'),
+ T('A vár alatt katonai kikötő állt. Az oszmán hajózár útját állta a dunai utánpótlásnak. <b>Július 14-én</b> Hunyadi János hajói a várbeliekkel együtt áttörték a zárat. <b>Július 22-én</b> Hunyadi és Kapisztrán János seregei győzelmet arattak.','A military harbour lay beneath the castle. An Ottoman blockade stopped supplies coming down the Danube. On <b>14 July</b>, John Hunyadi’s vessels and the defenders broke through it. On <b>22 July</b> the forces of Hunyadi and John of Capistrano were victorious.'),
+ T('Milyen szerepe lehetett a hajóknak, amikor a szárazföldi utakat lezárták? A hajózár a maketten látható folyószakaszon kívül volt.','What could the boats carry when overland routes were blocked? The blockade lay beyond the stretch of river shown here.'))
+ ],
+ quiz:[[T('Melyik két folyónál állt a vár?','Which rivers meet at Belgrade?'),[T('Duna és Tisza','Danube and Tisza'),T('Duna és Száva','Danube and Sava')],1,T('A Száva itt ömlik a Dunába.','The Sava flows into the Danube here.')],[T('Miért volt fordulópont július 14.?','Why was 14 July a turning point?'),[T('Megnyílt a vízi út az utánpótlásnak.','Supplies could reach the fortress by river.'),T('Az ostromlók elvonultak.','The besiegers withdrew.')],0,T('A hajózár áttörése után a szárazföldi ostrom még folytatódott.','The siege on land continued after the blockade was broken.')]],
+ sources:[[T('A nándorfehérvári diadal emléknapja','Commemorating the victory at Belgrade'),'https://nandorfehervaridiadal.kormany.hu/emleknap-leiras'],[T('Honvédségi Szemle · Az ostrom','Honvédségi Szemle · The siege'),'https://honvedelem.hu/files/files/28230/honvedsegi_szemle_2011_05.pdf#page=23'],['Beogradska tvrđava · Lower Town','https://www.beogradskatvrdjava.co.rs/доњи-град/?lang=en'],['Beogradska tvrđava · Nebojša','https://www.beogradskatvrdjava.co.rs/кула-небојша/?lang=en'],['Beogradska tvrđava · Castle','https://www.beogradskatvrdjava.co.rs/остаци-замка-деспота-стефана-лазарев/?lang=en'],['The Crusade of 1456 · Map 2, after Marko Popović','https://www.degruyterbrill.com/document/doi/10.3138/9781487532628-001/pdf#page=1']]
+ },
+
+ eger:{
+ name:'Eger',title:T('Az egri vár','Eger Castle'),year:'1552',
+ points:[
+ note(null,[-.46,.63,0,2,0,149,250],T('Vár a magaslaton','A castle on a hill'),
+ T('1552 őszén <b>Dobó István</b> és védőtársai visszaverték az oszmán ostromot. A magaslatra épült püspöki vár ekkorra a Királyi Magyarország egyik kulcsfontosságú végvára lett.','In the autumn of 1552, <b>István Dobó</b> and his fellow defenders repelled an Ottoman siege. By then the hilltop seat of the bishop had become a key fortress on the frontier of Royal Hungary.'),
+ T('Válts felülnézetre! Hol vezet át fahíd a két várrész közti árkon?','Switch to the plan view. Where does a wooden bridge cross a ditch?')),
+ note([-88,7,18],[-1.42,.51,-78,0,15,37,48],T('Dobó-bástya','Dobó Bastion'),
+ T('A nyugati fal síkjából sokszögű építmény ugrik ki. Az ostrom idején még <b>Új bástyának</b> is hívták. Oldaláról végig lehetett látni a szomszédos fal tövét.','A many-sided structure projects from the west wall. At the time of the siege it was also known as the <b>New Bastion</b>. From its flank the defenders could see along the foot of the wall.'),
+ T('Felülről kövesd az építmény körvonalát! Miben tér el a közeli kerek toronytól?','Trace the outline from above. How does it differ from the nearby round tower?')),
+ note([8,8,2],[.98,.61,-9,4,0,50,73],T('Szentély-bástya','The sanctuary bastion'),
+ T('A várban korábban egy székesegyház állt. Az 1541-es tűzvész után a sérült templom keleti részét, a <b>szentélyt</b> is bevonták a védelembe.','The castle once housed a cathedral. After the fire of 1541, its damaged eastern end, the <b>sanctuary</b>, became part of the defences.'),
+ T('Keresd meg, hol nyúlik túl a szentély a belső vár falán!','Find the part of the sanctuary that projects beyond the inner wall.')),
+ note([-76,8,-43],[-2.2,.56,-69,0,-38,37,51],T('Földbástya','Earthen bastion'),
+ T('Az északnyugati sarokban, a Tömlöc-bástya előtt <b>földből és fából</b> emeltek új védművet. A vastag földtöltés tompította a becsapódó ágyúgolyók erejét.','In the north-west, a new <b>earth and timber</b> defence stood in front of the Tömlöc Bastion. A thick bank of earth helped absorb the impact of cannonballs.'),
+ T('Forgasd oldalra a modellt! Milyen anyag tartja össze a földet a bástya tetején?','Turn the model sideways. What holds the earth together at the top of the bastion?')),
+ note([11,2,21],[.3,1.08,13,3,14,66,79],T('Két várrész','Two enclosures'),
+ T('A <b>belső vár</b> épületeit az árok és az osztófal különítette el a keleti <b>külső vártól</b>. A két rész közti átjárást híd biztosította.','A ditch and dividing wall separated the buildings of the <b>inner castle</b> from the <b>outer castle</b> to the east. A bridge connected the two enclosures.'),
+ T('Kicsinyítsd le a modellt! Melyik oldalon állt a püspöki palota és a székesegyház?','Zoom out. On which side did the bishop’s palace and the cathedral stand?'))
+ ],
+ quiz:[[T('Mi épült be a belső vár védőfalába?','What became part of the inner defences?'),[T('A templom szentélye','The cathedral sanctuary'),T('A püspöki palota','The bishop’s palace')],0,T('A keleti templomrészből lett a Szentély-bástya.','The east end of the church became a bastion.')],
+ [T('Mi történt Egerben 1552-ben?','What happened at Eger in 1552?'),[T('A vár elesett.','The castle fell.'),T('A védők kitartottak.','The defenders held out.')],1,T('Dobó és társai visszaverték az ostromot. A várat az oszmánok 1596-ban foglalták el.','Dobó and his garrison held the castle. The Ottomans took it in 1596.')]],
+ sources:[['NÖF · Eger','https://nkvp.hu/helyszinek/eger-var/'],[T('Az 1552-es alaprajz','1552 plan'),'https://www.pannonpalatinus.hu/wp-content/uploads/2013/02/erodrekonstrukcio.pdf#page=11'],['Várak · Eger','https://www.varak.hu/latnivalo/index/180-Eger-Var/']]
+ },
+ sziget:{
+ name:'Szigetvár',title:T('A szigetvári vár','Szigetvár Castle'),year:'1566',
+ points:[
+ note(null,[.93,.75,0,3,-4,210,306],T('Szigetek a mocsárban','Islands in the marsh'),
+ T('A felduzzasztott <b>Almás-patak</b> vize körülvette a várat és a hozzá tartozó városrészeket. 1566-ban az oszmánok elfoglalták az erősséget. <b>Zrínyi Miklós</b> a védők utolsó kitörésekor esett el.','Water from the dammed <b>Almás stream</b> surrounded the fortress and its town. In 1566 the Ottomans took the stronghold. <b>Miklós Zrínyi</b> died in the defenders’ final sortie.'),
+ T('Felülnézetben kövesd az utat a legdélebbi házaktól a kerek toronyig!','Use the plan view to trace a route from the southernmost houses to the round tower.')),
+ note([-42,15,-88],[.67,.43,-40,7,-85,32,40],T('A belső vár tornya','The inner tower'),
+ T('A vár legrégebbi részén a régészek megtalálták a <b>kerek torony</b> alapját. A korabeli leírások órát és harangot is említenek. A torony felső részét csak elképzelni tudjuk.','Archaeologists found the foundations of the <b>round tower</b> in the oldest part of the castle. Contemporary accounts mention a clock and a bell. The design of the upper storeys is conjectural.'),
+ T('Keress egy keskeny hidat, amely a tornyos szigetet a szomszédos várrésszel kötötte össze!','Find the narrow bridge from the tower island to the next enclosure.')),
+ note([46,6,-30],[1,.49,34,2,-38,34,65],T('Palánk és föld','Timber and earth'),
+ T('A külső vár <b>palánkfalánál</b> a facölöpök közé földet döngöltek. A fát sárral tapasztották be, hogy nehezebben kapjon lángra. A modellen a cölöpöket láthatóan hagytuk.','At the outer castle, earth was packed between rows of posts to form a <b>palisade</b>. A layer of mud helped protect the wood from fire. The model leaves the posts visible.'),
+ T('Keresd meg a külső vár kiugró sarkait! Miben különböznek Eger kőfalaitól?','Look at the projecting corners of the outer castle. How do they differ from Eger’s stone walls?')),
+ note([0,10,-13],[1.08,.44,0,2,-13,36,64],T('Híd az Óvárosba','Bridge to the Old Town'),
+ T('Az Óvárosból egy hosszú <b>fahíd</b> vezetett a külső várba. A kapuépítményen áthaladó forgalmat ellenőrizni lehetett. A modellen a hidat lerövidítettük.','A long <b>wooden bridge</b> led from the Old Town to the outer castle. Guards could monitor traffic through a gatehouse. The bridge is shortened here.'),
+ T('Forgasd a hidat keresztbe! Miért volt szükség rá száraz időben is?','Rotate the bridge until it runs across the screen. Why was it needed even in dry weather?')),
+ note([0,7,62],[.2,.9,0,1,52,111,135],T('Óváros és Újváros','Old Town and New Town'),
+ T('A vártól délre feküdt az <b>Óváros</b>, még délebbre az <b>Újváros</b>. Mindkét településrészt külön védték. A házsorok csupán jelzik a beépített területet.','The <b>Old Town</b> lay south of the castle, with the <b>New Town</b> further south. Each had its own defences. The rows of houses only mark areas of settlement.'),
+ T('Melyik városrészen kellett előbb áthaladnia annak, aki dél felől érkezett?','Which quarter would a visitor arriving from the south reach first?'))
+ ],
+ quiz:[[T('Mi vette körül Szigetvár részeit?','What surrounded the parts of Szigetvár?'),[T('Meredek sziklafal','A steep cliff'),T('Felduzzasztott patak vize','A dammed stream')],1,T('Az Almás-patak vizét gát tartotta vissza.','A dam held back the waters of the Almás stream.')],[T('Milyen volt a palánkfal belseje?','What filled the palisade?'),[T('Döngölt föld','Packed earth'),T('Üres folyosó','An empty corridor')],0,T('A cölöpsorok vastag földtöltést tartottak össze.','Rows of posts held a thick earth bank together.')]],
+ sources:[[T('Hancz Erika · Szigetvár, 1566','Erika Hancz · Szigetvár, 1566'),'https://real.mtak.hu/167891/1/13Hancz_Erika149-158.pdf#page=7'],['NÖF · Szigetvár','https://nkvp.hu/helyszinek/szigetvar-var/'],['Várak · Szigetvár','https://varak.hu/sight/index/408-Szigetvar-Var/']]
+ },
+ bastions:{
+ name:T('Bástyatípusok','Bastions'),title:T('A bástyák formái','Bastion shapes'),year:T('15–16. század','15th–16th centuries'),
+ points:[
+ note(null,[.14,.56,0,1,1,63,158],T('Körív vagy szöglet?','Curves or angles?'),
+ T('A középkori várak magas tornyai mellett az ágyúk korában megjelentek a <b>széles, alacsony védművek</b>. Mindhárom modell ugyanabban a léptékben mutat egy-egy jellegzetes formát.','In the age of cannon, <b>broad, low defences</b> appeared alongside tall medieval towers. These models show three typical shapes at the same scale.'),
+ T('Melyik két építménynek van előreugró csúcsa? Válts az „Ágyúk és holtterek” nézetre!','Which two structures have a projecting point? Switch to ‘Cannon and blind spots’.')),
+ b(-49,T('Rondella','Roundel'),
+ T('A <b>rondella</b>, más néven körbástya, alacsony, vastag falú, kerek védmű. Tágas teteje ágyúk elhelyezésére is alkalmas volt. Ez a szögletes bástyák egyik előzménye.','A <b>roundel</b> is a low, circular structure with thick walls. Its broad platform could carry cannon. Roundels were among the predecessors of angular bastions.'),
+ T('Hasonlítsd össze a szigetvári belső vár magas, kerek tornyával!','Compare it with the tall, round tower of the inner castle at Szigetvár.')),
+ b(0,T('Egyenes szárnyú bástya','Straight-flanked bastion'),
+ T('Az olasz rendszerű bástya két hosszú <b>homlokfala</b> csúcsban találkozik. A két rövidebb <b>szárny</b> kapcsolja a bástyát a szomszédos falszakaszokhoz.','The two long <b>faces</b> of this Italian-style bastion meet at a point. Two short <b>flanks</b> join them to the adjoining walls.'),
+ T('Kövesd az egyik homlokfalat a csúcstól a rövid szárnyig!','Trace one face from the point to the short flank.')),
+ b(49,T('Fülesbástya','Bastion with orillons'),
+ T('A homlokfal két végén egy-egy kiugró <b>fül</b> takarja a hátrébb húzott szárnyakat. Az óolasz és az újolasz erődítéseken is előfordult ez a megoldás.','At the ends of the faces, projections known as <b>orillons</b> shield the recessed flanks. Both early and later Italian systems used this feature.'),
+ T('Válts felülnézetre! Keresd meg a két beugrást a fülek mögött!','Switch to the plan view. Locate the two recesses behind the orillons.'))
+ ],
+ quiz:[[T('Mit jelöl a sraffozás a holtterek ábráján?','What does hatching beside the round wall show?'),[T('Mindkét szomszédos helyről takart területet','Ground hidden from both neighbouring positions'),T('A várárok vízmélységét','The depth of the moat')],0,T('A fal domború része eltakarja a területet.','The bulging wall obstructs both lines of sight.')],[T('Melyiknek íves az alaprajza?','Which has a curved plan?'),[T('Fülesbástya','Bastion with orillons'),T('Rondella','Roundel')],1,T('A rondella kívülről kerek.','The outer wall of a roundel is curved.')],[T('Mit takar a bástya füle?','What does an orillon shield?'),[T('A visszahúzott szárnyat','The recessed flank'),T('A két homlokfal csúcsát','The point between the faces')],0,T('A fül mellett a fal vonala visszaugrik.','The wall steps back beside each orillon.')]],
+ sources:[['Klapka György Múzeum · Komárom','https://kgym.blog.hu/2022/12/05/a_hadugyi_forradalom_hatasa_komaromra'],['Nemzeti Örökség Intézete · Szigetvár','https://intezet.nori.gov.hu/files/NEP/Szigetvar.pdf#page=52'],[T('Hadtörténeti Intézet és Múzeum · 90. o.','Institute and Museum of Military History · p. 90'),'https://m.militaria.hu/uploads/files/53369400_1636402558.pdf#page=90'],['Szádvár · Bástyák és ágyúk','https://www.szadvar.hu/2017/07/bastyak-es-agyuk-szadvarban/']]
+ }
+ }
+}
+
+const cv=$('cv'),keys=['belgrade','eger','sziget','bastions'],arg=new URLSearchParams(location.search).get('model');
+let key=keys.includes(arg)?arg:'eger',num=0,plan=false,pins=true,model=makeModel(cv,key),lesson,view,renderID=0,settle=0;
+const quizState=Object.fromEntries(keys.map(k=>[k,{q:0,a:-1}]));
+let diagram=key==='bastions'&&new URLSearchParams(location.search).get('view')==='fields';
+let fieldPage=0,moved=false,covered=false,showFields=true,shownOnce=!diagram;
+const isField=()=>key==='bastions'&&diagram;
+function fieldNotes(){return [
+ [T('Körbástya és olaszbástya','Roundel and bastion'),
+ T('Mit takar el a körív?','What does the curve hide?'),
+ T('A <b>körbástya</b>, más néven rondella, széles teraszán több ágyú is elfért. Ám a domború fal a két szomszédos ágyú elől eltakart egy-egy területet. Ezt jelöli felül a kékkel sraffozott <b>holttér</b>. Az alsó <b>olaszbástyák</b> egyenes oldalait viszont a szomszédos védművekről végig be lehetett látni.','A <b>roundel</b> had a broad platform for several guns. But the curved wall hid part of its base from the two neighbouring guns. The hatched blue patch shows this <b>blind spot</b>. The straight faces of the <b>Italian bastions</b> below could be seen along their length from the adjacent defences.'),
+ T('Nyomd meg a „Próbapont áthelyezése” gombot! Miért áll meg a szaggatott vonal a kerek falnál?','Move the test point. Why does the dashed line stop at the rounded wall?')],
+ [T('A fül szerepe','The orillon'),
+ T('Miért húzták hátra a szárnyat?','Why recess the flank?'),
+ T('Balra a kiugró <b>fül</b> takarja a bástya szárnyán álló ágyút. A védők továbbra is végiglátnak a szomszédos fal mellett, de az előtérnek kisebb része látszik innen. A takarás kölcsönös. A szemközti ágyúk egy része elől maga a fül rejti el a védőket.','On the left, the projecting <b>orillon</b> shelters the gun on the flank. The defenders can still see along the adjoining wall, although their outward view is narrower. The obstruction works both ways. The orillon hides the defenders from some of the opposing guns.'),
+ T('Kapcsold be és ki a jobb oldali fület! Figyeld meg a két kék mezőt (α és β) és azt, hogy hol szakadnak meg a látóvonalak!','Add and remove the right orillon. Compare the blue areas (α and β) and see where the lines of sight break off.')]
+]}
+function fieldSVG(){
+ const full=fieldPage===0,dim=showFields?1:0;
+ const line=(a,b,color='#17584f',extra='')=>'<path d="M'+a+' L'+b+'" fill="none" stroke="'+color+'" stroke-width="2.5" '+extra+'/>';
+ const txt=(x,y,s,size=21,color='#173e39')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" class="tagF">'+s+'</text>';
+ const gun=(x,y,u,v,size=1)=>'<use href="#canon" transform="translate('+x+' '+y+') rotate('+(Math.atan2(v-y,u-x)*180/PI)+') scale('+size+')"/>';
+ const defs='<defs><pattern id="diag" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#91cae6"/><path d="M7 0 0 7" stroke="#2474a1" stroke-width="2"/></pattern><g id="canon" stroke="#242921" stroke-width="1.8"><path d="M-19 -5 0 -7V7L-19 5Z" fill="#a56336"/><rect x="-6" y="-13" width="8" height="26" rx="3" fill="#3e342c"/><path d="M-11 -5L13 -4V4L-11 5Q-16 0 -11 -5" fill="#475662"/><path d="M-10 -2H11" stroke="#a9b5b4" stroke-width="1.7"/><path d="M12 -5V5M-6 -5V5" stroke="#242921" stroke-width="3"/><path d="M-6 -10H2M-6 10H2" stroke="#daa15e" stroke-width="2"/></g></defs>';
+ let base='<svg viewBox="0 0 600 478" role="img" aria-label="'+fieldNotes()[fieldPage][0]+'">'+defs;
+ const sight='stroke-dasharray="6 5"';
+ if(full){
+ // The two tangent points on a circular wall delimit the area occluded from both adjacent positions.
+ const c=[160,127],r=48,from=[394,113],side=[135,296],south=[148,173.5];
+ const tangent=([x,y])=>{let dx=x-c[0],dy=y-c[1],a=r*r/(dx*dx+dy*dy),b=Math.sqrt(a-a*a);
+ let get=s=>[c[0]+a*dx+s*b*dy,c[1]+a*dy-s*b*dx];return [get(1),get(-1)].sort((u,v)=>u[0]+u[1]-v[0]-v[1])[0]};
+ const a=tangent(from),b=tangent(side);
+ const m=(from[1]-a[1])/(from[0]-a[0]),n=(side[0]-b[0])/(side[1]-b[1]);
+ const x=(b[0]+n*(a[1]-b[1]-m*a[0]))/(1-n*m),pt=[x,a[1]+m*(x-a[0])];
+ const needle=moved?[278,106]:[x+.17*(160-x),pt[1]+.17*(127-pt[1])];
+ let left='<g id="wing">'+
+ '<path d="M300 127H160V296H118L85 430L220 408.49V355H300" fill="#e2bb79" stroke="#865b2e" stroke-width="3"/>'+
+ '<circle cx="160" cy="127" r="48" stroke="#865b2e" stroke-width="3" fill="#e2bb79"/>'+
+ '<path d="M300 141H174V310H129L103 412L206 395V341H300" fill="#f3d9aa" stroke="#b2854e" stroke-width="2"/>'+
+ '<path d="M160 175A48 48 0 1 1 208 127" fill="none" stroke="#fff4d8" stroke-width="4"/>'+
+ '<g opacity="'+dim+'">'+
+ '<path d="M'+a+'L'+pt+'L'+b+'A48 48 0 0 1 '+a+'" fill="url(#diag)" stroke="#23648b" stroke-width="2"/>'+
+ line(from,pt)+line(side,pt)+line(south,[85,430])+line([220,383],[515,430])+'</g>'+
+ gun(...from,...a)+gun(...side,...b)+gun(...south,85,430)+gun(220,383,515,430)+'</g>';
+ base+=left+'<use href="#wing" transform="translate(600 0) scale(-1 1)"/>';
+ base+=txt(300,176,T('Körbástya','Roundel'),25)+line([236,170],[187,148],'#8a4c26');
+ base+=txt(300,311,T('Olaszbástya','Italian bastion'),25)+line([230,316],[173,360],'#8a4c26');
+ base+=txt(300,245,T('Várudvar','Courtyard'),20,'#916438');
+ if(showFields)base+=txt(455,35,T('Holttér','Blind spot'),22,'#1c527e')+line([455,43],[474,88],'#1c527e');
+ function probeRay(origin){
+ let dx=needle[0]-origin[0],dy=needle[1]-origin[1],cx=origin[0]-160,cy=origin[1]-127;
+ let q=dx*dx+dy*dy,p=dx*cx+dy*cy,det=p*p-q*(cx*cx+cy*cy-r*r);
+ let u=det>0?(-p-Math.sqrt(det))/q:2;
+ if(u>0&&u<1){
+ let X=origin[0]+u*dx,Y=origin[1]+u*dy;
+ return line(origin,[X,Y],'#b6402d',sight)+'<path d="M-5 -5L5 5M-5 5L5 -5" stroke="#b6402d" stroke-width="4" transform="translate('+X+' '+Y+')"/>';
+ }return line(origin,needle,'#00876d',sight)
+ }
+ base+=probeRay(from)+(moved?'':probeRay(side));
+ base+='<circle cx="'+needle[0]+'" cy="'+needle[1]+'" r="7" stroke="white" stroke-width="3" fill="'+(moved?'#047357':'#af3629')+'"/>';
+ base+=txt(135,35,T('Próbapont','Test point'),22,'#943921')+line([135,44],[needle[0],needle[1]-10],'#943921');
+ }else{
+ let wing=ear=>{
+ const outer=ear?141:196;
+ // Tangent from the recess at 196,234 past the tip of the orillon at 141,210.
+ const limit=ear?234-192*24/55:40;
+ let a='<path d="M300 48L'+outer+' 210H196V276L4 355V477H300" fill="#e2bb79" stroke="#865b2e" stroke-width="3"/>'+
+ '<path d="M300 70L'+(outer+34)+' 198H212V287L4 371V477H300" fill="#f3d9aa" stroke="#b2854e" stroke-width="1.7"/>';
+ if(ear)a+='<path d="M141 210H196L214 136Z" fill="#bc733c" opacity=".77"/>';
+ if(showFields)a+='<path d="M196 234L4 '+limit+'V344Z" fill="#90c8e3" opacity=".72" stroke="#2a6385" stroke-width="1.7"/>';
+ return a+gun(196,234,18,293,1.27)
+ };
+ base+=wing(true)+'<g transform="translate(600 0) scale(-1 1)">'+wing(covered)+'</g>';
+ if(showFields)base+=txt(90,265,'α',29,'#144663')+txt(510,264,'β',29,'#144663');
+ base+=txt(105,101,T('Fül','Orillon'),23,'#943921')+line([104,110],[187,196],'#943921');
+ for(let y of [81,137,209,299]){
+ const source=[563,y],goal=[404,234],hitX=404+159*24/(234-y),blocked=covered&&y<234&&hitX<=459;
+ // First contact with the sloping outer face of the orillon.
+ const k=159/162,t=(263-k*(y-48))/(159+k*(234-y)),hit=[563-159*t,y+(234-y)*t];
+ if(showFields)base+=line(source,blocked?hit:goal,blocked?'#af3629':'#266575',sight);
+ if(blocked&&showFields)base+='<circle cx="'+hit[0]+'" cy="'+hit[1]+'" r="5" stroke="white" stroke-width="2" fill="#af3629"/>';
+ base+=gun(...source,...goal,1.08)
+ }
+ base+=txt(300,304,T('Bástya','Bastion'),26)+txt(130,405,T('Füllel','With orillon'),23,'#87441c')+txt(470,405,covered?T('Füllel','With orillon'):T('Fül nélkül','No orillon'),23,'#87441c');
+ base+=line([138,373],[455,373],'#ae834a','stroke-dasharray="2 7"');
+ }
+ return base+'</svg>'
+}
+function fieldPanel(){
+ $('viewModes').hidden=key!=='bastions';
+ $('fieldDiagram').hidden=!isField();
+ $('world3').hidden=isField();
+ $('models3').textContent=T('Forgatható makettek','3D models');
+ $('gunViews').textContent=T('Ágyúk és holtterek','Cannon and blind spots');
+ $('models3').setAttribute('aria-pressed',String(!isField()));
+ $('gunViews').setAttribute('aria-pressed',String(isField()));
+ if(!isField())return;
+ let n=fieldNotes(),i=fieldPage,p=n[i];
+ $('fieldTabs').innerHTML=n.map((x,j)=>'<button aria-pressed="'+(j===i)+'">'+(j+1)+'. '+x[0]+'</button>').join('');
+ Array.from($('fieldTabs').children).forEach((el,j)=>el.onclick=()=>{fieldPage=j;fieldPanel()});
+ $('article').innerHTML='<div class="cap">'+p[0]+'</div><h2>'+p[1]+'</h2><p>'+p[2]+'</p><div class="task"><div class="cap">'+T('Figyeld meg!','Look closer')+'</div>'+p[3]+'</div>';
+ $('fieldPic').innerHTML=fieldSVG();
+ $('fieldAction').textContent=i?(covered?T('Jobb fül elvétele','Remove right orillon'):T('Jobb fül hozzáadása','Add right orillon')):T('Próbapont áthelyezése','Move test point');
+ $('fieldLines').textContent=showFields?T('Segédvonalak elrejtése','Hide guides'):T('Segédvonalak mutatása','Show guides');
+ $('fieldLines').setAttribute('aria-pressed',String(showFields));
+ $('fieldReply').textContent=!showFields?T('Kövesd szemmel a fal körvonalát, majd ellenőrizd a sejtésed a segédvonalakkal!','Trace the walls with your eyes, then turn the guides back on to check your prediction.'):i?(covered?T('Most mindkét szárnyat fül takarja. A piros pontoknál a fal megszakítja a látóvonalat.','Both flanks are now protected. Red dots mark where the wall interrupts a sight line.'):T('A jobb oldali, fedetlen szárny több irányból látható. A két kék mező a látótér különbségét szemlélteti.','The exposed right flank is visible from more directions. The blue areas illustrate the difference.')):(moved?T('A fal előtti próbapont a felső ágyú felől látható. A szaggatott vonal eléri a pontot.','The test point in front of the straight wall is visible from the upper gun. The dashed line reaches it.'):T('A körív mindkét irányból takarja a pontot. A piros keresztek a takarás helyét mutatják.','The curved wall hides the point from both positions. Red crosses mark where the wall blocks the view.'));
+ if(quizState.bastions.a===-1&&quizState.bastions.q!==1){quizState.bastions.q=i?2:0;drawQuiz()}
+ $('prev').disabled=!i;$('next').innerHTML=n[1-i][0]+icon('next');
+}
+$('fieldAction').onclick=()=>{if(fieldPage)covered=!covered;else moved=!moved;showFields=true;fieldPanel()};
+$('fieldLines').onclick=()=>{showFields=!showFields;fieldPanel()};
+$('gunViews').onclick=()=>{diagram=true;syncText()};
+$('models3').onclick=()=>{diagram=false;syncText();if(shownOnce)draw();else{shownOnce=true;resetView()}};
+
+
+function label(id,str){let el=$(id);el.title=str;el.setAttribute('aria-label',str)}
+function button(id,glyph,name,show=false){
+ $(id).innerHTML=icon(glyph)+(show?'<span>'+name+'</span>':'');label(id,name)
+}
+function updateLabels(){
+ button('plan',plan?'cube':'eye',plan?T('Térben','3D view'):T('Felülnézet','Plan view'),true);
+ $('plan').setAttribute('aria-pressed',String(plan));
+ button('markersToggle',pins?'off':'eye',pins?T('Jelölők elrejtése','Hide markers'):T('Jelölők mutatása','Show markers'));
+ $('markersToggle').hidden=!!num;
+ $('markersToggle').setAttribute('aria-pressed',String(pins));
+}
+function syncText(){
+ const all=lessons();lesson=all[key];
+ document.documentElement.lang=language;
+ document.title=lesson.title+' · '+T('Végvárak','Frontier castles')+' v2';
+ try{let u=new URL(location.href);u.searchParams.set('model',key);u.searchParams.set('lang',language);if(isField())u.searchParams.set('view','fields');else u.searchParams.delete('view');history.replaceState(null,'',u.href)}catch(e){}
+ $('brandName').innerHTML=T('Időutazó','Time Traveller')+'<i>.</i>';
+ $('sub').textContent=T('Végvárak','Frontier castles');
+ $('book').href=(location.protocol==='file:'?'https://athoshu.github.io/tankonyv/':'./')+'?lang='+language;
+ button('book','book',T('Tankönyv','Textbook'),true);
+ $('lang').innerHTML=flag()+'<span>'+T('EN','HU')+'</span>';label('lang',T('English','Magyar'));
+ button('help','help',T('Használat és források','Controls and sources'));
+ $('period').innerHTML=(key==='belgrade'?T('Magyar Királyság','Kingdom of Hungary'):T('Királyi Magyarország','Royal Hungary'))+' &nbsp;·&nbsp; '+lesson.year;
+ $('heading').textContent=lesson.title;
+ $('switcher').innerHTML=keys.map(k=>'<button data-k="'+k+'" aria-pressed="'+(k===key)+'">'+all[k].name+'</button>').join('');
+ $('switcher').setAttribute('aria-label',T('Témák','Topics'));
+ for(let b of $('switcher').children)b.onclick=()=>{
+  if(key!==b.dataset.k){key=b.dataset.k;model=makeModel(cv,key)}
+  num=0;plan=false;pins=true;diagram=false;syncText();resetView();
+ };
+ $('pages').setAttribute('aria-label',T('Nézetek','Views'));
+ $('pages').innerHTML=lesson.points.map((p,i)=>'<button title="'+p.title+'" aria-label="'+(i?i+'. '+p.title:T('Áttekintés','Overview'))+'" aria-pressed="'+(num===i)+'">'+(i||T('Áttekintés','Overview'))+'</button>').join('');
+ Array.from($('pages').children).forEach((el,i)=>el.onclick=()=>jump(i));
+ let p=lesson.points[num];
+ $('article').innerHTML='<div class="cap">'+(num?T('Részlet','Detail')+' '+num+' / '+(lesson.points.length-1):T('Áttekintés','Overview'))+'</div><h2>'+p.title+'</h2><p>'+p.text+'</p><div class="task"><div class="cap">'+T('Figyeld meg!','Look closer')+'</div>'+p.task+'</div>';
+ button('prev','prev',T('Előző nézet','Previous view'));
+ $('prev').disabled=num===0;
+ $('next').innerHTML=(lesson.points[num+1]?lesson.points[num+1].title:T('Áttekintés','Overview'))+icon('next');
+ $('markers').innerHTML=lesson.points.slice(1).map((p,i)=>'<button aria-label="'+p.title+'" title="'+p.title+'" class="pin">'+(i+1)+'</button>').join('');
+ Array.from($('markers').children).forEach((el,i)=>el.onclick=()=>jump(i+1));
+ label('cv',lesson.title+', '+p.title+'. '+T('Forgatás a nyílbillentyűkkel, nagyítás és kicsinyítés a + és − billentyűvel.','Use arrow keys to rotate and + or − to zoom.'));
+ button('plus','plus',T('Nagyítás','Zoom in'));
+ button('minus','minus',T('Kicsinyítés','Zoom out'));
+ button('reset','rotate',T('Nézet visszaállítása','Reset view'));
+ $('north').textContent=T('É','N');$('north').parentElement.hidden=key==='bastions';
+ $('hint').innerHTML=icon('move')+T('Húzd a forgatáshoz!','Drag to rotate');
+ $('simplified').textContent=key==='bastions'?T('Sematikus formák','Schematic forms'):T('Szemléltető rekonstrukció','Illustrative reconstruction');
+ $('summary').textContent=T('Használat, a modellek korlátai és források','Controls, limitations and sources');
+ $('instructions').innerHTML=T('Válassz számot a modellen vagy a felette lévő gombsorban. Húzással forgathatsz, a görgővel vagy két ujjal nagyíthatsz. A Shift billentyű nyomva tartásával húzd arrébb a modellt. Billentyűzettel a nyilak, a + és a − használhatók, a 0 visszaállítja a nézetet. Felülnézetben a várak északi oldala felül van.','Choose a number on the model or in the row above. Drag to rotate, scroll or pinch to zoom. Hold Shift and drag to pan. Use the arrow keys and + or − on the keyboard. Press 0 to reset. North is at the top in the castle plan views.');
+ $('method').innerHTML=key==='bastions'?T('A három példa elvi forma. Az óolasz és az újolasz rendszer közti különbséget a bástyák mérete és a köztük lévő fal hossza is befolyásolta. A fül jelenlétéből önmagában nem következtethetünk a korszakra.','The three shapes are illustrative. Bastion size and the length of wall between bastions also helped distinguish the early and later Italian systems. Orillons alone cannot date a defence.'):T('Az ostrom idejét idéző makett a fő várrészek kapcsolatát szemlélteti. A falak nyomvonala, a magasságok, a házak, a tetők és a terep részben feltételezettek. Az arányokat az áttekinthetőséghez igazítottuk.','This model illustrates how the main enclosures were connected during the siege. Wall lines, heights, houses, roofs and terrain are partly conjectural. Proportions have been adjusted for clarity.')+(key==='sziget'?T(' A városrészeket és a hidakat különösen erősen kicsinyítettük.',' The town quarters and bridges are particularly compressed.'):'');
+ $('links').innerHTML=lesson.sources.map(([label,link])=>'<a href="'+link+'" rel="noopener noreferrer" target="_blank">'+label+' ↗</a>').join('');
+ if(key==='bastions')$('method').innerHTML+=T(' Az ágyúk jelképek. A rajzon két kiválasztott helyről vizsgáljuk a falak takarását síkban. A sraffozás csak e két hely közös holtterét mutatja. Más magasságból vagy másik toronyból eltérő terület látszana. A második rajzon a kék mezők a látótér egy részét szemléltetik.','The guns are symbols. The plan compares two viewpoints at one level. Hatching marks the blind spot shared by these two positions. A different height or tower would change the view. In the second diagram the blue areas show part of each field of view.');
+ if(key==='belgrade')$('method').innerHTML+=T(' A partvonal és az épületek elhelyezése elnagyolt. Az elrendezés alapja a 15. század közepét bemutató történeti térkép. A ma is álló folyóparti Nebojša-torony későbbi, ezért a maketten nem szerepel.','The waterfront and buildings are simplified. The layout follows a historical map of the mid-15th century. The surviving riverside Nebojša Tower was built later and is omitted.');
+ updateLabels();drawQuiz();fieldPanel()
+}
+function drawQuiz(){
+ const state=quizState[key],{q,a}=state,[question,options,right,fact]=lesson.quiz[q];
+ $('quiz').innerHTML='<div class="qhead"><div class="cap">'+icon('quiz')+T('Próbáld ki!','Check yourself')+'</div><span>'+(q+1)+' / '+lesson.quiz.length+'</span></div><p>'+question+'</p>'+options.map((opt,i)=>'<button class="choice '+(a<0?'':i===right?'correct':i===a?'wrong':'')+'" aria-pressed="'+(a===i)+'"><span>'+String.fromCharCode(i+65)+'</span>'+opt+'</button>').join('')+'<div role="status" id="feedback"></div>'+(a===-1?'':'<button id="advance" class="btn">'+(q+1===lesson.quiz.length?T('Újrakezdés','Try again'):T('Következő kérdés','Next question'))+'</button>');
+ if(a>=0){
+ $('feedback').innerHTML='<b>'+(a===right?T('Helyes!','Correct!'):T('A helyes betűjel ','The correct answer is ')+String.fromCharCode(65+right)+'.')+'</b> '+fact;
+ $('advance').onclick=()=>{state.q=(q+1)%lesson.quiz.length;state.a=-1;drawQuiz()}
+ }
+ Array.from($('quiz').querySelectorAll('.choice')).forEach((el,i)=>el.onclick=()=>{state.a=i;drawQuiz()})
+}
+function jump(i){num=i;syncText();resetView()}
+function putPins(){
+ $('markers').hidden=!pins||num!==0;
+ let taken=[];
+ if(pins&&!num){
+ Array.from($('markers').children).forEach((el,i)=>{
+ const [x,y]=model.project(lesson.points[i+1].pin);let cy=y-4;
+ for(let [u,v] of taken)if(Math.hypot(x-u,cy-v)<35)cy=v+(cy>v?1:-1)*Math.sqrt(35*35-(x-u)**2);
+ taken.push([x,cy]);el.style.left=x+'px';el.style.top=Math.max(32,cy)+'px';el.hidden=cy<1||cy>cv.clientHeight||x<15||x>cv.clientWidth-15;
+ })
+ }
+ $('rivers').hidden=key!=='belgrade'||!!num||!pins;
+ if(!$('rivers').hidden){
+ let labels=[T('Duna','Danube'),T('Száva','Sava')];
+ [[36,-2,-98],[-109,-1,79]].forEach((p,i)=>{
+ let [x,y,d]=model.project(p),el=$('rivers').children[i];
+ el.textContent=labels[i];el.style.left=x+'px';el.style.top=y+'px';
+ if(!plan&&cv.clientWidth<440&&i===1){y+=12;el.style.top=y+'px'}
+ el.hidden=x<19||y<17||x>cv.clientWidth-19||y>cv.clientHeight-12||model.depth(x,y)>d+4||taken.some(([u,v])=>Math.hypot(u-x,v-14-y)<31);
+ })
+ }
+ $('needle').setAttribute('transform','rotate('+(view[0]*180/PI)+')')
+}
+function draw(fast=false){
+ cancelAnimationFrame(renderID);clearTimeout(settle);
+ renderID=requestAnimationFrame(()=>{
+ if(isField())return;
+ model.paint(view,fast,key==='bastions'?0:num);putPins();
+ if(fast)settle=setTimeout(()=>draw(false),140)
+ });
+}
+function resetView(){
+ view=lesson.points[num].view.slice();
+ if(plan){
+ view[0]=0;view[1]=PI/2;
+ if(!num&&key==='sziget')view.splice(2,5,0,2,0,250,196);
+ if(!num&&key==='belgrade')view.splice(2,5,0,2,-9,270,292);
+ if(!num&&key==='eger')view.splice(2,5,0,2,0,161,256);
+ if(num&&key==='bastions')view[5]=47;
+ if(num===4&&key==='sziget')view[5]=132
+ }
+ if(!num&&cv.clientWidth<560&&key==='sziget'&&!plan)view[6]=293;
+ if(!num&&key==='bastions'&&cv.clientWidth<560&&!plan)view.splice(0,7,1.02,.75,0,1,1,132,147);
+ draw()
+}
+function zoom(d){let m=clamp(view[5]*d,17,model.area*2.7)/view[5];view[5]*=m;view[6]*=m;draw(true)}
+function turn(x,y){
+ if(plan){plan=false;updateLabels()}
+ view[0]-=x*.009;view[1]=clamp(view[1]+y*.009,.05,PI*.5);draw(true)
+}
+function pan(dx,dy){
+ const [a,b]=model.axes(view[0],view[1]);
+ for(let i=0;i<3;i++)view[i+2]=clamp(view[i+2]-(dx*a[i]+dy*b[i])/model.unit(),-model.area*.68,model.area*.68);
+ draw(true)
+}
+let moves=new Map();
+cv.onpointerdown=e=>{if(e.button!==0)return;cv.setPointerCapture(e.pointerId);moves.set(e.pointerId,[e.clientX,e.clientY])};
+cv.onpointermove=e=>{
+ const before=moves.get(e.pointerId);if(!before)return;
+ let dx=e.clientX-before[0],dy=e.clientY-before[1];
+ if(moves.size>1){
+ const [,p]=[...moves].find(([id])=>id!==e.pointerId);
+ zoom(Math.hypot(p[0]-before[0],p[1]-before[1])/Math.max(1,Math.hypot(p[0]-e.clientX,p[1]-e.clientY)));
+ pan(dx/2,dy/2)
+ }else if(e.shiftKey)pan(dx,dy);else turn(dx,dy);
+ moves.set(e.pointerId,[e.clientX,e.clientY])
+};
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>moves.delete(e.pointerId);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY*.0018,-.25,.25)))},{passive:false});
+cv.onkeydown=e=>{
+ let action={ArrowLeft:()=>turn(-15,0),ArrowRight:()=>turn(15,0),ArrowUp:()=>turn(0,12),ArrowDown:()=>turn(0,-12),'+':()=>zoom(.8),'=':()=>zoom(.8),'-':()=>zoom(1.25),'0':resetView}[e.key];
+ if(action){e.preventDefault();action()}
+};
+$('prev').onclick=()=>{if(isField()){fieldPage=0;fieldPanel()}else jump(Math.max(0,num-1))};
+$('next').onclick=()=>{if(isField()){fieldPage=1-fieldPage;fieldPanel()}else jump((num+1)%lesson.points.length)};
+$('plus').onclick=()=>zoom(.78);$('minus').onclick=()=>zoom(1/.78);$('reset').onclick=resetView;
+$('markersToggle').onclick=()=>{pins=!pins;updateLabels();putPins()};
+$('plan').onclick=()=>{plan=!plan;updateLabels();resetView()};
+$('lang').onclick=()=>{language=T('en','hu');try{localStorage.setItem('tar-lang',language)}catch(e){}syncText();draw()};
+$('help').onclick=()=>{$('sources').open=true;$('sources').scrollIntoView();$('summary').focus()};
+let wasNarrow=cv.clientWidth<560;
+window.addEventListener('resize',()=>{
+ let narrow=cv.clientWidth<560;
+ if(narrow!==wasNarrow&&!num&&!plan&&key==='bastions')resetView();else draw(true);wasNarrow=narrow;
+});
+syncText();resetView()
+
+</script></body></html>

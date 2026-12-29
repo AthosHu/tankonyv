@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Világháborúk · Tankönyv v1</title>
+<style>
+:root{--ink:#163e3c;--green:#21675f;--gold:#ab7630;--soft:#667671;--line:#dfded0;--white:#fffdf6;--serif:Georgia,'Times New Roman',serif;color:var(--ink);font:16px Arial,Helvetica,sans-serif;background:#f7f4e9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 10%,#fffdf7,transparent 90%);min-height:100vh}
+button,a,select{color:inherit;font:inherit;touch-action:manipulation;cursor:pointer}
+a{color:var(--green)}button{border:0;background:none;padding:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #c18629;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:normal;text-wrap:balance}
+.wrap{width:min(94%,1500px);margin:auto}
+header{background:#fffcf5f7;box-shadow:0 1px 0 #20382f19;position:sticky;top:0;z-index:11}
+header .wrap,.tools,.brand,.btn,.book,.lang,.box,.pager,.title,.meta,.mid,.foot,.views,.row,.introLink,.tag{display:flex;align-items:center}
+header .wrap{height:70px;justify-content:space-between}
+.brand{gap:12px}
+.brand>span:first-child{width:40px;height:44px;background:var(--ink);border-radius:13px 13px 6px 13px;transform:rotate(-4deg);display:grid;place-items:center}
+.brand svg{height:36px;width:36px;stroke:#f5d47c;stroke-width:2}
+.brand b{font:bold 28px/1 var(--serif);letter-spacing:-.9px}
+.brand b i{font-style:normal;color:var(--gold)}
+.brand small,.cap,.kicker{display:block;font:700 11px/1.35 Arial,sans-serif;letter-spacing:1.65px;text-transform:uppercase}
+.brand small{font-size:9px;margin-top:3px}
+.ver{padding:3px 6px;border:1px solid #dadccf;color:#5a706b;border-radius:6px;align-self:flex-start;font:bold 11px/1 Arial;margin-top:3px}
+.tools{gap:9px}
+.btn,.book,.lang,.box,.views{min-height:39px;background:#fffdf6eb;border:1px solid #d5dacd;justify-content:center;gap:8px;border-radius:10px;font-size:14px;font-weight:600;transition:background .15s,box-shadow .15s}
+.btn,.book,.lang{padding:8px 13px;text-decoration:none;color:var(--ink)}
+.lang svg{width:22px;height:15px;stroke:none;border-radius:2px;box-shadow:0 0 0 1px #0001}
+.box{width:40px}
+.btn:hover,.book:hover,.lang:hover,.box:hover,#switcher button:hover,#pages button:hover,.choice:hover{background:#e8efe7}
+.brand>*+*,.tools>*+*,.btn svg+span,.lang svg+span,.book svg+span{margin-left:8px}
+.brand,.tools,.btn,.book,.lang{gap:0}
+main.wrap{padding:27px 0 55px}
+.intro,.rail,.caption,.pager,#switcher,#pages,.qhead{display:flex;align-items:center;justify-content:space-between}
+.intro{margin:0 0 22px}
+.cap{color:#8f5e25;letter-spacing:1.55px}
+h1{font-size:clamp(34px,3.7vw,55px);line-height:1.1;letter-spacing:-1.3px;margin-top:5px}
+h2{font-size:clamp(26px,2.1vw,36px);line-height:1.12;letter-spacing:-.6px;margin:9px 0 14px}
+#switcher{border:1px solid #d5dacd;padding:4px;background:#fffcf5;border-radius:13px}
+#switcher button,#pages button{font-weight:bold;font-size:14px;border-radius:9px;padding:12px 19px}
+#switcher button[aria-pressed=true],#pages button[aria-pressed=true],#plan[aria-pressed=true],#next{background:var(--ink);color:#fffdf6}
+#next:hover,#switcher button[aria-pressed=true]:hover,#pages button[aria-pressed=true]:hover{background:var(--green)}
+.layout{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(330px,1fr);align-items:start;gap:21px}
+.reader,aside{border-radius:20px;box-shadow:0 9px 36px #52491d0a;border:1px solid var(--line);background:var(--white);overflow:hidden}
+.rail{padding:13px 15px}
+#pages button{border:1px solid var(--line);padding:10px 12px;min-width:40px;height:40px}
+#pages button+button{margin-left:6px}
+.scene{height:clamp(396px,56vh,720px);position:relative;background:linear-gradient(90deg,#a78f510f 1px,transparent 1px) center/30px 30px,linear-gradient(0deg,#a78f510f 1px,transparent 1px) center/30px 30px,radial-gradient(ellipse,#fffcf0,#f6eed9);overflow:hidden;isolation:isolate;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#cv{position:absolute;width:100%;height:100%;left:0;top:0;touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+#cv:focus-visible{outline-offset:-3px}
+.compass{position:absolute;left:15px;top:16px;text-align:center;font:bold 11px Georgia;color:#665d45;pointer-events:none}
+.compass svg{width:37px;height:37px;stroke-width:.7}
+.zoomer{position:absolute;right:13px;top:13px}
+.zoomer button{margin-bottom:5px}
+.zoomer button,#markersToggle{box-shadow:0 2px 6px #43380c0b}
+#markersToggle{position:absolute;bottom:14px;left:14px;width:40px}
+.pin{position:absolute;transform:translate(-50%,-100%);box-shadow:0 3px 8px #2b150d44;border:2px solid white;color:white;width:33px;height:33px;border-radius:50%;background:#a03e25;font:bold 16px Georgia;transition:background .1s}
+.pin:after{display:block;position:absolute;left:9px;bottom:-6px;content:"";border-top:6px solid white;border-left:5px solid transparent;border-right:5px solid transparent}
+.pin:hover,.pin:focus-visible{background:var(--green);z-index:2}
+.caption{font-size:13px;padding:15px 19px;color:#516661}
+#hint svg{margin-right:5px;width:17px}
+#simplified{font-style:italic}
+aside{padding:clamp(19px,2vw,30px)}
+#article p,details p,#instructions{line-height:1.55;font-size:16px;color:#263f3e}
+.task{background:#f3f0e2;border-radius:11px;padding:15px;font-size:15px;line-height:1.42;margin:18px 0}
+.task .cap{margin-bottom:6px}
+.pager{margin:15px 0 20px}
+#next{padding:10px 15px;max-width:84%;font-size:14px}
+#next svg{margin-left:8px}
+#quiz{border-top:1px solid var(--line);padding-top:17px}
+#quiz .cap{color:var(--green)}
+.qhead{font-size:13px;color:#68776c}
+.qhead svg{margin-right:7px}
+#quiz p{font-weight:bold;font-size:15px;line-height:1.4;margin:8px 0 12px}
+.choice{background:#fffef9;border-radius:9px;border:1px solid var(--line);padding:10px 12px;font-size:14px;display:block;text-align:left;width:100%;margin-top:5px}
+.choice span{margin-right:13px;color:#927031;font-weight:bold}
+.choice.correct{color:#1d523b;border-color:#50947c;background:#e4f2e7}
+.choice.wrong{color:#802606;border-color:#bc856d;background:#fcf1e7}
+#feedback{font-size:14px;line-height:1.45;margin-top:8px}
+#advance{margin-top:10px;padding:6px 11px;min-height:33px}
+details{border-block:1px solid var(--line);margin-top:20px;padding:15px 6px 16px;scroll-margin-top:85px}
+summary{font-size:15px;font-weight:bold;cursor:pointer}
+#instructions,details p{max-width:80ch;font-size:15px;margin-top:12px}
+#links a{margin:12px 20px 2px 0;display:inline-block;font-size:14px}
+footer{position:fixed;bottom:0;right:0;font:10px Georgia;color:#5d645e;background:#fffcf4da;z-index:12;padding:5px 9px;border-top-left-radius:9px;pointer-events:none}
+@media(min-width:950px){.reader{position:sticky;top:85px}}
+@media(max-width:949px){.layout{grid-template-columns:1fr;gap:14px}.scene{height:clamp(325px,54vw,518px)}#switcher button{padding:11px 12px}.intro{flex-wrap:wrap}}
+@media(max-width:700px){header .wrap{height:57px}.brand b{font-size:23px}.brand>span:first-child,.book span{display:none}.brand>div{margin-left:0}.tools>*+*{margin-left:4px}.box,.btn,.book,.lang{padding:7px;min-height:36px;font-size:13px}.box{width:36px}.wrap{width:95%}main.wrap{padding-top:13px}.intro{margin-bottom:11px;flex-direction:column;align-items:stretch}.intro>div{margin:3px 5px 11px}.cap{font-size:10px;letter-spacing:1.3px}h1{font-size:31px}#switcher button{flex:1 0 auto;padding:10px 4px;font-size:13px}.reader,aside{border-radius:14px}.rail{padding:9px}.scene{height:clamp(260px,72vw,375px)}#pages button{padding:5px;min-width:32px;height:36px;font-size:13px}#pages button+button{margin-left:3px}#plan svg{display:none}#plan span{margin:0}.compass{top:7px;left:7px}.compass svg{width:27px;height:27px}.zoomer{top:5px;right:5px}.zoomer .box,#markersToggle{width:32px;height:32px;min-height:32px;padding:5px}#markersToggle{bottom:6px;left:6px}.caption{font-size:11px;padding:9px}.pin{font-size:14px;width:29px;height:29px}.pin:after{left:7px}.caption svg{display:none}aside{padding:17px}#article p{font-size:15px}h2{font-size:26px;margin:7px 0}}
+@media(max-width:370px){#pages button{min-width:28px;padding:4px;font-size:12px}.rail{padding:6px}#plan{font-size:12px}.brand small{letter-spacing:.5px;font-size:8px}.brand b{font-size:20px}.lang svg{display:none}.lang span{margin-left:0!important}.caption{font-size:10px}footer{font-size:9px}}
+
+@media(max-width:700px){.brand b{font-size:20px}.book span,.lang svg{display:inline}.book svg{display:none}.book svg+span{margin:0}.lang span{margin-left:5px!important}.lang svg{width:17px}.brand>*+*{margin-left:4px}.ver{font-size:10px;padding:3px 4px}}
+@media(max-width:407px){.brand b{font-size:17px}.brand small{letter-spacing:.5px;font-size:8px}.lang,.book{padding-inline:6px;font-size:12px}.ver{margin-top:0}}
+@media(max-width:352px){.brand b{font-size:16px;display:block;max-width:76px;line-height:.95}.brand small{display:none}.tools>*+*{margin-left:3px}}
+
+.rail{display:flex;flex-wrap:wrap;row-gap:7px;column-gap:4px}
+#section{color:var(--ink);background:#f8eed5;border-color:#cdbb8b}
+#section:hover{background:#ebd39b}
+#actions{display:flex;align-items:center;margin-left:auto}
+#actions>*+*{margin-left:5px}
+#mode{position:absolute;left:13px;top:15px;background:#fff9e8e8;box-shadow:0 2px 6px #372c1912;border:1px solid #d6c6a9;border-radius:7px;text-transform:uppercase;letter-spacing:1.55px;font:bold 11px/1.3 Arial;padding:7px 10px;color:#785321;pointer-events:none}
+#maplabels{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;padding:9px 5px 1px}
+#maplabels button{display:inline-flex;align-items:center;margin:3px 4px;font:bold 14px/1.2 Arial;background:#faf6eb;border:1px solid #d9d4c6;border-radius:7px;padding:6px 9px}
+#maplabels button:hover{background:#f0e2c6}
+#maplabels button:before{content:attr(data-ix);border-radius:50%;width:21px;height:21px;display:grid;place-items:center;background:#a03e25;color:white;font:700 14px/1 Georgia;margin-right:6px}
+#maplabels button:nth-child(1):before,.pin.group0{background:#2b5d82}
+#maplabels button:nth-child(2):before,.pin.group1{background:#875126}
+#maplabels button:nth-child(3):before,.pin.group2{background:#444e42}
+#context{padding:18px 22px 21px;display:flex;align-items:center;margin-top:18px;border:1px solid var(--line);border-radius:15px;background:#eaf0e8}
+#context h2{flex:1;margin:0;font-size:26px;line-height:1.17}
+#context p{flex:2;line-height:1.49;font-size:16px;margin-left:20px}
+#article p,details p,#context p,#instructions{text-align:justify;hyphens:auto}
+@media(min-width:950px){.reader{top:80px}}
+@media(max-width:1110px){#actions span{margin-left:0}#actions svg{display:none}#actions button{font-size:13px;padding:6px 10px}#pages button{min-width:36px;padding:9px 8px}#pages button+button{margin-left:4px}}
+@media(max-width:880px){#context{display:block}#context p{margin:8px 0 0}.intro>div{margin-bottom:10px}}
+@media(max-width:700px){#pages button{min-width:32px;padding:6px 7px}#maplabels button{font-size:12px;padding:6px 7px;margin:2px 3px}#maplabels button:before{width:18px;height:18px;font-size:12px;margin-right:4px}#mode{top:8px;left:8px;font-size:10px;padding:4px 7px}.caption{font-size:11px}#context h2{font-size:23px}#context p{font-size:15px}#context{padding:15px}}
+@media(max-width:530px){#actions{margin:0 auto;width:100%;justify-content:center}#actions button{padding:7px 10px;flex:1;min-height:33px}#pages{flex:1}#pages button{padding:5px;flex:1}#pages button:first-child{flex:1.4}}
+@media(max-width:380px){#maplabels button{font-size:11px;margin:2px 1px;padding:6px 4px}#pages button{padding:4px 2px;min-width:25px}#maplabels button:before{margin-right:3px;width:16px;height:16px;font-size:11px}.caption{font-size:10px}}
+
+
+@media(max-width:530px){#pages button:first-child{min-width:94px;flex:none}#pages button{margin-right:0}}
+@media(max-width:360px){#pages button:first-child{min-width:81px}}
+
+
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><div class="brand"><span><svg viewBox="0 0 40 40"><path d="M4 30l6-15 9 2 9-6 7 11 1 9-12 3-10-5-10 1Zm10-1 5-12m5 17 4-23M11 24l7-1 7 2 7-5"/></svg></span>
+<div><b id="brandName">Időutazó<i>.</i></b><small id="sub">Világháborúk</small></div><span class="ver">v1</span></div>
+<nav class="tools"><a class="book" target="_top" id="book" href="https://athoshu.github.io/tankonyv/?lang=hu"></a><button class="lang" id="lang"></button><button class="box" id="help"></button></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><div><div class="cap" id="period"></div><h1 id="heading"></h1></div><nav id="switcher"></nav></div>
+<section class="layout">
+<div class="reader">
+<div class="rail"><nav id="pages"></nav><div id="actions"><button class="btn" id="section"></button><button class="btn" id="plan"></button></div></div>
+<div class="scene" id="scene">
+<canvas id="cv" tabindex="0"></canvas>
+<div id="markers"></div><div id="mode"></div>
+<div class="compass" aria-hidden="true"><div id="north"></div><svg viewBox="-20 -20 40 40"><circle r="17"/><path d="M0 -20v40M-20 0h40"/><path id="needle" d="M0 -17 5 10 0 5 -5 10Z" fill="currentColor"/></svg></div>
+<div class="zoomer"><button id="plus" class="box"></button><button id="minus" class="box"></button><button id="reset" class="box"></button></div>
+<button class="btn" id="markersToggle"></button>
+</div>
+<div id="maplabels"></div><div class="caption"><span id="hint"></span><span id="simplified"></span></div>
+</div>
+<aside>
+<div id="article" aria-live="polite"></div>
+<div class="pager"><button class="box" id="prev"></button><button class="btn" id="next"></button></div>
+<section id="quiz"></section>
+</aside>
+</section>
+<section id="context"></section><details id="sources"><summary id="summary"></summary><div id="instructions"></div><p id="method"></p><div id="links"></div></details>
+</main><footer>Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.</footer>
+
+<script>
+"use strict";
+// Coordinates are in approximate metres. The west façade faces +Z.
+const PI=Math.PI,TAU=PI*2, sin=Math.sin,cos=Math.cos,clamp=(n,a,b)=>Math.max(a,Math.min(n,b));
+const stone=0xe6d4b8,face=0xf3e3c9,light=0xffefd2,cream=0xefe0c5,trim=0xc6b397,shade=0x988369,shadow=0x635951,dark=0x353544,
+ slate=0x587189,cap=0x849ca9,metal=0x40576b,edge=0xa9bbc0,wood=0x644337,gold=0xd9a044,copper=0x509084;
+function makeModel(canvas,key,cut=true){
+const isJak=false;
+let data=new Float32Array(12*135000),pointer=0,origin=[0,0,0],ca=1,sa=0,tier=0,part=0;
+function at(x,y,z,angle,fn){
+ const o=origin,u=ca,v=sa;
+ origin=world(x,y,z);ca=cos(angle)*u-sin(angle)*v;sa=sin(angle)*u+cos(angle)*v; fn();origin=o;ca=u;sa=v;
+}
+function world(x,y,z){return [origin[0]+x*ca+z*sa,origin[1]+y,origin[2]-x*sa+z*ca]}
+function tri(a,b,c,k){
+ let d=data,i=pointer;
+ for(const p of [a,b,c]){d[i++]=origin[0]+p[0]*ca+p[2]*sa;d[i++]=origin[1]+p[1];d[i++]=origin[2]-p[0]*sa+p[2]*ca}
+ d[i++]=k;d[i++]=tier;d[i++]=part;pointer=i;
+}
+function quad(a,b,c,d,k){tri(a,b,c,k);tri(a,c,d,k)}
+function fine(f){let o=tier;tier=1;f();tier=o}
+function detail(n,f){let o=part;part=n;f();part=o}
+function flat(x,y,z,w,h,k){quad([x-w/2,y,z],[x+w/2,y,z],[x+w/2,y+h,z],[x-w/2,y+h,z],k)}
+function solid(a,b,k,base=true){
+ let n=a.length;
+ for(let i=0;i<n;i++){let j=(i+1)%n;quad(a[i],a[j],b[j],b[i],k)}
+ for(let i=2;i<n;i++){tri(b[0],b[i-1],b[i],k);if(base)tri(a[0],a[i-1],a[i],k)}
+}
+function box(x,y,z,w,h,d,k=stone,bevel=0){
+ const corners=(X,Y,Z)=>[[x-X,Y,z-Z],[x+X,Y,z-Z],[x+X,Y,z+Z],[x-X,Y,z+Z]];
+ solid(corners(w/2,y,d/2),corners(w/2-bevel,y+h,d/2-bevel),k);
+}
+function cone(x,y,z,r,h,R,n=8,k=stone,ang=PI/n){
+ let a=[],b=[];
+ for(let i=0;i<n;i++){
+ let u=sin(TAU*i/n+ang),v=cos(TAU*i/n+ang);
+ a.push([x+r*u,y,z+r*v]);b.push([x+R*u,y+h,z+R*v]);}
+ solid(a,b,k,false)
+}
+function beam(a,b,w,k,depth=w){
+ let dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],len=Math.hypot(dx,dy,dz);if(len<.0001)return;
+ dx/=len;dy/=len;dz/=len;let f=Math.hypot(dx,dy),u=f?-dy/f:1,v=f?dx/f:0;
+ let corners=(p)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[p[0]+(i*w*u-j*depth*v*dz)/2,p[1]+(i*w*v+j*depth*u*dz)/2,p[2]+j*depth*f/2]);
+ solid(corners(a),corners(b),k,false)
+}
+function stick(x,y,z,X,Y,w,k){let u=y-Y,v=X-x,a=.5*w/Math.hypot(u,v);u*=a;v*=a;quad([x+u,y+v,z],[X+u,Y+v,z],[X-u,Y-v,z],[x-u,y-v,z],k)}
+function arcPts(x,y,z,r,h,rise,n=7){
+ const t=[[x-r,y,z],[x-r,y+h,z]],c=(rise*rise-r*r)/(2*r),R=r+c,beta=Math.atan2(rise,c);
+ for(let i=1;i<=n;i++){let b=beta*i/n;t.push([x+c-R*cos(b),y+h+R*sin(b),z])}
+ for(let i=n-1;i>=0;i--){let b=beta*i/n;t.push([x-c+R*cos(b),y+h+R*sin(b),z])}
+ t.push([x+r,y,z]);return t
+}
+function arch(x,y,z,r,h,rise,k,n=7){
+ let t=arcPts(x,y,z,r,h,rise,n);for(let i=2;i<t.length;i++)tri(t[0],t[i-1],t[i],k)
+}
+function mould(x,y,z,r,h,rise,w,k,d=0,n=7) {
+ let a=arcPts(x,y,z,r,h,rise,n),b=arcPts(x,y,z+d,r+w,h,rise+w*1.14,n);
+ for(let i=1;i<b.length;i++)quad(a[i-1],a[i],b[i],b[i-1],k);
+}
+function disk(x,y,z,r,k,n=14){
+ for(let i=0;i<n;i++){let a=i*TAU/n,b=(i+1)*TAU/n;tri([x,y,z],[x+r*cos(a),y+r*sin(a),z],[x+r*cos(b),y+r*sin(b),z],k)}
+}
+// Schematic models of the Western Front and an interwar French fort.
+const dirt=0x9b7753,clay=0xbc9361,plank=0x976747,oak=0x694930,mud=0x74513c,iron=0x424542,steel=0x6a7266,grass=0x91a061,cement=0xb3aea0;
+let seed=47825;function rnd(){return (seed=seed*16807%2147483647)/2147483647}
+function choose(...arr){return arr[Math.floor(rnd()*arr.length)]}
+const both=[-1,1];
+function along(a,b,fn){
+ let [x,z]=a,[X,Z]=b;at((x+X)/2,0,(z+Z)/2,-Math.atan2(Z-z,X-x),()=>fn(Math.hypot(X-x,Z-z)))
+}
+function member(x,y,z,X,Y,Z,w,k){beam([x,y,z],[X,Y,Z],w,k)}
+function tree(x,y,z,h){
+ let k=choose(0x536e45,0x697f4f,0x476446,0x7d8b49,0x465b3f);
+ cone(x,y,z,h*.045,h*.43,h*.025,5,oak);
+ cone(x,y+.22*h,z,h*.13,h*.31,h*.29,7,k);cone(x,y+.52*h,z,h*.29,h*.31,h*.21,7,k);cone(x,y+.825*h,z,h*.21,h*.21,h*.013,7,k)
+}
+function stump(x,z,h){
+ at(x,0,z,rnd()*TAU,()=>{
+  cone(0,-.17,0,.29,h,.11,6,0x493a2b);
+  for(let m of both){
+   let a=rnd(),b=rnd();
+   member(0,.37*h,0,m*a*1.1,.55*h,m*b,.138,0x4b372a);
+   member(m*a*1.1,.55*h,m*b,m*a*.9,.76*h,m*b*1.3,.09,0x5e4430);
+   member(0,.72*h,0,m*b*.73,h*.89,-m*.38,.11,0x553f2e)
+  }
+  member(0,h-.3,0,.1,h+.25,.13,.09,0xe3b480)
+ })
+}
+function worker(x,y,z,θ,k,helm=steel){
+ at(x,y,z,θ,()=>{
+  for(let m of both){
+   box(m*.117,.04,.025,.17,.12,.33,0x382f2a);
+   box(m*.117,.15,0,.175,.65,.215,k);
+   member(m*.22,1.35,0,m*.32,1.09,-.02,.16,k);member(m*.32,1.09,-.02,m*.26,.91,.16,.15,k);
+   box(m*.26,.83,.16,.12,.105,.1,0xc38963)
+  }
+  box(0,.72,0,.465,.66,.34,k,.036);
+  box(0,1.02,0,.47,.093,.37,0x49382d);
+  box(0,1.18,-.21,.3,.28,.14,0x6b5c42,.025);
+  cone(0,1.34,0,.123,.27,.15,7,0xbb835c);
+  box(0,1.46,.133,.05,.058,.048,0xc8865c);
+  cone(0,1.58,0,.24,.055,.23,10,helm);
+  cone(0,1.63,0,.177,.14,.08,9,helm)
+ })
+}
+function crate(x,y,z,k=plank){
+ box(x,y,z,.82,.59,.63,k);
+ for(let m of both){
+  box(x+m*.286,y-.006,z,.09,.62,.666,oak);flat(x,y+.13,z+m*.32,.24,.2,0xefdba5)
+ }
+}
+function trenchWall(x,z,rot,bags,side){
+ at(x,0,z,rot,()=>{
+  quad([-.8,-1.62,0],[.8,-1.62,0],[.8,0,0],[-.8,0,0],mud);
+  for(let j=0;j<5;j++)box(0,-1.6+j*.32,-.016,1.596,.302,.05,choose(0x886142,0x7d573c,0x9e704c,0x785138));
+  box(-.68,-1.6,-.072,.106,1.75,.12,oak);
+  if(!bags)return;
+  detail(side,()=>{
+  for(let j=0;j<2;j++)for(let v=0;v<2;v++){
+   let k=choose(0xc5ac78,0xbca16c,0xc8aa72,0xb19565),t=(v-.5)*.8+j*.083;
+   at(t,.193*j,.194+rnd()*.068,rnd()*.11-.06,()=>{
+    box(0,.01,0,.776,.156,.52,k,.034);
+    box(0,.145,0,.71,.075,.46,k,.07);
+    fine(()=>box(0,.027,0,.8,.083,.55,0xb39966,.009))
+   })
+  }
+  })
+ })
+}
+function wire(x,z,steps){
+ let last=null;
+ for(let j=0;j<=steps;j++){
+  const y=1.06+rnd()*.42,X=x+(rnd()-.5)*1.13,Z=z+2.55*j;
+  const a=[X,y,Z];
+  member(X,-.24,Z,X-.18,y,Z,.124,oak);
+  member(X-.3,.07,Z-.2,X+.3,.79,Z+.2,.075,0x604330);
+  if(last){
+   const b=[X-.12,.31,Z],c=[last[0],.34,last[2]];
+   beam(a,last,.052,iron);
+   beam(b,c,.053,iron);beam(a,c,.046,iron);beam(last,b,.047,iron);
+   fine(()=>{for(let k=1;k<9;k++){let t=k/9,A=(1-t)*X+t*last[0],Y=(1-t)*y+t*last[1],B=(1-t)*Z+t*last[2];
+    member(A-.105,Y+.132,B+.08,A+.105,Y-.132,B-.08,.032,iron)
+   }})
+  }
+  last=a
+ }
+}
+function trenchTerrain(){
+ const pocks=[[-1.2,0,3.8],[5.3,-4.7,2.1],[-4.8,-7,3.15],[.4,-12,1.65],[-4,-16.2,2],[4.6,-15.7,2.74],[4.1,4,2.1],[.5,8,2.7],[-5.5,10,1.8],[-1.4,16,2.1],[5,14,2.45],[-6.3,4,1.2],[1,-6,1.7],[6.8,-.4,1],[-6.5,-1,1.35]];
+ let surface=[];
+ for(let i=0;i<=32;i++)for(let j=0;j<=80;j++){
+  let x=(i-16)*.5+(i===0||i===32?0:(rnd()-.5)*.32),z=(j-40)*.5+(j===0||j===80?0:(rnd()-.5)*.32);
+  let y=0,d=80;
+  for(let [X,Z,r] of pocks){
+   let h=Math.hypot(x-X,z-Z)/r;d=Math.min(d,h);
+   y+=h>1?0:h<.83?r*(h**1.4-.58)*.76:r*(1-h)*.75;
+  }
+  y+=(rnd()-.47)*.17;
+  if(i===0||j===0||i===32||j===80)y=0;
+  let p=[x,y,z],q=surface[j],k=d<.7?choose(0x806249,0x75543b,0x805b40):d<1.17?choose(0xa47c50,0x976a41,0x906944):choose(0xb18857,0xa27d56,0xaa8459,0xac835a);
+  if(i>0&&j>0){tri(surface[j-1],prev,q,k);tri(p,surface[j-1],q,k)}
+  var prev=q;surface[j]=p;
+ }
+ for(let [x,z,r] of pocks){
+  if(r>2.2){
+   let depth=-r*.241;
+   const point=t=>[x+cos(t)*r*(.43+.03*sin(5*t)),depth,z+r*.414*sin(t)];
+   for(let j=0;j<21;j++)tri([x,depth,z],point(j*TAU/21),point((j+1)*TAU/21),0x6a8681);
+   for(let j=-2;j<3;j++){
+    let sx=x+sin(j*3.25)*r*.35,sz=z+j*r*.092;
+    tri([sx-r*.122,depth+.005,sz],[sx+r*.114,depth+.005,sz],[sx+r*.079,depth+.005,sz+r*.025],0x9ca79c);
+   }
+  }
+  for(let i=0;i<16;i++){
+   let t=rnd()*TAU,d=r*(1.04+rnd()*.18);
+   cone(x+d*cos(t),-.04,z+d*sin(t),rnd()*.18+.08,.13+rnd()*.12,.07,5,choose(0x8e674b,0x866445,0x9a7450));
+  }
+ }
+ for(let m of both)quad([-8,-1.6,m*20],[8,-1.6,m*20],[8,0,m*20],[-8,0,m*20],dirt);
+ for(let [x,z,h] of [[-5,-11.7,3.1],[-5.7,1.4,4.2],[5.6,-9.6,4],[4.3,9.3,2.65],[-6.1,15.8,4.3],[6.6,18.3,3.85]])stump(x,z,h)
+}
+function trenches(){
+ box(0,-4,0,59.2,2.4,40,0x846047);
+ box(0,-3.3,0,59.2,.22,40,0x6f4b39);
+ box(0,-2.27,0,59.2,.18,40,0xa67a56);
+ trenchTerrain();
+ for(let side of both){
+  let G=new Map(),code=side<0?1:3;
+  const mark=(x,z,v)=>G.set(x+':'+z,v),id=(x,z)=>G.get(x+':'+z)||0;
+  const r=side<0?1:-1;
+  for(let z=-12;z<=12;z++){
+   const k=((z*r+12)%6),i=(z*r+12)%9;
+   mark(k<2?10:8,z,1);if(k===1||k===2){mark(8,z,1);mark(9,z,1);mark(10,z,1)}
+   if(k===5&&z*r!==12){mark(9,z,1);mark(10,z,1)}
+   mark(i<3?15:16,z,2);
+   if(i===2||i===8)mark(i===2?16:15,z,2)
+  }
+  for(let v of [-1,1]){
+   let z=v*6*r;
+   for(let x=10;x<=15;x++)mark(x,z+(x<13?0:2*r),3);
+   mark(13,z,3);mark(13,z+r,3);mark(16,z+2*r,3)
+  }
+  for(let x=6;x<=18;x++)for(let z=-12;z<=12;z++){
+   let X=side*x*1.6,Z=z*1.6,t=id(x,z);
+   if(t){
+    let cross=t===3&&!!id(x-1,z);
+    at(X,-1.595,Z,cross?PI*.5:0,()=>{
+     box(0,.017,0,.9,.09,1.6,oak);for(let n=0;n<5;n++)box(0,.102,(n-2)*.32,.93,.056,.285,choose(0xc19760,0xb58959,0xa97f57));
+    });
+    for(let [dx,dz,rot] of [[0,1,0],[0,-1,PI],[1,0,side*PI/2],[-1,0,-side*PI/2]]){
+     if(id(x+dx,z+dz)||z+dz>12||z+dz<-12)continue;
+     trenchWall(X+dx*side*.8,Z+dz*.8,rot,t===1&&(dx!==1||rnd()<.63)||t===2&&dx===-1,code)
+    }
+    if(t===1&&x===8&&!id(x-1,z)){
+     box(X-side*.47,-1.6,Z,.46,.54,1.57,0x674832);box(X-side*.47,-1.06,Z,.5,.065,1.57,0xa57b54);
+    }
+    continue
+   }
+   let k=x>=17||x>=12&&x<=14?choose(0x948456,0x918351,0x908151,0x9d8a56,0x998956):choose(0x99774e,0x9d7c51,0x9e7b54,0x9a7849);
+   quad([X-.8,0,Z-.8],[X-.8,0,Z+.8],[X+.8,0,Z+.8],[X+.8,0,Z-.8],k);
+   if(Math.abs(z)===12)quad([X-.8,0,Z+Math.sign(z)*.8],[X+.8,0,Z+Math.sign(z)*.8],[X+.8,-1.6,Z+Math.sign(z)*.8],[X-.8,-1.6,Z+Math.sign(z)*.8],dirt);
+   if(x===18)quad([X+side*.8,0,Z-.8],[X+side*.8,0,Z+.8],[X+side*.8,-1.6,Z+.8],[X+side*.8,-1.6,Z-.8],dirt);
+   if(x>=11)for(let n=0;n<2;n++){
+    let a=X+(rnd()-.5),b=Z+(rnd()-.5);
+    cone(a,-.08,b,.15+rnd()*.27,.097+rnd()*.094,.051,5,choose(0x806e40,0x61693a,0xb09562));
+   }
+  }
+  detail(2,()=>{wire(side*9.7,-19,15);wire(side*11,-17.8,14)});
+  let coat=side<0?0x5b7c97:0x586656;
+  for(let z of [-8,-3,3,9]){
+   let x=id(8,z*r)?8:10;
+   worker(side*x*1.6,-1.443,r*z*1.6,-side*PI/2,coat,side<0?0x465d75:iron);
+  }
+  worker(side*12*1.6,-1.443,-6*r*1.6,side*PI/2,coat);
+  worker(side*16*1.6,-1.443,2*r*1.6,0,coat);
+  for(let z of [-9,-3,3,9])stump(side*28.3,z*1.6,1.35+rnd()*3);
+  for(let z of [-4,6,11])crate(side*27.9,.015,z*1.6);
+ }
+}
+
+function cloche(x,y,z,m=1){
+ at(x,y,z,0,()=>{
+  cone(0,0,0,1.52*m,.21*m,1.47*m,20,cement);
+  cone(0,.19*m,0,1.19*m,1.4*m,1.18*m,20,0x59614e);
+  cone(0,1.59*m,0,1.18*m,.47*m,.9*m,20,0x5c6048);
+  cone(0,2.06*m,0,.9*m,.17*m,.35*m,20,0x666e54);
+  for(let i=0;i<5;i++)at(0,0,0,TAU*i/5,()=>{
+   box(0,.77*m,1.13*m,.52*m,.42*m,.15*m,0x373d36);
+   box(0,.85*m,1.19*m,.36*m,.235*m,.112*m,0x1e2723);
+  })
+ })
+}
+function fortBlock(x,z,large,entrance=false){
+ const w=large?15:10,h=entrance?4.7:3.05,d=large?9:7;
+ at(x,0,z,0,()=>{
+ box(0,-.17,0,w,h,d,0x9c9b8c,.39);
+ box(0,h-.23,0,w-.72,.7,d-.63,cement,.29);
+ box(0,h+.47,0,w-1.42,.19,d-1.32,0x87904f,.05);
+ for(let m of both)box(m*(w/2-.65),0,d*.5-.46,1.25,h-.22,1.34,0xaca998,.19);
+ for(let m of both){
+  for(let j=0;j<4;j++)box(m*(w/2-1.41),.36+j*.51,d*.5-.006-j*.044,.9,.09,.13,0x6b7063);
+ }
+ if(entrance){
+  box(0,0,d*.5-.23,5.7,3.83,.81,0xa4a293);
+  box(0,0,d*.5+.15,4.79,3.32,.35,0x545e59);
+  box(0,0,d*.5+.34,4.29,3.12,.17,0x323d38);
+  for(let m of both){
+   box(m*1.6,0,d*.5+.42,.93,3.17,.23,0x6f7866);
+   for(let j=1;j<5;j++)box(m*1.6,j*.64,d*.5+.53,.93,.068,.09,0x384443);
+   box(m*4.17,1.63,d*.5-.1,1.75,1.38,.49,0x5d625e);
+   box(m*4.17,1.91,d*.5+.12,1.46,.78,.26,0x383c3c);
+   for(let j=-2;j<3;j++)box(m*4.17+.28*j,1.96,d*.5+.24,.068,.68,.054,0x9a9e85);
+  }
+  cloche(-4.3,h+.63,-1,1);
+  box(3.82,h+.67,-.89,3.2,1.1,2.64,0x767a6e,.14);
+  box(3.82,h+1.67,-.89,3.5,.4,2.94,cement,.12);
+  for(let j=-3;j<=3;j++)box(3.82+.37*j,h+.85,.39,.2,.62,.22,0x363f39)
+ }else{
+  for(let s of both){
+   box(s*w*.2,.75,d*.5-.26,2.15,1.41,.63,0x737969);
+   box(s*w*.2,1.04,d*.5+.044,1.63,.88,.25,0x474b44);
+   box(s*w*.2,1.28,d*.5+.153,1.2,.39,.19,0x192727);
+  }
+  if(large){
+   cloche(-4.7,h+.62,-.52,.88);
+   cone(1.42,h+.63,-.23,3.13,.3,2.88,24,cement);
+   cone(1.42,h+.92,-.23,2.65,.21,2.57,24,0x4b4d40);
+   cone(1.42,h+1.12,-.23,2.19,1.76,2.19,24,0x626755);
+   cone(1.42,h+2.86,-.23,2.27,.25,2.19,24,0x393e39);
+   cone(1.42,h+3.1,-.23,2.19,.39,1.31,24,0x6d715d);
+   for(let m of both)member(1.42+.45*m,h+1.85,1.84,1.42+.45*m,h+2.42,4.98,.293,0x4d523e);
+  }else cloche(.48,h+.6,0)
+ }
+ })
+}
+function shaft(x){
+ box(x,-10,-4.58,4.8,10,.39,0x5d6866);
+ for(let m of both){
+  box(x+m*2.35,-15,-2.14,.28,15,4.28,cement);
+  box(x+m*2.45,-15,.08,.28,15,.19,0xdccbb3);
+  box(x+m*1.73,-15,-2.44,.22,15,.22,0x3f524f);
+ }
+ box(x+.42,-15,-2.52,.13,15,.2,steel);
+ for(let j=0;j<35;j++)box(x+1.09,-14.5+j*.42,-2.36,1.22,.068,.31,0xbfb8a2);
+ box(x-.6,-7.2,-2.63,1.8,2.98,2.11,0x3c4748);
+ box(x-.6,-6.99,-1.54,1.59,2.43,.31,0xba7935);
+ for(let j=-1;j<2;j++)box(x-.6+.39*j,-6.7,-1.355,.092,2.09,.077,0xe4b55c);
+ for(let j=-2;j<3;j++)box(x-.6+.39*j,-4.22,-2.7,.05,4.22,.09,0x323b3b);
+ for(let m of [1,2,3])box(x-.58,-7.23+.6*m,-1.345,1.61,.086,.057,0x644d34)
+}
+function generator(x,y,z){
+ at(x,y,z,0,()=>{
+  box(0,0,0,5.87,.35,2.2,0x858d84);
+  box(-.63,.34,0,4.13,1.5,1.61,0x3b675b,.16);
+  for(let j=0;j<5;j++){
+   let c=-2.2+j*.76;
+   box(c,1.8,0,.61,.52,1.29,0x678879,.05);
+   box(c,.79,.79,.44,.74,.28,0x2a534c,.033);
+   member(c,2.3,-.25,c,2.8,-.25,.18,0x684d34);
+   disk(c,1.43,.971,.119,0xdeddb9,12);
+   box(c,.87,.94,.068,.37,.09,0xc3813f);
+  }
+  member(-2.51,2.79,-.25,1.66,2.79,-.25,.26,0x845d39);
+  member(1.66,2.79,-.25,1.66,4,-.25,.26,0x845d39);
+  box(1.87,.42,.015,1.74,1.22,1.38,0x344c47,.07);
+  for(let j=0;j<8;j++)box(1.26+j*.182,.51,-.034,.112,1.5,1.6,0x466359,.11)
+ })
+}
+function cot(x,z){
+ at(x,-15,z,0,()=>{
+  for(let i of both)for(let k of both)box(i*1.11,0,k*.46,.088,2.57,.087,0x525858);
+  for(let y of [.37,1.57]){
+   box(0,y,0,2.29,.21,.97,0x594e40);
+   box(0,y+.19,0,2.15,.12,.87,0xede2bf,.04);box(-.74,y+.3,0,.48,.12,.7,0xf5ebd2,.044);
+   box(.46,y+.28,0,1.27,.091,.93,0x607a78)
+  }
+ })
+}
+function train(x,z){
+ for(let j=0;j<3;j++){
+  at(x+j*3.48,-14.83,z,0,()=>{
+   for(let m of both)for(let n of both){
+    disk(m*.97,.31,n*.69,.315,0x343632);
+    disk(m*.97,.31,n*.706,.163,0xa79678)
+   }
+   box(0,.51,0,3.44,.29,1.62,0x45473f);
+   if(j===0){
+    box(0,.76,0,3.25,.76,1.61,0xb34b2b,.077);
+    box(.58,1.43,.02,1.87,.48,1.52,0xbd5030,.085);
+    for(let i of both)for(let m of both)box(-.94+m*.62,1.42,.65*i,.093,1.49,.1,iron);
+    box(-.94,2.87,0,1.65,.14,1.68,0x3f443e,.04);
+    box(-.91,3.01,0,.76,.19,.64,0x83684b);
+    member(-.91,3.2,0,.49,3.74,0,.096,iron);
+    member(.49,3.74,0,-.91,4.07,0,.096,iron);
+    box(-.91,4.07,0,1.14,.13,.25,0x473e2b);
+    for(let n=0;n<6;n++)box(n*.185+.11,1.09,.798,.093,.5,.122,0x662e26);
+    disk(1.394,1.21,.813,.112,0xffdb77)
+   }else{
+    for(let m of both){box(0,.77,m*.81,3.24,.39,.076,0x98603f);crate(m*.93,1.02,0);crate(0,1.02,0);if(j===2)crate(m*.42,1.62,0)}
+   }
+  })
+ }
+}
+function earth(x,w,y,h,z=-3,d=6){
+ box(x,y,z,w,h,d,0xaf8056);
+ const shadeZ=z+d/2+.011;
+ let u=x-w/2;
+ for(let j=0;j<Math.ceil(w/2);j++){
+  let t=Math.min(2,x+w/2-(u+j*2));
+  for(let n=0;n<Math.ceil(h/1.5);n++){
+   let v=y+n*1.5,H=Math.min(1.5,y+h-v);let k=n%4===0?0xa4764c:n%4===1?0xab7b50:n%4===2?0xb48356:0xb18458;
+   flat(u+j*2+t/2,v,shadeZ,t,H,k)
+  }
+ }
+ fine(()=>{for(let j=0;j<w*h*.29;j++){
+  let X=x+w*(rnd()-.5),Y=y+rnd()*h;
+  tri([X-.11,Y,shadeZ+.01],[X+.19,Y,shadeZ+.01],[X,Y+.11,shadeZ+.01],choose(0x865735,0xcc9868))
+ }})
+}
+function maginot(){
+ // Longitudinal section. The bottom gallery and its side rooms are brought onto a single plane.
+ box(0,-18,-15,72,17.42,18,0xa77b55);
+ box(0,-.58,-12,72,.58,24,grass);
+ earth(0,72,-18,2.7);
+ box(0,-15.31,-3,72,.31,6,cement);
+ earth(-32.15,7.7,-15,14.42);
+ earth(30.65,10.7,-15,14.42);
+ for(let [x,w] of [[-10.3,26.2],[12.8,15.2]]){
+  earth(x,w,-9.6,9.02);
+  box(x,-10,-3,w,.4,6,0xc4bda9)
+ }
+ box(4,-10,-4.75,2.4,10,.4,0x526158);
+ for(let m of both){
+  box(4+m*1.14,-10,-2.14,.28,10,4.28,cement);
+  box(4+m*1.16,-10,.06,.24,10,.28,0xd3c5a6);
+  box(4+m*.6,-15,-3.22,.14,15,.144,0x506163)
+ }
+ for(let j=0;j<36;j++)box(4,-14.53+j*.411,-3.11,1.31,.077,.32,0xc7c0ab);
+ for(let m of [-25.85,22.85])shaft(m);
+ box(-1.5,-15,-5.88,53.79,5.03,.22,0xdecd9e);
+ box(-1.5,-15,-5.73,53.76,1.57,.13,0x557065);
+ box(-1.5,-13.45,-5.64,53.76,.11,.08,0x39464a);
+ for(let m of [-23.36,-10.65,1.15,20.36]){
+  box(m,-15,-3,.43,5,6.21,0xc2baa1);
+  box(m,-10.6,-3,.83,.57,6,0xb2ae9a)
+ }
+ for(let m of [-21.2,-13.1,-6.32,-1.88,3.4,11.3,17.78]){
+  box(m,-10.46,-3.22,.22,.46,.12,iron);
+  box(m,-10.59,-3.22,1.09,.2,.51,0x434d44);
+  box(m,-10.71,-3.22,1.01,.14,.4,0xffe6a3);
+ }
+ for(let m of [-23,1.46,12.55]){
+  box(m+1.1,-15,-5.62,1.44,2.8,.3,0x536559);
+  box(m+1.1,-14.89,-5.46,1.12,2.53,.1,0x354541);
+  box(m+1.1,-12.18,-5.45,.7,.33,.23,0x97402a)
+ }
+ for(let z of [-5.17,-4.76])member(-27.9,-11.33,z,24.97,-11.33,z,.18,z< -5?0x865336:0x385d67);
+ for(let m of [-21.51,-18.48,-15.38,-12.58])cot(m,-2.31);
+ worker(-17.27,-15,-.96,.2,0x8d8156,0x414a37);
+ detail(3,()=>{
+  generator(-5.93,-15,-2.69);worker(-1.91,-15,-1.36,-.9,0x546277);
+  for(let j=0;j<4;j++){let v=-9.62+j*.69;box(v,-13.57,-5.3,.57,1.2,.68,0x5f786e);disk(v,-12.73,-4.93,.185,0xf6dba3,10)}
+ });
+ for(let n=0;n<28;n++)box(1.67+n*.81,-15,-2.49,.25,.115,2.34,0x5d4b37);
+ for(let m of both)box(12.83,-14.89,-2.49+m*.652,22.52,.116,.112,steel);
+ box(12.74,-10.72,-2.49,22.37,.09,.1,iron);
+ train(6,-2.49);worker(16.05,-15,-1.46,.93,0x7e7c51);
+ for(let j=0;j<3;j++)crate(17.37+j*.87,-15,-2.43);
+ for(let j=0;j<200;j++){
+  let x=(rnd()-.5)*71,z=-1.05-rnd()*21.88;
+  if(z>-11&&(x< -17||x>15||Math.abs(x-4)<6))continue;
+  cone(x,-.088,z,rnd()*.8+.29,.103+rnd()*.102,.29,7,choose(0x989d57,0x798c4b,0x8e9e5d,0x778749));
+  if(z< -13&&rnd()<.34)tree(x,0,z,2.1+rnd()*4.19)
+ }
+ for(let [x,z] of [[-13,-4],[-14,-8],[-11,-6],[-5.1,-3.85],[12,-5.3],[13,-7]])tree(x,0,z,rnd()*1.7+3.4);
+ fortBlock(-25.85,-5.13,true,true);
+ fortBlock(4,-6.28,false);
+ fortBlock(22.85,-5.36,true);
+ for(let m of both)box(-25.85+m*.653,.061,cut?-0.32:8.68,.145,.09,cut?1.31:18.62,iron);
+ if(!cut){
+  box(0,-18,9,72,17.44,18,0xa47751);
+  box(0,-.57,9,72,.566,18,grass);
+  box(-25.85,.004,8.52,6,.056,18.96,0xab9f7f);
+  for(let j=0;j<100;j++){
+   let x=(rnd()-.5)*70,z=2+rnd()*14.11;
+   if(Math.abs(x+25.85)<3.8)continue;
+   cone(x,-.051,z,rnd()*.63+.28,.08+rnd()*.15,.15,6,choose(0x859552,0x7f924e,0x9da762));
+   if(rnd()<.16)tree(x,.01,z,1.6+rnd()*2.9)
+  }
+ }
+}
+
+
+
+ ({trenches,maginot})[key]();
+ if(pointer>data.length)throw Error(key+' '+pointer/12);
+ let low=[Infinity,Infinity,Infinity],high3=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<pointer;i+=12)for(let j=0;j<9;j++){let v=data[i+j],k=j%3;if(!Number.isFinite(v))throw Error(key+' NaN');low[k]=Math.min(low[k],v);high3[k]=Math.max(high3[k],v)}
+ const area=Math.max(16,high3[1]-low[1],high3[0]-low[0],high3[2]-low[2]),span3=area*1.52;
+ // A small orthographic renderer. A depth buffer resolves occlusion, including the open spaces under the flyers.
+// Cached sunlight depth, soft contact shading and supersampling are independent of browser GPU settings.
+let mesh=data.subarray(0,pointer);data=null;
+const count=mesh.length/12,normals=new Float32Array(count*3),sunSize=1420;
+let cache={},sunDepth=null;
+function axes(a,b){
+ return [[cos(a),0,-sin(a)], [sin(a)*sin(b),-cos(b),cos(a)*sin(b)],[sin(a)*cos(b),sin(b),cos(a)*cos(b)]]
+}
+const sun=axes(.58,.87);
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+for(let i=0,j=0;i<mesh.length;i+=12,j+=3){
+ let u=mesh[i+3]-mesh[i],v=mesh[i+4]-mesh[i+1],w=mesh[i+5]-mesh[i+2],x=mesh[i+6]-mesh[i],y=mesh[i+7]-mesh[i+1],z=mesh[i+8]-mesh[i+2];
+ let A=v*z-w*y,B=w*x-u*z,C=u*y-v*x,F=1/(Math.sqrt(A*A+B*B+C*C)||1);
+ if(F>(15.5*(131/area)**2)&&!mesh[i+11])mesh[i+10]=1;
+ normals[j]=A*F;normals[j+1]=B*F;normals[j+2]=C*F;
+}
+function raster(basis,W,H,s,tx,ty,shadowOnly,fast=false){
+ let [X,Y,Z]=basis,L=W*H,M=mesh;
+ let depth,ids;
+ if(shadowOnly)depth=new Float32Array(L);
+ else{
+ if(!cache.depth||cache.depth.length<L){cache.depth=new Float32Array(L);cache.ids=new Int32Array(L)}
+ depth=cache.depth;ids=cache.ids;
+ }
+ depth.fill(-999,0,L);
+ for(let i=0;i<M.length;i+=12){
+ if(fast&&M[i+10])continue;
+ let x=M[i],y=M[i+1],z=M[i+2],x1=M[i+3],y1=M[i+4],z1=M[i+5],x2=M[i+6],y2=M[i+7],z2=M[i+8];
+ let a=(x*X[0]+z*X[2])*s+tx,b=(x1*X[0]+z1*X[2])*s+tx,c=(x2*X[0]+z2*X[2])*s+tx;
+ let left=Math.max(0,Math.ceil(Math.min(a,b,c))),right=Math.min(W-1,Math.floor(Math.max(a,b,c)));
+ if(left>right)continue;
+ let d=(x*Y[0]+y*Y[1]+z*Y[2])*s+ty,e=(x1*Y[0]+y1*Y[1]+z1*Y[2])*s+ty,f=(x2*Y[0]+y2*Y[1]+z2*Y[2])*s+ty;
+ let top=Math.max(0,Math.ceil(Math.min(d,e,f))),bot=Math.min(H-1,Math.floor(Math.max(d,e,f)));
+ if(top>bot)continue;
+ let g=x*Z[0]+y*Z[1]+z*Z[2],h=x1*Z[0]+y1*Z[1]+z1*Z[2]-g,k=x2*Z[0]+y2*Z[1]+z2*Z[2]-g;
+ b-=a;c-=a;e-=d;f-=d;
+ let det=b*f-c*e;
+ if(Math.abs(det)<.00001)continue;
+ let du=f/det,dv=-e/det,dt=-c/det,dw=b/det;
+ let U=(left-a)*du+(top-d)*dt,V=(left-a)*dv+(top-d)*dw;
+ for(let row=top;row<=bot;row++,U+=dt,V+=dw){
+ let p=row*W+left,u=U,v=V;
+ for(let col=left;col<=right;col++,p++,u+=du,v+=dv){
+ if(u<-.000001||v<-.000001||u+v>1.000001)continue;
+ let D=g+h*u+k*v;
+ if(D>depth[p]){depth[p]=D;if(!shadowOnly)ids[p]=i}
+ }
+ }
+ }
+ return depth
+}
+const sLight=sunSize/span3,tLight=sunSize*.5,oLight=tLight-sun[1][1]*sLight*(high3[1]+low[1])*.5;
+function prepareSun(){sunDepth=raster(sun,sunSize,sunSize,sLight,tLight,oLight,true)}
+const ctx=canvas.getContext('2d',{alpha:true});
+let mapping,frameW,frameH,pixelScale;
+function paint(view,fast=false,highlight=0){
+ let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ let ds=fast?Math.min(1,Math.sqrt(140000/(w*h))):Math.min(2.12,Math.sqrt(1450000/(w*h)));
+ let W=Math.round(w*ds),H=Math.round(h*ds);
+ if(W!==canvas.width||H!==canvas.height){canvas.width=W;canvas.height=H}
+ const [ang,elev,x,y,z,span,wide]=view,A=axes(ang,elev);
+ let s=Math.min(H/span,W/wide),tx=W*.5-dot(A[0],[x,y,z])*s,ty=H*.5-dot(A[1],[x,y,z])*s;
+ const map=P=>[(dot(A[0],P)*s+tx)*w/W,(dot(A[1],P)*s+ty)*h/H,dot(A[2],P)];
+ mapping=map;frameW=w;frameH=h;pixelScale=s/ds;
+ let depth=raster(A,W,H,s,tx,ty,false,fast),ids=cache.ids;
+ let frame=ctx.createImageData(W,H),pix=frame.data;
+ const [[a,b,c],[d,e,f],[u,v,l]]=sun.map(t=>[dot(t,A[0])/s,dot(t,A[1])/s,dot(t,A[2])]);
+ let sunX=sun[2][0],sunY=sun[2][1],sunZ=sun[2][2];
+ let radius=clamp(Math.round(s*area*.0042),3,18),n2=Math.max(1,radius>>1),near=[-n2,n2,W*n2,-W*n2],far=[radius*W+radius,radius*W-radius,-radius*W+radius,-radius*W-radius];
+ let offsets=near.concat(far);const ss=sunSize;
+ let last=-1,bright=0,amb=0,lit=0,base=0,tone=0,R=0,G=0,B=0,wall=false,ns=0,ns2=0,selected=false;
+ for(let j=0,p=0;j<H;j++){
+ let dy=j-ty;
+ for(let i=0;i<W;i++,p++){
+ let Z=depth[p];if(Z===-999)continue;
+ let id=ids[p];
+ if(id!==last){
+ last=id;
+ let q=id>>2,x=normals[q],y=normals[q+1],z=normals[q+2];
+ if(x*A[2][0]+y*A[2][1]+z*A[2][2]<0){x=-x;y=-y;z=-z}
+ ns=x*sunX+y*sunY+z*sunZ;
+ amb=.716+.097*y-.044*x+.049*z;
+ lit=.411*Math.max(0,ns);
+ let col=mesh[id+9];
+ R=col>>16;G=(col>>8)&255;B=col&255;
+ selected=highlight>0&&mesh[id+11]===highlight;
+ wall=R>214&&B>152&&R>B+20&&Math.abs(y)<.08;
+ ns2=(.046+.069*(1-Math.max(0,ns)))*area/132;
+ }
+ let dx=i-tx;
+ let occ=0,visible=1;
+ if(sunDepth&&lit>.002){
+ let Lx=(a*dx+b*dy+c*Z)*sLight+tLight,Ly=(d*dx+e*dy+f*Z)*sLight+oLight;
+ let k=(Ly|0)*ss+(Lx|0),D=u*dx+v*dy+l*Z+ns2;
+ if(fast)visible=sunDepth[k]>D?.08:1;
+ else{
+ let m=Lx-(Lx|0),n=Ly-(Ly|0);
+ visible=1-.9*((sunDepth[k]>D?(1-m)*(1-n):0)+(sunDepth[k+1]>D?m*(1-n):0)+(sunDepth[k+ss]>D?(1-m)*n:0)+(sunDepth[k+ss+1]>D?m*n:0));
+ }
+ }
+ let grit=0;
+ if(!fast){
+ for(let f=0;f<8;f++){
+ let off=offsets[f],delta=depth[p+off]-Z,delta2=depth[p-off]-Z;
+ if(delta>.045&&delta<area*.125&&!(Math.abs(delta+delta2)<.065))occ+=1/(1+delta*.22);
+ }
+ grit=(((i*251+j*619+i*j*37)&31)-15.5)*.24;
+ if(wall){
+ let Y=dy*A[1][1]/s+A[2][1]*Z;
+ let X=dx*A[0][0]/s+dy*A[1][0]/s+A[2][0]*Z;
+ let T=dx*A[0][2]/s+dy*A[1][2]/s+A[2][2]*Z;
+ let row=Math.floor(Y*2.7),cell=Math.floor((X+T)*1.27+(row%2)*.5);
+ grit+=(((row*11+cell*3+941)&7)-3.4)*2.12;
+ if(Y*2.7-row<.047||(X+T)*1.27+(row%2)*.5-cell<.024)grit-=9;
+ }
+ }
+ let t=amb+lit*visible-occ*.057,blue=(1-visible)*.054+(.2-ns)*.047;
+ let r=R*t+grit,g=G*(t+.25*blue)+grit,bl=B*(t+blue)+grit;
+ if(selected){r=r*.79+49;g=g*.53+12;bl=bl*.26+5}
+ let pos=4*p;pix[pos]=r;pix[pos+1]=g;pix[pos+2]=bl;pix[pos+3]=255;
+ }
+ }
+ ctx.putImageData(frame,0,0);
+}
+prepareSun();
+
+return {depth:(x,y)=>cache.depth[Math.floor(y*canvas.height/frameH)*canvas.width+Math.floor(x*canvas.width/frameW)],paint,mesh,axes,area,low,high:high3,project:p=>mapping(p),unit:()=>pixelScale};
+}
+const $=id=>document.getElementById(id);
+let language='hu';
+try{if(localStorage.getItem('tar-lang')==='en')language='en'}catch(e){}
+const langArg=new URLSearchParams(location.search).get('lang');
+if(['hu','en'].includes(langArg))language=langArg;
+const T=(hu,en)=>language==='en'?en:hu;
+const icons={
+ book:'M12 6C9 4 5 4 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3 0-7 0-10 2Zm0 0v14',
+ pin:'M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Zm-5 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+ right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',down:'m5 9 7 7 7-7',
+ next:'M4 12h16m-7-7 7 7-7 7',prev:'M20 12H4m7-7-7 7 7 7',close:'M5 5l14 14M5 19 19 5',
+ plus:'M4 12h16M12 4v16',minus:'M4 12h16',rotate:'M3.3 10a9 9 0 1 1 1.3 7M3.3 4v6H9',
+ expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',reduce:'M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3',
+ eye:'M2 12q10-15 20 0-10 15-20 0Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+ off:'M3 3l18 18M6 7q-3 2-4 5 4 7 10 7 3 0 5-2M9 5q8-2 13 7l-2 3M10 10q-2 5 4 4',
+ cube:'M12 2 2.9 7v10l9.1 5 9.1-5V7ZM3 7l9 5 9-5M12 12v10',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9.1 9a3 3 0 1 1 4.9 2.4c-1.6 1-2 1.6-2 2.6m0 3v.2',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.1',
+ move:'M2 12h20m-3-3 3 3-3 3M5 9l-3 3 3 3M12 2v20m-3-3 3 3 3-3M9 5l3-3 3 3',
+ zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM16 16l5 5M7 10h6m-3-3v6',
+ quiz:'M8 5H5v16h14V5h-3M8 3h8v4H8zM8 14l3 3 5-6',
+ list:'M4 6h1m0 6H4m0 6h1M9 6h11M9 12h11M9 18h11'
+};
+function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'}
+function ornament(){
+ let text='<svg viewBox="-25 -25 50 50" aria-hidden="true"><circle r="23"/><circle r="20.5"/><circle r="4.3"/>';
+ for(let a=0;a<360;a+=30)text+='<path d="M0 -4.4Q-7 -14 0 -19.5Q7 -14 0 -4.4Z" transform="rotate('+a+')"/>';
+ return text+'</svg>'
+}
+const flag=()=>language==='en'?'<svg viewBox="0 0 30 18"><path fill="#cd3147" d="M0 0h30v6H0z"/><path fill="white" d="M0 6h30v6H0z"/><path fill="#477050" d="M0 12h30v6H0z"/></svg>':'<svg viewBox="0 0 30 18" style="stroke-linecap:butt"><path fill="#16417a" d="M0 0h30v18H0z"/><path stroke="white" stroke-width="4" d="m0 0 30 18M30 0 0 18"/><path stroke="#cd2743" stroke-width="1.5" d="m0 0 30 18M30 0 0 18"/><path stroke="#fff" stroke-width="6" d="M15 0v18M0 9h30"/><path stroke="#cd2743" stroke-width="3.5" d="M15 0v18M0 9h30"/></svg>';
+function lessons(){
+ const note=(pin,view,title,text,task)=>({pin,view,title,text,task});
+ return {
+ trenches:{
+ name:T('Lövészárkok','Trenches'),title:T('Lövészárkok és a senki földje','Trenches and no man’s land'),year:T('I. világháború · Nyugati front','First World War · Western Front'),
+ points:[
+ note(null,[-.34,.77,0,-.8,0,49,78],T('Hol húzódott a front?','Where was the front?'),
+ T('1914 őszétől a nyugati front hosszú szakaszain <b>állóháború</b> alakult ki. A katonák egymással szemben ásták be magukat. A térképen egyetlen vonallal jelölt front valójában árkokból, akadályokból és a köztük fekvő területből állt.','From the autumn of 1914, the fighting settled into a <b>stalemate</b> across much of the Western Front. The opposing armies dug in. A single line on a map stood for a whole zone of trenches, obstacles and the exposed ground between them.'),
+ T('Válts felülnézetre! Hány hosszanti árkot találsz egy-egy oldalon ezen a részleten?','Switch to the plan view. How many long trenches can you see on each side in this model?')),
+ note([-13.5,.4,-4.8],[.49,.74,-13.6,-.38,-4.9,10,16],T('Az antant első vonala','The Allied front line'),
+ T('Ezen az oldalon a francia katonák kék egyenruháját látod. A lövészárok peremére homokzsákokat raktak. A falba épített <b>fellépőről</b> a katonák kiláthattak a mellvéd fölött. A deszkák fékezték a nedves árokfal beomlását.','The blue uniforms on this side represent French troops. Sandbags lined the top of the trench. A <b>fire step</b> allowed soldiers to see over the parapet. Timber boarding helped keep the wet trench walls from collapsing.'),
+ T('Keresd meg a keskeny lépcsőfokot a katona és a homokzsákok között!','Find the narrow step between the soldier and the sandbags.')),
+ note([-.8,0,1.3],[.54,.56,-.6,.1,1.2,17,29],T('A senki földje','No man’s land'),
+ T('A két első vonal közötti sávot egyik hadsereg sem tartotta folyamatos ellenőrzése alatt. A gránátok tölcséreket vájtak, az eső sárrá változtatta a talajt. A drótakadályok és a kráterek még a sebesültek kimentését is megnehezítették.','Neither army permanently controlled the ground between the two front lines. Shells left craters, and rain turned the soil to mud. Wire entanglements and craters made even the evacuation of wounded soldiers difficult.'),
+ T('Fordítsd el a makettet! Miből következtethetsz arra, hogy itt valaha fák álltak?','Rotate the model. What suggests there were once trees here?')),
+ note([13.5,.4,4.8],[-.69,.99,14.4,-.23,4.8,13.2,21],T('A német állások','The German lines'),
+ T('Figyeld meg a szürkészöld egyenruhákat! A német oldalon is többször megtörik az árok vonala. A kanyarulatok miatt az egyik szakaszból nem lehetett végiglátni az egész árkon. Egy közeli robbanás repeszei így kevesebb katonát érhettek el.','Look for the grey-green uniforms. The German trench also changes direction repeatedly. The bends broke up long sight lines. They also helped limit the distance fragments from a nearby explosion could travel along the trench.'),
+ T('Válts felülnézetre, majd hasonlítsd össze az árok alakját a túloldalival!','Switch to the plan view and compare the shape with the opposite trench.')),
+ note([-19.4,0,9.6],[-.18,1.07,-20.4,-.1,10.3,17.4,25],T('Az összekötőárok','The communication trench'),
+ T('Az első vonal mögött további árkok húzódtak. A köztük futó <b>összekötőárkokon</b> érkezett a váltás, az élelem és a felszerelés. A sebesülteket is ezeken az útvonalakon vitték hátra.','Further lines lay behind the front trench. <b>Communication trenches</b> carried relief troops, food and equipment forward. Stretcher-bearers took wounded soldiers back along the same routes.'),
+ T('Kövesd a pallókat az első vonaltól a hátsó árokig! Hol kell irányt változtatni?','Trace the boards from the front line to the rear trench. Where do you change direction?')),
+ note([25.6,.1,-3.2],[.39,.87,25.4,-.65,-3.18,7.9,12.4],T('Élet a sárban','Living with mud'),
+ T('A katonák <b>fapallókat</b> fektettek az árok aljára, hogy a lábuk a víz szintje fölött maradjon. Eső után a falak megsüllyedhettek, a pallók elsüllyedhettek a sárban. A járatok folyamatos javítása a mindennapokhoz tartozott.','Soldiers laid wooden <b>duckboards</b> to keep their feet above the water at the bottom of the trench. After rain, walls could slump and boards could sink into the mud. Maintaining the trenches was a daily task.'),
+ T('Melyik deszka tartotta a földet, és melyiken lépdeltek a katonák?','Which boards held back the earth, and which did soldiers walk on?'))
+ ],
+ method:T('A modell a nyugati front jellemző elemeit egyesíti. A két oldal távolságát erősen lerövidítettük. A valóságban az árkok száma, formája és távolsága helyenként változott. A francia és német alakok a szemléltetést szolgálják.','The model combines typical elements of the Western Front. The distance between the armies is heavily compressed. The number, shape and spacing of trenches varied from place to place. The French and German figures are illustrative.'),
+ context:T('Miért volt szükség váltásra?','Why did soldiers need relief?'),
+ fact:T('Az első vonalban a katonák a tüzérségi tűz mellett hideggel, sárral, kialvatlansággal és betegségekkel is küzdöttek. Az összekötőárkok tették lehetővé, hogy a fáradt egységek helyére új katonák érkezzenek.','On the front line the men faced cold, mud, lack of sleep and disease as well as shellfire. Communication trenches allowed fresh troops to replace exhausted units.'),
+ quiz:[[T('Merre érkezett az élelem a hátsó vonalból?','How did food reach the front trench from the rear?'),[T('A senki földjén át','Across no man’s land'),T('Az összekötőárkon át','Along a communication trench')],1,T('Az összekötőárkok az azonos oldalon fekvő vonalakat kapcsolták össze.','Communication trenches linked the lines on the same side.')],
+ [T('Hol volt a senki földje?','Where was no man’s land?'),[T('A két hadsereg első állásai között','Between the opposing front lines'),T('A saját első és hátsó árkok között','Between front and rear trenches on the same side')],0,T('A név a két hadsereget elválasztó, veszélyes terepre utalt.','It was the dangerous ground separating the two armies.')],
+ [T('Mire szolgált a palló az árok alján?','What was the purpose of the duckboards?'),[T('Az árokfalat erősítette','To support the trench wall'),T('Megkönnyítette a járást a sárban','To help people walk above the mud')],1,T('A víz és a sár a palló alatt gyűlhetett össze.','Water and mud could collect under the boards.')]],
+ sources:[[T('Royal Welch Fusiliers Museum · az árkok rajza (PDF)','Royal Welch Fusiliers Museum · trench diagram (PDF)'),'https://www.rwfmuseum.org.uk/downloads/ww1-resource-sheets.pdf#page=26'],[T('Kanadai Hadtörténeti Múzeum · összekötőárok','Canadian War Museum · communication trench'),'https://www.warmuseum.ca/firstworldwar/objects-and-photos/photographs/battles-and-fighting-photographs/communication-trench/?back=219'],[T('Kanadai Hadtörténeti Múzeum · pallók','Canadian War Museum · duckboards'),'https://www.warmuseum.ca/firstworldwar/objects-and-photos/photographs/battles-and-fighting-photographs/trench-traffic/']]
+ },
+ maginot:{
+ name:T('Maginot-vonal','Maginot Line'),title:T('A Maginot-vonal egyik erődje','A fort on the Maginot Line'),year:T('II. világháború · Franciaország','Second World War · France'),
+ points:[
+ note(null,cut?[.24,.34,0,-5,-9,36,82]:[.43,.67,0,-3,-3,58,91],T('Mit rejtett a föld?','What lay underground?'),
+ T('Franciaország a két világháború között erődökből és kisebb védművekből építette ki a <b>Maginot-vonalat</b>. Egy nagy erőd felszíni építményeit föld alatti folyosók kötötték össze. A személyzet a mélyben aludt és dolgozott.','Between the world wars France built the <b>Maginot Line</b> of forts and smaller defences. In a large fort, underground passages connected the separate structures at the surface. The garrison slept and worked below ground.'),
+ cut?T('Válts a felszínre! Mi árulja el odafent, hogy vasút is vezet a föld alá?','Switch to the surface. What suggests a railway goes underground?'):T('Válts metszetre! Hová vezet a sínek végén álló bejárat?','Switch to the cutaway. Where does the entrance at the end of the rails lead?')),
+ note([-25.8,4.7,-3.1],cut?[.23,.16,-25,-4,-1,26,30]:[.53,.39,-25,2,-3,14,23],T('A bejárat és a felvonó','Entrance and lift'),
+ T('Az utánpótlás számára külön bejáratot építettek. Az áru a felszínről többféle útvonalon juthatott le a raktárakhoz. A modellen a <b>felvonó</b> és a mellette futó létra érzékelteti a két szint távolságát.','Large forts had a separate entrance for supplies. Goods could reach the underground stores by different routes. The <b>lift</b> and the ladder beside it show the vertical distance between levels in this model.'),
+ T('Nézd meg metszetben, hol van a sárga felvonó az ágyakhoz képest!','Look at the cutaway. Where is the yellow lift in relation to the beds?')),
+ note([-17.24,-12.1,-.72],[.18,.15,-17.07,-12.44,-1,8.5,16.3],T('A föld alatti laktanya','Underground barracks'),
+ T('A nagyobb erődökben a legénység hálótermei mellett konyha és betegszoba is működött. Az emeletes ágyak helyet takarítottak meg. Természetes fény híján még az olvasáshoz is mesterséges világítás kellett.','The larger forts had kitchens and medical rooms as well as dormitories. Bunk beds saved space. Without daylight the men depended on artificial lighting even to read.'),
+ T('Hány ember fekhetett le egyszerre a modell négy emeletes ágyán?','How many people could sleep at once in the four bunk beds shown here?')),
+ note([-5.82,-12.3,-1.2],[.21,.17,-4.99,-12.31,-2,8.7,14],T('A gépház','The engine room'),
+ T('Ha a külső áramellátás megszakadt, a <b>dízelmotorokkal hajtott generátorok</b> termeltek áramot. A világítás mellett a szellőztetéshez és az anyagmozgatáshoz is energiára volt szükség.','If the external power supply failed, <b>diesel generators</b> produced electricity. The fort needed power for ventilation and moving supplies as well as for lighting.'),
+ T('Figyeld meg a csöveket a mennyezet alatt! Miért lehetett különösen fontos a szellőztetés?','Look at the pipes below the ceiling. Why was ventilation so important?')),
+ note([9.2,-11.72,-.83],[-.15,.135,10,-12.8,-1,9.8,19.5],T('Kisvasút a mélyben','An underground railway'),
+ T('A nagyobb erődökben villamos kisvasút is szállíthatta az utánpótlást. A franciaországi <b>Hackenberg</b> járatai együttesen mintegy tíz kilométer hosszúak. A vasút a katonákat sok nehéz rakomány cipelésétől kímélte meg.','In larger works an electric railway could carry supplies underground. At <b>Hackenberg</b> in France the galleries total about ten kilometres. The railway spared soldiers the work of carrying many heavy loads.'),
+ T('Keresd meg a mozdony tetején az áramszedőt és fölötte a vezetéket!','Find the current collector on the locomotive roof and the overhead wire.')),
+ note([23.3,6.17,-5.02],[.48,.46,22.69,2.25,-5.1,14.8,23.2],T('A felszíni harcállás','The combat block'),
+ T('A vastag vasbeton falakból és a tetőből csak kevés látszott ki a terepen. Az acélkupolák egy része megfigyelésre szolgált. A nagyobb, forgatható páncéltorony az erőd tüzérségéhez tartozott.','Only a small part of the reinforced concrete structure showed above ground. Some steel cupolas were used for observation. The larger rotating armoured turret housed artillery.'),
+ T('Válts felülnézetre! Hány kerek acélfedést látsz ennek az építménynek a tetején?','Switch to the plan view. How many round steel structures are visible on this block?'))
+ ],
+ method:T('A franciaországi Hackenberg és más nagy erődök jellegzetes részeit sűrítettük egy képzeletbeli metszetbe. A helyiségeket egymás mellé rendeztük, a távolságokat és mélységeket lerövidítettük. Az ábra egyetlen nagy erődöt szemléltet a kiterjedt védelmi rendszerből.','This imaginary section combines typical features of Hackenberg and other large French forts. Distances and depths are compressed, and rooms have been placed side by side for visibility. The model shows one large fort within a much wider defensive system.'),
+ context:T('Mi történt 1940 májusában?','What happened in May 1940?'),
+ fact:T('A német páncélos erők az Ardenneken keresztül, Sedan térségében törték át a gyengébben megerősített francia védelmet. Így a Maginot-vonal legerősebb északkeleti erődjeit megkerülve jutottak a szövetséges hadseregek mögé.','German armoured forces crossed the Ardennes and broke through the more lightly fortified French defences around Sedan. They bypassed the strongest north-eastern works of the Maginot Line and reached the rear of the Allied armies.'),
+ quiz:[[T('Mi kötötte össze egy nagy erőd felszíni részeit?','What connected a large fort’s surface blocks?'),[T('Föld alatti járatok','Underground passages'),T('Egybefüggő várfal','A continuous wall')],0,T('A járatokban emberek és felszerelések mozoghattak.','People and equipment moved through the galleries.')],
+ [T('Miért volt külön gépház az erődben?','Why did the fort have an engine room?'),[T('Itt aludtak a katonák.','Soldiers slept here.'),T('Helyben is tudtak áramot termelni.','It could generate its own electricity.')],1,T('A generátorokat dízelmotorok hajtották.','Diesel engines powered the generators.')],
+ [T('Hol törték át a németek 1940 májusában a gyengébben megerősített francia védelmet?','Where did the Germans break through the more lightly fortified French defences in May 1940?'),[T('Sedannál','Near Sedan'),T('Párizsban','In Paris')],0,T('A német páncélosok az Ardenneken át érkeztek.','German armoured units advanced through the Ardennes.')]],
+ sources:[[T('Hackenberg · az erődmúzeum ismertetője (PDF)','Hackenberg · museum guide (PDF)'),'https://www.maginot-hackenberg.com/download/flyer_en.pdf#page=2'],[T('Subterranea Britannica · gépház és vasút','Subterranea Britannica · engine room and railway'),'https://www.subbrit.org.uk/sites/gros-ouvrage-hackenberg-maginot-line/'],[T('Musée de l’Armée · az 1940-es hadjárat (PDF)','Musée de l’Armée · the 1940 campaign (PDF)'),'https://www.musee-armee.fr/fileadmin/user_upload/Documents/Support-Visite-Fiches-Presentation/MA_fp-39-45-FR.pdf#page=2']]
+ }
+ }
+}
+
+
+const cv=$('cv'),keys=['trenches','maginot'],arg=new URLSearchParams(location.search).get('model');
+let cut=true,key=keys.includes(arg)?arg:'trenches',num=0,plan=false,pins=true,model=makeModel(cv,key),lesson,view,renderID=0,settle=0;
+const quizState=Object.fromEntries(keys.map(k=>[k,{q:0,a:-1}]));
+function label(id,str){let el=$(id);el.title=str;el.setAttribute('aria-label',str)}
+function button(id,glyph,name,show=false){
+ $(id).innerHTML=icon(glyph)+(show?'<span>'+name+'</span>':'');label(id,name)
+}
+function updateLabels(){
+ button('plan',plan?'cube':'eye',plan?T('Térben','3D view'):T('Felülnézet','Plan view'),true);
+ $('plan').hidden=underground();
+ $('section').hidden=key!=='maginot';
+ button('section','cube',cut?T('Felszín','Surface'):T('Metszet','Cutaway'),true);
+ $('section').setAttribute('aria-pressed',String(cut));
+ $('plan').setAttribute('aria-pressed',String(plan));
+ button('markersToggle',pins?'off':'eye',pins?T('Jelölők elrejtése','Hide markers'):T('Jelölők mutatása','Show markers'));
+ $('markersToggle').hidden=!!num;
+ $('markersToggle').setAttribute('aria-pressed',String(pins));
+}
+function syncText(){
+ const all=lessons();lesson=all[key];
+ document.documentElement.lang=language;
+ document.title=lesson.title+' · '+T('Világháborúk','World wars')+' v1';
+ try{let u=new URL(location.href);u.searchParams.set('model',key);u.searchParams.set('lang',language);history.replaceState(null,'',u.href)}catch(e){}
+ $('brandName').innerHTML=T('Időutazó','Time Traveller')+'<i>.</i>';
+ $('sub').textContent=T('Világháborúk','World wars');
+ $('book').href=(location.protocol==='file:'?'https://athoshu.github.io/tankonyv/':'./')+'?lang='+language;
+ button('book','book',T('Tankönyv','Textbook'),true);
+ $('lang').innerHTML=flag()+'<span>'+T('EN','HU')+'</span>';label('lang',T('English','Magyar'));
+ button('help','help',T('Használat és források','Controls and sources'));
+ $('period').innerHTML=lesson.year;
+ $('heading').textContent=lesson.title;
+ $('switcher').innerHTML=keys.map(k=>'<button data-k="'+k+'" aria-pressed="'+(k===key)+'">'+all[k].name+'</button>').join('');
+ $('switcher').setAttribute('aria-label',T('Témák','Topics'));
+ for(let b of $('switcher').children)b.onclick=()=>{
+  if(key!==b.dataset.k){key=b.dataset.k;cut=true;model=makeModel(cv,key,cut)}
+  num=0;plan=false;pins=true;syncText();resetView();
+ };
+ $('pages').setAttribute('aria-label',T('Nézetek','Views'));
+ $('pages').innerHTML=lesson.points.map((p,i)=>'<button title="'+p.title+'" aria-label="'+(i?i+'. '+p.title:T('Áttekintés','Overview'))+'" aria-pressed="'+(num===i)+'">'+(i||T('Áttekintés','Overview'))+'</button>').join('');
+ Array.from($('pages').children).forEach((el,i)=>el.onclick=()=>jump(i));
+ let p=lesson.points[num];
+ $('article').innerHTML='<div class="cap">'+(num?T('Részlet','Detail')+' '+num+' / '+(lesson.points.length-1):T('Áttekintés','Overview'))+'</div><h2>'+p.title+'</h2><p>'+p.text+'</p><div class="task"><div class="cap">'+T('Figyeld meg!','Look closer')+'</div>'+p.task+'</div>';
+ button('prev','prev',T('Előző nézet','Previous view'));
+ $('prev').disabled=num===0;
+ $('next').innerHTML=(lesson.points[num+1]?lesson.points[num+1].title:T('Áttekintés','Overview'))+icon('next');
+ $('markers').innerHTML=lesson.points.slice(1).map((p,i)=>'<button aria-label="'+p.title+'" title="'+p.title+'" class="pin">'+(i+1)+'</button>').join('');
+ Array.from($('markers').children).forEach((el,i)=>el.onclick=()=>jump(i+1));
+ label('cv',lesson.title+', '+p.title+'. '+T('Forgatás a nyílbillentyűkkel, nagyítás és kicsinyítés a + és − billentyűvel.','Use arrow keys to rotate and + or − to zoom.'));
+ button('plus','plus',T('Nagyítás','Zoom in'));
+ button('minus','minus',T('Kicsinyítés','Zoom out'));
+ button('reset','rotate',T('Nézet visszaállítása','Reset view'));
+ $('north').parentElement.hidden=true;
+ $('context').innerHTML='<h2>'+lesson.context+'</h2><p>'+lesson.fact+'</p>';
+ $('maplabels').hidden=key!=='trenches'||num!==0;
+ $('maplabels').innerHTML=[T('Antant','Allies'),T('Senki földje','No man’s land'),T('Németek','Germans')].map((p,i)=>'<button data-ix="'+(i+1)+'">'+p+'</button>').join('');
+ for(let b of $('maplabels').children)b.onclick=()=>jump(+b.dataset.ix);
+ $('mode').textContent=key==='maginot'?(cut?T('Metszet','Cutaway'):T('Felszín','Surface')):'';
+ $('mode').hidden=key!=='maginot';
+ $('hint').innerHTML=icon('move')+T('Húzd a forgatáshoz!','Drag to rotate');
+ $('simplified').textContent=T('Szemléltető modell','Schematic model');
+ $('summary').textContent=T('Használat, a modellek korlátai és források','Controls, limitations and sources');
+ $('instructions').innerHTML=T('Válassz számot a modellen vagy a felette lévő gombsorban. Húzással forgathatsz, a görgővel vagy két ujjal nagyíthatsz. A Shift billentyű nyomva tartásával húzd arrébb a modellt. Billentyűzettel a nyilak, a + és a − használhatók, a 0 visszaállítja a nézetet.','Choose a number on the model or in the row above. Drag to rotate, scroll or pinch to zoom. Hold Shift and drag to pan. Use the arrow keys and + or − on the keyboard. Press 0 to reset.');
+ $('method').innerHTML=lesson.method;
+ $('links').innerHTML=lesson.sources.map(([label,link])=>'<a href="'+link+'" rel="noopener noreferrer" target="_blank">'+label+' ↗</a>').join('');
+ updateLabels();drawQuiz()
+}
+function drawQuiz(){
+ const state=quizState[key],{q,a}=state,[question,options,right,fact]=lesson.quiz[q];
+ $('quiz').innerHTML='<div class="qhead"><div class="cap">'+icon('quiz')+T('Próbáld ki!','Check yourself')+'</div><span>'+(q+1)+' / '+lesson.quiz.length+'</span></div><p>'+question+'</p>'+options.map((opt,i)=>'<button class="choice '+(a<0?'':i===right?'correct':i===a?'wrong':'')+'" aria-pressed="'+(a===i)+'"><span>'+String.fromCharCode(i+65)+'</span>'+opt+'</button>').join('')+'<div role="status" id="feedback"></div>'+(a===-1?'':'<button id="advance" class="btn">'+(q+1===lesson.quiz.length?T('Újrakezdés','Try again'):T('Következő kérdés','Next question'))+'</button>');
+ if(a>=0){
+ $('feedback').innerHTML='<b>'+(a===right?T('Helyes!','Correct!'):T('A helyes betűjel ','The correct answer is ')+String.fromCharCode(65+right)+'.')+'</b> '+fact;
+ $('advance').onclick=()=>{state.q=(q+1)%lesson.quiz.length;state.a=-1;drawQuiz()}
+ }
+ Array.from($('quiz').querySelectorAll('.choice')).forEach((el,i)=>el.onclick=()=>{state.a=i;drawQuiz()})
+}
+function underground(){return key==='maginot'&&num>=2&&num<=4}
+function jump(i){
+ num=i;
+ if(underground()&& !cut){cut=true;model=makeModel(cv,key,cut)}
+ if(key==='maginot')plan=false;
+ syncText();resetView()
+}
+$('section').onclick=()=>{
+ if(underground())num=0;
+ cut=!cut;plan=false;model=makeModel(cv,key,cut);
+ syncText();resetView()
+};
+
+function putPins(){
+ $('markers').hidden=!pins||num!==0;
+ if(pins&&!num){
+ let taken=[];
+ Array.from($('markers').children).forEach((el,i)=>{
+ const [x,y]=model.project(lesson.points[i+1].pin);let cy=y-4;
+ for(let [u,v] of taken)if(Math.hypot(x-u,cy-v)<35)cy=v+(cy>v?1:-1)*Math.sqrt(35*35-(x-u)**2);
+ taken.push([x,cy]);el.style.left=x+'px';el.style.top=Math.max(32,cy)+'px';el.className='pin'+(key==='trenches'?' group'+i:'');el.hidden=(key==='maginot'&&(plan||!cut)&&i>0&&i<4)||cy<1||cy>cv.clientHeight||x<15||x>cv.clientWidth-15;
+ })
+ }
+
+}
+function draw(fast=false){
+ cancelAnimationFrame(renderID);clearTimeout(settle);
+ renderID=requestAnimationFrame(()=>{
+ model.paint(view,fast,0);putPins();
+ if(fast)settle=setTimeout(()=>draw(false),140)
+ });
+}
+function resetView(){
+ view=lesson.points[num].view.slice();
+ if(plan){
+ view[0]=0;view[1]=PI/2;
+ if(!num&&key==='trenches')view.splice(2,5,0,0,0,47,70);
+ if(!num&&key==='maginot')view.splice(2,5,0,0,cut?-12:-3,cut?31:51,85);
+ if(num===1&&key==='maginot')view.splice(2,5,-25.5,0,-5,18.3,25);
+ }
+ if(!num&&cv.clientWidth<560&&!plan&&key==='trenches')view.splice(0,7,-.29,1.02,0,-1,0,56,72);
+ if(!num&&cv.clientWidth<560&&!plan&&key==='maginot'&&cut)view.splice(0,7,.37,.48,0,-7,-9,45,82);
+ draw()
+}
+function zoom(d){let m=clamp(view[5]*d,4.2,model.area*2.7)/view[5];view[5]*=m;view[6]*=m;draw(true)}
+function turn(x,y){
+ if(plan){plan=false;updateLabels()}
+ view[0]-=x*.009;view[1]=clamp(view[1]+y*.009,.05,PI*.5);draw(true)
+}
+function pan(dx,dy){
+ const [a,b]=model.axes(view[0],view[1]);
+ for(let i=0;i<3;i++)view[i+2]=clamp(view[i+2]-(dx*a[i]+dy*b[i])/model.unit(),-model.area*.68,model.area*.68);
+ draw(true)
+}
+let moves=new Map();
+cv.onpointerdown=e=>{if(e.button!==0)return;cv.setPointerCapture(e.pointerId);moves.set(e.pointerId,[e.clientX,e.clientY])};
+cv.onpointermove=e=>{
+ const before=moves.get(e.pointerId);if(!before)return;
+ let dx=e.clientX-before[0],dy=e.clientY-before[1];
+ if(moves.size>1){
+ const [,p]=[...moves].find(([id])=>id!==e.pointerId);
+ zoom(Math.hypot(p[0]-before[0],p[1]-before[1])/Math.max(1,Math.hypot(p[0]-e.clientX,p[1]-e.clientY)));
+ pan(dx/2,dy/2)
+ }else if(e.shiftKey)pan(dx,dy);else turn(dx,dy);
+ moves.set(e.pointerId,[e.clientX,e.clientY])
+};
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>moves.delete(e.pointerId);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY*.0018,-.25,.25)))},{passive:false});
+cv.onkeydown=e=>{
+ let action={ArrowLeft:()=>turn(-15,0),ArrowRight:()=>turn(15,0),ArrowUp:()=>turn(0,12),ArrowDown:()=>turn(0,-12),'+':()=>zoom(.8),'=':()=>zoom(.8),'-':()=>zoom(1.25),'0':resetView}[e.key];
+ if(action){e.preventDefault();action()}
+};
+$('prev').onclick=()=>jump(Math.max(0,num-1));
+$('next').onclick=()=>jump((num+1)%lesson.points.length);
+$('plus').onclick=()=>zoom(.78);$('minus').onclick=()=>zoom(1/.78);$('reset').onclick=resetView;
+$('markersToggle').onclick=()=>{pins=!pins;updateLabels();putPins()};
+$('plan').onclick=()=>{plan=!plan;updateLabels();resetView()};
+$('lang').onclick=()=>{language=T('en','hu');try{localStorage.setItem('tar-lang',language)}catch(e){}syncText();draw()};
+$('help').onclick=()=>{$('sources').open=true;$('sources').scrollIntoView();$('summary').focus()};
+let wasNarrow=cv.clientWidth<560;
+window.addEventListener('resize',()=>{
+ let narrow=cv.clientWidth<560;
+ if(narrow!==wasNarrow&&!num&&!plan)resetView();else draw(true);wasNarrow=narrow;
+});
+syncText();resetView()
+
+</script></body></html>
