@@ -1,0 +1,557 @@
+{% capture livepage %}{% include_relative Terek_v1.html %}{% endcapture %}
+{% capture original %}<title>Terek · Tankönyv v1</title>
+{% endcapture %}{% capture revised %}<title>Terek · Tankönyv v3</title>
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}<div><b id="brandName">Időutazó<i>.</i></b><small id="sub">Terek</small></div><span class="ver">v1</span></div>
+{% endcapture %}{% capture revised %}<div><b id="brandName">Időutazó<i>.</i></b><small id="sub">Terek</small></div><span class="ver">v3</span></div>
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}function birkenau(){
+{% endcapture %}{% capture revised %}function watchTower(x,z){
+ at(x,0,z,0,()=>{
+  for(let i of both)for(let j of both){
+   box(1.11*i,0,j,.207,6,.22,oak);
+   member(i,1,j,-i,4,j,.146,wood);member(i,1,j,i,4,-j,.146,wood)
+  }
+  box(0,5,0,3.54,.25,3.24,wood);box(0,5.17,0,2.824,1.709,2.464,plank);
+  box(0,6.85,0,2.8,.687,2.41,ink);roof(0,7.53,0,3.53,1.04,3.08,wood,1.36)
+ })
+}
+function longHut(x,z,w,d,col=0x9a7857,roofTone=0x5f564e,h=2.26){
+ const short=w<d;
+ at(x,0,z,short?PI/2:0,()=>{
+  let W=Math.max(w,d),D=Math.min(w,d);
+  box(0,0,0,W,h,D,col);roof(0,h,0,W+.31,D*.205,D+.4,roofTone);
+  for(let s of both){
+   flat(0,.1,s*(D*.5+.02),Math.min(1.15,.22*W),h*.84,wood);
+   for(let j=1;j<5;j++)flat((j-2.5)*W*.229,h*.495,s*(D*.5+.04),W*.1,h*.31,ink)
+  }
+ })
+}
+function overview(){
+ if(m===2)return mainCamp();
+ if(m===3)return buna();
+ // Overview, looking in from the rail approach. Distances are compressed.
+ slab(583,414,2.7,0x939873);
+ const X=x=>(x-590)*.5,Z=z=>(z-511)*.5;
+ const block=(x,z,w,d,c=0xa4977a)=>box(X(x),.008,Z(z),w*.5,.087,d*.5,c);
+ const shed=(x,z,w,d,c,k,h)=>longHut(X(x),Z(z),w*.5,d*.5,c,k,h);
+ function perimeter(a,b,c,d){
+  for(let s of [X(a),X(c)])fence(s,(Z(b)+Z(d))*.5,PI/2,Z(d)-Z(b),1.87);
+  for(let z of [Z(b),Z(d)])fence((X(a)+X(c))*.5,z,0,X(c)-X(a),1.87)
+ }
+ block(276,583,51,655,0x978877);block(178,605,190,468);
+ block(499,605,402,468,0xa39b81);block(938,605,430,468,0x959267);
+ for(let [a,b] of [[85,184],[188,254],[303,694],[719,1152]])perimeter(a,371,b,841);
+ block(608,605,1118,14,0xc0ad8e);block(704,594,11,490,0xbcaa8d);
+ for(let j=0;j<2;j++){
+  const z=j?727:476;
+  for(let w of [106,120,136,153,167,202,218,234])for(let q=0;q<5;q++)shed(w,z+(q-2)*35,9.3,25.9,j?brick:plank,j?0x834c3a:0x5b5750,2.6);
+  for(let w of [129,217])shed(w,z+(j?-100:100),46,11,brick,tile,3.02);
+  fence(X(482),Z(z+(j?-45:44)),0,184,1.8);
+ }
+ for(let [j,z] of [807,770,723,678,633,578,533,496,456,415].entries()){
+  if(j!==0&&j!==5)fence(X(501),Z(z+21),0,192,1.66);
+  for(let w=319;w<612;w+=16)shed(w,z,9,25);
+  shed(644,z,40,9,brick,tile,2.56);shed(684,z,9,21);
+  const number=[3,3,6,9,12,16,12,6,3,2][j];
+  for(let i=0;i<number;i++)shed(805+i*18,z,10,26,0x9b8169,0x726459)
+ }
+ for(let w=475;w<669;w+=29)shed(w,383,21,11,0xac947d,0x5e5552);
+ for(let z of [526,614,688,761])fence(X(937),Z(z),0,215,1.81);
+ for(let s of both){
+  const k=X(276)+s*3.09;
+  along([X(276),Z(819)],[k,Z(705)],l=>box(0,.14,0,l,.24,.77,iron));
+  box(k,.14,Z(487),.75,.28,219,iron);
+  box(k-s*1.6,.15,Z(501),1.87,.28,188,cement)
+ }
+ box(X(276),.14,Z(590),.77,.25,303,iron);
+ for(let z=299;z<=898;z+=3.8)box(X(276),.114,Z(z),2.29,.115,.287,oak);
+ for(let s of both){
+  shed(276+s*28,842,47,10,brick,tile,3.05);
+  box(X(276)+s*2.37,0,Z(842),1.431,6.311,5.32,brick);
+  for(let j=0;j<6;j++)flat(X(276)+s*(4.75+3.46*j),1,Z(842)+2.53,1.381,1.49,ink)
+ }
+ box(X(276),4.487,Z(842),6.274,2.148,5.53,brick);
+ box(X(276),6.61,Z(842),6.523,1.125,5.67,ink);
+ roof(X(276),7.732,Z(842),7.19,2.55,6.4,tile,2.618);
+ for(let w of [86,251,304,499,692,722,937,1152])for(let z of [370,842])watchTower(X(w),Z(z));
+ // BIIg, reception building and perimeter.
+ perimeter(535,199,661,368);
+ for(let w of [554,596,638])for(let j=0;j<10;j++)shed(w,211+j*15.51,27,8.5,0x947854,0x5b5956);
+ shed(589,161,96,23,brick,0x696457,4);shed(574,176,31,16,brick,0x696457,4);
+ for(let w of [218,333]){
+  perimeter(w-39,245,w+39,363);
+  shed(w,300,21,84,brick,0x764437,4.27);
+  shed(w+(w<276?-16:16),313,24,17,brick,0x764437,3.64);
+  box(X(w),3.7,Z(320),1.809,9.448,1.912,0x87523b)
+ }
+ for(let w of [682,747]){
+  shed(w,239,14.4,86,brick,0x764437,3.17);
+  shed(w+(w<705?-8:8),274,16,14,brick,tile,2.721);
+  for(let z of [214,261])box(X(w),3.44,Z(z),1.224,7.781,1.371,0x855640)
+ }
+ for(let j=0;j<151;j++){
+  let x=92+Math.floor(rnd()*831),z=131+Math.floor(rnd()*221);
+  if(z<187&&(x<531||x>655)||x>786||x<147||(x>396&&x<527&&z<279))tree(X(x),0,Z(z),3+rnd()*5)
+ }
+ for(let w of [90,333,381,420,461,506,552,604,650,709,784])shed(w,868,33,12,0x986c51,tile,3)
+}
+function mainCamp(){
+ slab(425,258,1.71,0x969978);
+ const X=x=>(531-x)*.472,Z=z=>(414-z)*.472;
+ for(let z of [207,345,480,621])box(10,.01,Z(z),295,.06,8,0xc7b394);
+ for(let x of [198,403,541,646,813])box(X(x),.04,0,7,.074,194,0xc2b194);
+ for(let x of [187,195,811,819])fence(X(x),0,PI/2,207,3.02);
+ for(let z of [193,203,632,641]){
+  if(z>400)fence(14,Z(z),0,298,2.96);
+  else {fence(-97.2975,Z(z),0,77.277,2.96);fence(56.23,Z(z),0,212.26,2.96)}
+ }
+ for(let x of [193,402,645,818])for(let z of [189,646])if(z>210||x!==645)watchTower(X(x),Z(z));
+ const ns=[219,273,327,381,438,492,569,623,677,732,788];
+ for(let z of [273,414,546])for(let x of ns){
+  if(z===273&&x>=438&&x<=623)continue;
+  if(x===219&&z===414){longHut(X(x),0,13,44,0x93806c,tile,4.82);continue}
+  at(X(x),0,Z(z),0,()=>{
+   let bk=choose(0x9c5e46,0x995d3f,0x905237,0xb36a4c);
+   box(0,0,0,14.624,8.661,44.451,bk);
+   at(0,8.621,0,PI/2,()=>roof(0,0,0,45.46,4.744,15.556,0x764636,5.86));
+   for(let side of both){
+    box(0,0,side*22.25,2.45,3.131,.13,wood);
+    for(let y of [1.451,5.322])for(let u of [-4.6,4.6])flat(u,y,side*22.25,1.632,2.029,ink);
+    box(0,8.418,side*14.399,.831,5.314,1.06,brick);
+    at(side*7.33,0,0,side*PI/2,()=>{
+     line(11,3.95,u=>{for(let y of [1.442,5.366]){flat(u,y,.018,1.553,2.091,pane);flat(u,y-.097,.04,1.69,.13,cement);flat(u,y,.043,.063,2.01,cement)}})
+    })
+   }
+  })
+ }
+ at(X(246),0,Z(546),0,()=>{
+  box(0,0,-21.918,11.02,3.862,.58,brick);flat(0,0,-21.565,7.771,3.292,ink);
+  for(let s of both)box(s*3.91,0,21.711,3.74,3.211,.55,brick);
+  box(0,0,21.768,4.156,2.864,.214,wood)
+ });
+ const F=(x,z,w,d,h=4.26)=>longHut(X(x),Z(z),w*.472,d*.472,0x977154,0x595c5f,h);
+ F(530,250,184,30);F(466,295,31,61);F(591,295,31,61);F(530,304,128,19);
+ for(let x of [465,527,589])box(X(x),0,Z(251),1.37,12.747,1.37,brick);
+ for(let z of [270,410,543])F(848,z,29.88,94,6.72);
+ F(927,352,86,27);F(943,570,88,26);
+ box(X(927),0,Z(273),21.331,4.853,36.121,0x7d7770);
+ box(X(927),4.79,Z(273),22.43,.54,37.14,0x777e70);
+ box(X(909),0,Z(223),2.131,13.71,2.049,0x8c543c);
+ box(X(909),0,Z(236),2.131,3.39,11.11,brick);
+ at(X(646),0,Z(193),0,()=>{
+  for(let s of both){
+   box(s*4.38,0,0,.203,4.37,.245,iron);
+   for(let j=0;j<16;j++)box(s*(.29+j*.263),.22,.04,.055,2.594,.065,iron);
+   for(let y of [.301,1.425,2.682])box(s*2.156,y,.062,4.32,.08,.095,iron)
+  }
+  const glyph={A:'062046 1333',R:'06003041423303 2346',B:'06003041423303 0334453606',E:'40000646 0333',I:'0040 2026 0646',T:'0040 2026',M:'0600234046',C:'40000646',H:'0600 4046 0343',F:'060040 0333'};
+  const P=(u,y)=>[u,4.338+.916*cos(u*.649)-y*.062,.031];
+  for(let j=0;j<32;j++)for(let y of [-.614,6.742])beam(P(j*.271-4.34,y),P((j+1)*.271-4.34,y),.052,ink);
+  [...'ARBEIT MACHT FREI'].forEach((ch,j)=>{
+   if(!glyph[ch])return;
+   for(let sub of glyph[ch].split(' ')){
+    let prev;
+    for(let i=0;i<sub.length;i+=2){
+     const u=(j-8)*.46+(+sub[i]-2)*.07,y=+sub[i+1],v=P(u,y);
+     if(prev)beam(prev,v,.053,ink);prev=v
+    }
+   }
+  })
+ });
+ F(702,171,68,22);F(396,168,218,29);
+ for(let i=0;i<12;i++)tree(-128+i*23,0,-116,6.122+rnd()*4.611)
+}
+function buna(){
+ slab(607,358,2.31,0x999973);
+ box(0,.01,64,351,.166,181,0xae9e80);box(0,.19,63,388,.118,8.16,0xd1bb93);
+ for(let x of [-176,174,278])fence(x,64,PI/2,183);
+ for(let z of [-27,155]){
+  fence(51,z,0,456);for(let x of [-177,-78,91,173,277])watchTower(x,z)
+ }
+ for(let z of [-6,21,45,95,132])for(let j=0;j<16;j++){
+  const x=-150+j*20;
+  if(z>60&&x>1&&x<92||z===21&&(j===2||j===6||j===11))continue;
+  longHut(x,z,7.8,19.5,0x976f48,0x5d5a50,2.64)
+ }
+ box(44,.2,111,83,.09,73,0x957e65);
+ for(let x of [199,234,264])for(let z of [-5,18,44,96,135])if(rnd()>.24)box(x,0,z,8.24,.654,19.3,0xc7bca9);
+ for(let z of [6,43,82,119])longHut(-226,z,51,13,brick,tile,4.61);
+ box(0,.05,-45,603,.22,10.45,0xafa393);for(let z of [-58,-60])box(0,.12,z,601,.376,.425,iron);
+ for(let k=0;k<6;k++){
+  const x=-252+k*85;
+  longHut(x,-97,73,27,brick,0x6d7278,8.1);
+  longHut(x,-134,73,27,0x8b6a51,0x626967,9.2);
+  for(let j of both)cone(x+17*j,0,-162,4.04,38+5*j,1.83,16,0x8b5a40);
+  for(let j of both)cone(x-29,0,-115+j*8,6.33,17.92,6.33,16,0x737575)
+ }
+}
+function birkenau(){
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} slab(130,123,1.3,0x95946c);
+{% endcapture %}{% capture revised %} if(m>0)return overview();
+ slab(130,123,1.3,0x95946c);
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} const ochre=0xcab395,k=0xdebfa0;
+{% endcapture %}{% capture revised %} const ochre=m===2?0xa4aab1:0xcab395,k=m===2?0xb7bdc3:0xdebfa0; const stone=m===2?0xcbd1d7:0xe6d4b8, shade=m===2?0x747d87:0x988369;
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} if(m){
+  box(19,-3.13,6.18,7.15,.31,3.28,shade);box(19,-2.82,4.68,7.15,2.85,.28,cement);
+{% endcapture %}{% capture revised %} if(m===1){
+  box(19,-3.13,6.18,7.15,.31,3.28,shade);box(19,-2.82,4.68,7.15,2.85,.28,cement);
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}   line(n*3,.925,x=>box(x,14.17,.24,.221,.29,.492,stone))
+  })
+ }
+{% endcapture %}{% capture revised %}   line(n*3,.925,x=>box(x,14.17,.24,.221,.29,.492,stone))
+  })
+ }
+ if(m===2){
+  // The cut-out lettering, stars and arrows are holes in a continuous steel frame.
+  const metal=0x252731,wall=0x9ca5ae;
+  function plate(cx,cz,rot,length,chars){
+   const R=(x,y,n=10)=>Array.from({length:n},(_,i)=>[.5+x*sin(i*TAU/n),.5-y*cos(i*TAU/n)]);
+   const steelLetters={
+    T:[[[0,0],[1,0],[1,.223],[.652,.223],[.652,1],[.348,1],[.348,.223],[0,.223]]],
+    E:[[[0,0],[1,0],[1,.207],[.31,.207],[.31,.39],[.872,.39],[.872,.59],[.31,.59],[.31,.792],[1,.792],[1,1],[0,1]]],
+    O:[R(.5,.5,28),R(.203,.31,28)],
+    R:[[[0,0],[.62,0],[.833,.047],[.966,.16],[.99,.321],[.939,.459],[.775,.56],[1,1],[.672,1],[.46,.617],[.31,.617],[.31,1],[0,1]],[[.311,.185],[.552,.185],[.665,.231],[.693,.331],[.619,.406],[.311,.422]]],
+    A:[Array.from({length:10},(_,i)=>[.5+(i%2?.191:.518)*sin(i*PI/5),.5-(i%2?.191:.498)*cos(i*PI/5)])],
+    X:[Array.from({length:4},(_,i)=>[[.412,.412],[.412,.182],[.252,.182],[.5,0],[.748,.182],[.588,.182],[.588,.412]].map(([x,y])=>[.5+(x-.5)*cos(i*PI/2)-(y-.5)*sin(i*PI/2),.5+(x-.5)*sin(i*PI/2)+(y-.5)*cos(i*PI/2)])).flat()]
+   };
+   const nominal=chars.includes('A')?chars.length+.395:chars.length,step=length/nominal,h=3.401;
+   let xl=-length/2;
+   at(cx,15.64,cz,rot,()=>{
+    for(let edge of both)box(0,0,edge*(h+4.4)/4,length,.19,(4.4-h)/2,metal);
+    for(let sym of chars){
+     let glyph=steelLetters[sym],w=sym==='A'?step*1.395:step;
+     const ys=[...new Set([0,1,...glyph.flat().map(p=>p[1]),.254,.271])].sort((a,b)=>a-b);
+     for(let i=1;i<ys.length;i++){
+      const lo=ys[i-1],hi=ys[i],mid=(lo+hi)/2;
+      if(hi-lo<.0000001)continue;
+      let cuts=[[0,0],[1,1]];
+      if(!('OR'.includes(sym)&&mid>.254&&mid<.271))for(let poly of glyph)for(let j=0;j<poly.length;j++){
+       let [u,v]=poly[j],[U,V]=poly[(j+1)%poly.length];
+       if((mid-v)*(mid-V)>=0)continue;
+       const t=y=>.104+.792*(u+(U-u)*(y-v)/(V-v));
+       cuts.push([t(lo),t(hi)])
+      }
+      cuts.sort((p,q)=>p[0]+p[1]-q[0]-q[1]);
+      for(let j=0;j+1<cuts.length;j+=2){
+       const make=y=>[[xl+w*cuts[j][0],y,(lo-.5)*h],[xl+w*cuts[j+1][0],y,(lo-.5)*h],[xl+w*cuts[j+1][1],y,(hi-.5)*h],[xl+w*cuts[j][1],y,(hi-.5)*h]];
+       solid(make(0),make(.191),metal)
+      }
+     }
+     xl+=w
+    }
+   })
+  }
+  plate(0,11.31,0,28.77,'ATERROR');
+  plate(-16.58,-1,-PI/2,20.23,'TERROR');
+  plate(-16.58,11.31,0,4.4,'X');
+  box(-14.38,15.64,-.983,.45,.192,20.28,metal);
+  box(0,15.64,8.981,28.82,.192,.45,metal);
+  box(-16.571,.21,-11.046,4.716,15.61,.269,metal);
+  box(14.288,.21,11.224,.28,15.61,4.561,metal);
+  for(let i=0;i<7;i++){
+   box(i*4.29-12.815,14.973,9.282,.14,.71,.67,metal);
+   box(-14.27,14.973,i*2.99-9.998,.69,.71,.14,metal)
+  }
+  at(-14.45,.24,9.45,-PI/4,()=>{
+    box(0,0,-.725,2.1,14.84,1.52,wall);
+    for(let y of [.64,5.58,10.06])windowPane(0,y,.054,1.42,2.62,edge,ink);
+    box(0,2.12,.15,1.86,5.111,.083,0xcac5af);
+    for(let y of [2.41,2.72,6.52,6.73])box(0,y,.205,1.45,.115,.062,0xa44939);
+    disk(0,4.88,.209,.548,0x444450);
+    for(let y of [0,.9,4.85,9.46,13.42,14.48])box(0,y,-.101,2.35,.245,.37,edge)
+  });
+  box(0,.224,9.903,3.54,.12,1.54,cement);
+  for(let s of both){
+   box(1.34*s,.212,9.551,.15,3.71,.222,metal);
+   box(4.14*s,.495,9.51,1.55,2.67,.17,metal);
+   line(3,.437,u=>line(5,.472,v=>flat(4.14*s+u,v+1.669,9.615,.35,.366,choose(0x899092,0x6a7377,0x94948b))))
+  }
+  box(0,3.875,9.694,3.47,.176,1.48,metal);
+  // The public museum marks its former prison rooms as reconstructions.
+  for(let j=0;j<10;j++)box(-13.621+j*2.9,-1.92,5.386,.315,.337,.044,0xfaf2db);
+ }
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} let rust=0x8c4f30,steelRust=0x664332,upper=m?0x88553d:0x192832,hull=m?steelRust:0x944338,white=m?0x95745e:0xf9eed8,deck=m?0x725742:0xc2a077;
+{% endcapture %}{% capture revised %} const m=state.mode===1;
+ function iceberg(){
+  const phase=state.phase||0,before=phase===1,after=phase===3;
+  const X=before?-208:after?-3:-108,Z=before?-18:after?-55:-39;
+  const n=28,pts=Array.from({length:n},()=>rnd());
+  let tops,prev;
+  for(let [y,rx,rz,dx,dz,bump] of [[-25,17,14,1,1,1],[-13,39,25,0,1,4],[6,42,30,0,1,0],[10.23,39,26,0,0,0],[18,33,23,1,-1,6],[24,32,17,-2,-1,7],[32,19,10,-10,-3,9],[39,7,5,-12,-4,6]]){
+   const ice=Array.from({length:n},(_,i)=>{
+    const a=TAU*i/n,k=.88+.16*pts[i];
+    let x=X+k*rx*cos(a)+dx,z=Z+k*rz*sin(a)+dz;
+    if(!before&&!after&&y>0&&z>-23){
+     const edge=-Math.max(1,width(x))-Math.max(0,y>=10?1.8:0);
+     z=Math.min(z,edge);
+     if(y===6&&i===7)z=edge+.21
+    }
+    return [x,y+bump*rnd(),z]
+   });
+   if(prev){
+    let colors=y<10?[0x4c879e,0x68abc0,0x77bad3]:y<24?[0x98c8de,0xd1e9ed,0xa9d5de]:[0xdfedf3,0xf6fcff,0xd3e7ed];
+    for(let i=0;i<n;i++){
+     let j=(i+1)%n;
+     tri(prev[i],prev[j],ice[j],choose(...colors));tri(prev[i],ice[i],ice[j],choose(...colors))
+    }
+   }
+   prev=ice
+  }
+  for(let i=0;i<n;i++)tri(prev[i],prev[(i+1)%n],[X-9,43,Z-6],0xf7fbf9);
+  if(phase<=1){
+   const mid=before?-58:-10,w=before?428:329;
+   box(mid,9.12,-17,w,1.116,144,0x476d83);
+   for(let j=0;j<620;j++){
+    const z=-88+rnd()*142,x=mid+w*(rnd()-.5);
+    box(x,10.22,z,.83+rnd()*4.76,.074,.11+rnd()*.23,choose(0x6a939b,0x8db2bd,0x88aab3))
+   }
+   for(let i=0;i<80;i++){
+    const x=-130+i*.69;
+    for(let s of both)box(x,10.231,(width(x)+.6+rnd()*2.5)*s,.98+rnd()*.83,.143,.61*rnd(),0xe2eff3)
+   }
+  }else if(after){
+   for(let [x,n] of [[-128,3],[-117,5],[-104,4],[-98,7],[-79,9],[-64,8],[-44,5]]){
+    let y=6.9+rnd()*1.4;
+    for(let i=0;i<n;i++){
+     let u=x+i;
+     member(u,y,-width(u)+.085,u+1,y+.04,-width(u+1)+.085,.84,0xffcb70)
+    }
+   }
+  }
+ }
+
+ let rust=0x8c4f30,steelRust=0x664332,upper=m?0x88553d:0x192832,hull=m?steelRust:0x944338,white=m?0x95745e:0xf9eed8,deck=m?0x725742:0xc2a077;
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}   box(-128,20,s*2.46,2,1.89,.41,iron)
+{% endcapture %}{% capture revised %}   box(-128,20,s*(width(-128)-.18),2,1.89,.66,iron)
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}  bow(-134.48,134.54);bridge(87);mooring();
+{% endcapture %}{% capture revised %}  bow(-134.48,134.54);bridge(87);mooring();if(state.mode===2)iceberg();
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}   for(let x of [-52,-18])cone(x,33.51,0,4.7,.41,4.62,13,iron);
+   for(let i=0;i<65;i++)at(-32+rnd()*36,21+rnd()*3,(rnd()-.5)*23,rnd()*PI,()=>box(0,0,0,1+rnd()*7,2+rnd()*7,1+rnd()*5,choose(rust,steelRust,iron)));
+{% endcapture %}{% capture revised %}   for(let x of [-52,-23])cone(x,33.29,0,4.7,.61,4.62,13,iron);
+   for(let i=0;i<65;i++)at(-25+rnd()*25,20.78,(rnd()-.5)*22,rnd()*PI,()=>box(0,0,0,1+rnd()*7,2+rnd()*7,1+rnd()*5,choose(rust,steelRust,iron)));
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}    let x=-119+rnd()*94,y=22+rnd()*10.8;cone(x,y-3.1,14*choose(-1,1),.093,3.25,.285,5,rust);
+{% endcapture %}{% capture revised %}    let x=-126+rnd()*102, s=choose(-1,1), atDeck=x< -96||rnd()<.3;
+    let y=atDeck?level(x)-.06:22.3+rnd()*7.8,z=atDeck?width(x)-.018:(y>27.38?13.71:13.9);
+    const len=.53+rnd()*2.85;
+    cone(x,y-len,s*z,.048,len,.211,6,rust);
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}    let x=51+rnd()*75,z=(rnd()-.5)*29,y=.34+.61*(x-45)/90;
+{% endcapture %}{% capture revised %}    let x=49+rnd()*79,z=(rnd()-.5)*width(x)*1.62,y=.34+.61*(x-45)/90;
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}   for(let s of both)for(let j=0;j<3;j++){member(87,14+j*3,14*s,112,21+j*1.6,9*s,1.56,steelRust)}
+{% endcapture %}{% capture revised %}   for(let s of both)for(let j=0;j<3;j++){member(87,11+j*.48,12*s,112,18+j*1.6,8*s,1.56,steelRust)}
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}function leonardo(){
+{% endcapture %}{% capture revised %}function armouredCar(){
+ // Separated planks in a low circular skirt, overlapping shingled roof, iron bands.
+ const band=0x594531,c=0xa5703d,brass=0xc5934a;
+ for(let s of both)for(let f of both){
+  const pt=(a,r,t)=>[s*2.235+t,1.04+sin(a)*r,f*1.98+cos(a)*r];
+  for(let j=0;j<20;j++){
+   let a=j*PI/10,b=a+PI/10;
+   let end=(u)=>[pt(u,.85,-.16),pt(u,.85,.16),pt(u,1.025,.16),pt(u,1.025,-.16)];
+   solid(end(a),end(b),oak);
+   if(j%2===0)beam(pt(a,.155,0),pt(a,.96,0),.091,plank)
+  }
+  member(s*2.235-.27,1.04,f*1.98,s*2.235+.27,1.04,f*1.98,.34,iron)
+ }
+ cone(0,.965,0,3.994,.29,4.117,48,oak);
+ for(let i=0;i<48;i++)at(0,0,0,i*TAU/48,()=>{
+  const arc=(y,r,ratio=1)=>both.map(s=>[s*r*.0655*ratio,y,r]);
+  const strip=(y,r,Y,R,k)=>quad(...arc(y,r),...arc(Y,R).reverse(),k);
+  strip(1.13,4.058,1.957,4.727,i%2?plank:c);
+  strip(1.957,4.727,2.63,4.331,0x4a382c);
+  strip(2.59,4.53,5.592,1.15,i%3?0xc68a4d:0xb67639);
+  for(let f of [.33,.66,.95])strip(2.59+3*f,4.54-f*3.38,2.63+3*f,4.496-f*3.38,oak);
+  if(i%4===0){
+   member(0,2.59,4.53,0,5.59,1.153,.108,band);
+   for(let j of [.08,.32,.6,.87])ellipse(0,2.59+j*3+.041,4.529-j*3.38+.045,.045,.045,.045,brass,6)
+  }
+  if(i%2===1){
+   box(0,1.88,4.53,.56,.63,.184,oak);
+   for(let s of both)box(.34*s,1.96,4.46,.096,.68,.13,band)
+  }else{
+   const ring=(z,r,y)=>Array.from({length:12},(_,i)=>[r*cos(i*TAU/12),y+r*sin(i*TAU/12),z]);
+   solid(ring(4.41,.181,2.27),ring(5.36,.138,2.18),iron);
+   solid(ring(5.29,.155,2.19),ring(5.392,.159,2.18),brass);
+   disk(0,2.18,5.397,.103,ink,12)
+  }
+ });
+ for(let [y,r,h,u] of [[1.179,4.115,.136,4.234],[1.84,4.676,.149,4.792],[2.5,4.54,.127,4.565],[5.49,1.318,.16,1.25]])cone(0,y,0,r,h,u,48,band);
+ cone(0,5.529,0,1.14,.8,1.144,16,ink);
+ for(let j=0;j<12;j++)at(0,0,0,j*PI/6,()=>box(0,5.59,1.125,.19,.741,.2,c));
+ cone(0,6.26,0,1.36,.18,1.29,24,band);cone(0,6.44,0,1.29,.439,.074,24,plank);
+ cone(0,6.85,0,.098,.26,.062,8,brass)
+}
+function batWing(){
+ const rope=0x634733,reed=0xa66c30;
+ for(let s of both){
+  const base=[s*.39,1.54,1.48],elbow=[s*2.55,2.216,1.11],knuckle=[s*4.449,2.43,1.83];
+  let rim=[[s*.353,1.363,-1.69],[s*2.09,1.746,-2.17],[s*3.912,1.954,-2.4],[s*5.762,1.72,-2.05],[s*7.37,1.84,-1.45],[s*8.331,2.329,.046]];
+  const mix=(A,B,t)=>A.map((v,i)=>v+(B[i]-v)*t);
+  const nose=[base,elbow,knuckle,knuckle,knuckle,knuckle];
+  for(let i=0;i<5;i++){
+   const point=(u,t)=>{
+    let N=mix(nose[i],nose[i+1],u),R=mix(rim[i],rim[i+1],u);
+    R[2]+=.34*sin(PI*u);
+    const q=mix(N,R,t);q[1]+=.205*sin(PI*t)-.102*sin(PI*u)*t;q[0]+=.16*s*sin(PI*t);
+    return q
+   };
+   for(let j=0;j<10;j++){
+    const u=j/10,U=(j+1)/10;
+    for(let k=0;k<8;k++){
+     const v=k/8,V=(k+1)/8;
+     quad(point(u,v),point(U,v),point(U,V),point(u,V),j%5===0?0xe2bc7c:i%2?0xf8dba4:0xfce6be)
+    }
+    beam(point(u,1),point(U,1),.035,rope);
+    beam(point(0,u),point(0,U),.061,reed);
+    if(i===4)beam(point(1,u),point(1,U),.105,oak);
+    if(i<2)beam(point(u,0),point(U,0),.145,oak)
+   }
+  }
+  for(let joint of [base,elbow,knuckle]){ellipse(...joint,.165,.161,.155,wood);cone(joint[0],joint[1]+.119,joint[2],.062,.087,.07,10,gold)}
+  box(.36*s,.89,-.133,.118,.185,4.06,wood);
+  beam([s*.36,.976,-1.66],base,.089,oak);beam([s*.36,.976,1.28],base,.112,oak);
+  member(s*.4,.928,-1.6,s*1.04,1.72,-.456,.065,reed);
+  for(let p of [elbow,knuckle,rim[3],rim[4]])beam([s*.1,3.312,.56],p,.022,rope);
+  for(let p of [elbow,rim[1],knuckle])beam([s*.374,.976,-.945],p,.025,rope);
+  member(s*.381,.942,-.65,s*.381,1.27,-.32,.055,iron)
+ }
+ line(16,.237,z=>box(0,1,z-.14,.78,.073,.197,plank));
+ box(0,1.08,-.32,.38,.07,1.48,oak);
+ cone(0,1.054,.565,.076,2.33,.047,12,wood);
+ member(-.51,1.265,-.32,.51,1.265,-.32,.073,iron);
+ for(let i of both)member(.362*i,.928,1.481,0,3.26,.565,.038,oak);
+}
+function leonardo(){
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} let canvas=0xfce6b8,hemp=0x9e723c,bamboo=0xb07736,rope=0x654730;
+{% endcapture %}{% capture revised %} if(m===3)return armouredCar();if(m===4)return batWing();
+ let canvas=0xfce6b8,hemp=0x9e723c,bamboo=0xb07736,rope=0x654730;
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} if(!b1&&!ft&&!ha&&!mat)badge(tig?'de':sov?'ru':to?'hu':'star',0,th*.484,z,r*.251);
+{% endcapture %}{% capture revised %} if(sov){
+ // Split the star along the ridge of the two sloping turret faces.
+ mark('ru',r*.248,(dx,dy)=>{
+  const y=th*.5+dy, f=1.012+(taper-1.012)*(y/th-.25)/.656;
+  return [.155+dx,y,s*(r*f-Math.abs(dx)*Math.tan(PI/16)/1.236+.00012)]
+ })
+ }else if(!b1&&!ft&&!ha&&!mat)badge(tig?'de':to?'hu':'star',0,th*.484,z,r*.251);
+
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} birkenau:unit('Auschwitz II–Birkenau','Auschwitz II–Birkenau',T('A holokauszt · Megszállt Lengyelország · 1944','The Holocaust · Occupied Poland · 1944'),null,[
+{% endcapture %}{% capture revised %} birkenau:unit(T('Az auschwitzi táborrendszer','Auschwitz camp complex'),M===2?T('Auschwitz I · Főtábor','Auschwitz I · Main camp'):M===3?'Auschwitz III–Monowitz':'Auschwitz II–Birkenau',T('A holokauszt · Megszállt Lengyelország · 1940–1945','The Holocaust · Occupied Poland · 1940–1945'),[T('Birkenau · Kapu','Birkenau · Gate'),T('Birkenau · Összkép','Birkenau · Overview'),T('Auschwitz I · Főtábor','Auschwitz I · Main camp'),'III · Monowitz'],M===1?[
+ o([-.194,.778,0,1.24,2.1,396,687],T('Birkenau 1944 nyarán','Birkenau in summer 1944'),T('A vasút két oldalán épült ki a BI és a BII táborrész. Jobbra, a ritkább barakksoroknál a befejezetlen BIII látható. A lakóbarakkoktól elkülönültek a raktárak és a tömeggyilkosság helyszínei.','Sections BI and BII lay on opposite sides of the railway. Shorter rows at right mark unfinished BIII. Warehouses and killing sites stood apart from the prisoner barracks.'),T('Válts felülnézetre. A kapuház és a rámpa mekkora részét mutatja meg az egésznek? A római számok itt Birkenau belső részeit jelölik.','Switch to plan view. How much of the camp is visible in the gatehouse detail? Here the Roman numerals refer to sections within Birkenau.')),
+ p([-.121,.521,-205,2.2,69,166,224],[-225,4,43],T('BI','BI'),T('A női tábor','The women’s camp'),T('1944 nyarán a BIa és BIb szektorban nőket tartottak fogva. A tégla- és fabarakkokban zsúfoltság, ivóvízhiány és súlyos járványok fenyegették a foglyokat.','Women were held in BIa and BIb in summer 1944. Prisoners in the brick and wooden barracks faced overcrowding, a lack of drinking water and serious epidemics.'),T('Keresd a vasúttal párhuzamos kerítéseket. Mit nem lehet kiolvasni egy barakksorból a foglyok mindennapjairól?','Find the fences parallel to the railway. What can rows of buildings never tell us about the prisoners’ daily lives?')),
+ p([.087,.794,-45,1.616,45,218,285],[-49,5,84],T('BII','BII'),T('Kerítésekkel tagolt szektorok','Fenced sectors'),T('A BII táborrészen belül az SS elkülönítette a karantént, a férfitábort, a fogolykórházat és más szektorokat. A BIIe szektorban roma és szinti családokat tartottak fogva.','Within BII the SS separated quarantine, the men’s camp, the prisoner infirmary and other sectors. Roma and Sinti families were held in sector BIIe.'),T('Miért kell dátumot is keresni a térképeken? Egy-egy szektor rendeltetése a tábor fennállása alatt is változott.','Why should you look for the date on a map? The use of a sector could change during the camp’s existence.')),
+ p([.19,.695,173,2,43,223,285],[158,4.27,29],T('BIII','BIII'),T('A befejezetlen táborrész','The unfinished section'),T('A foglyok által „Mexikóként” emlegetett BIII és a BIIc szektor 1944-ben átmeneti táborként is működött. Itt sok Magyarországról deportált zsidó nőt tartottak fogva.','In 1944 unfinished BIII, known among prisoners as “Mexico”, and sector BIIc also served as transit camps. Many Jewish women deported from Hungary were held there.'),T('A BIII jelölés Birkenau egyik részére utal. Auschwitz III egészen máshol, Monowitzban volt.','BIII identifies a section within Birkenau. Auschwitz III was a separate site at Monowitz.')),
+ p([-.52,.81,.21,2.54,-117,111,156],[3.1,4.2,-114],T('„Kanada”','“Kanada”'),T('Az elrabolt személyes tárgyak','Stolen belongings'),T('A BIIg szektor harminc raktárbarakkjában foglyok válogatták szét a deportáltaktól elvett tárgyakat. Ezt a raktáregyüttest „Kanada II” néven emlegették.','In the thirty storage barracks of BIIg, prisoners sorted property taken from deportees. The warehouses were known as “Kanada II”.'),T('Mit mondhat el egyetlen megőrzött, névvel ellátott bőrönd, amit a tábor alaprajza nem?','What could a single surviving suitcase with a name on it reveal that a plan cannot?')),
+ p([.097,.63,-70,3.682,-107,149,315],[-151,9.694,-105],T('II–V.','II–V'),T('A tömeggyilkosság helyszínei','Sites of mass murder'),T('Az SS a vágányok végének két oldalán álló II. és III., valamint a raktárak közelében lévő IV. és V. krematóriumhoz tartozó gázkamrákban emberek százezreit gyilkolta meg.','The SS murdered hundreds of thousands of people in gas chambers associated with crematoria II and III beside the rail terminus, and IV and V near the warehouses.'),T('A rajz az épületek helyét jelöli. A történtek megismeréséhez a térkép mellett vallomásokra és korabeli iratokra is szükség van.','The model locates the buildings. Understanding what happened there also requires testimony and contemporary records.'))
+ ]:M===2?[
+ o([.274,.607,-1,2.644,0,265,515],T('Auschwitz I, a főtábor','Auschwitz I, the main camp'),T('A náci Németország 1940-ben egy korábbi lengyel laktanya területén hozta létre a koncentrációs tábort. A kezdeti időszakban elsősorban lengyel politikai foglyokat zártak ide.','Nazi Germany established the concentration camp in 1940 on the grounds of former Polish military barracks. Early prisoners were predominantly Polish political prisoners.'),T('Hasonlítsd össze a téglaépületeket és a bejáratot a birkenaui vasúti kapuval. Miből azonosítható a két helyszín egy fényképen?','Compare the brick blocks and entrance with the railway gatehouse at Birkenau. How could you identify each site in a photograph?')),
+ p([-.201,.129,-54.4,2.69,104.27,8.48,18.453],[-54.26,5.076,104.3],T('Kapu','Gate'),T('A kapu felirata','The gate inscription'),T('Az „Arbeit macht frei” felirat jelentése „A munka szabaddá tesz”. A foglyok e cinikus felirat alatt vonultak ki a táborból kényszermunkára.','The inscription “Arbeit macht frei” means “Work sets you free”. These cynical words stood above prisoners leaving the camp through this gate for forced labour.'),T('A legismertebb két auschwitzi kapu egyikén vasút vezet át. Melyik van itt?','One of the two best-known Auschwitz entrances has railway tracks running through it. Which one is this?')),
+ p([.02,.918,134.31,4.16,-62.51,68,84],[145.758,11.233,-68.2],T('11. blokk','Block 11'),T('Börtön a táboron belül','A prison within the camp'),T('A 11. blokkban működött a tábori börtön. A 10. és a 11. blokk közötti udvar falánál az SS több ezer embert, főként lengyel politikai foglyokat lőtt agyon.','Block 11 housed the camp prison. SS personnel shot thousands of people, mostly Polish political prisoners, at the wall in the yard between Blocks 10 and 11.'),T('A falat 1944-ben lebontották. A szemléltetés a korábbi elrendezést idézi.','The wall was dismantled in 1944. This view represents the earlier arrangement.')),
+ p([-.29,.46,-172,3.56,60,78,108],[-184.179,8.11,65.35],T('I. krematórium','Crematorium I'),T('A kerítésen túl','Beyond the fence'),T('A főtábor első krematóriuma a fogolyblokkok kerítésén kívül állt. Az SS a halottaskamrát egy időre gázkamrává alakította át, és itt is gyilkolt meg embereket.','The first crematorium stood outside the fence around the prisoner blocks. The SS converted its mortuary into a gas chamber for a time and murdered people here as well.'),T('Keresd meg a kerítés kettős vonalát. Miért mutat hiányos képet az a térkép, amely a kerítésnél véget ér?','Trace the double fence. What is lost if a map ends at the fence?'))
+ ]:M===3?[
+ o([.229,.656,0,3.482,0,378,687],T('Auschwitz III–Monowitz','Auschwitz III–Monowitz'),T('Az IG Farben ipari konszern a közeli üzem építésén foglyok kényszermunkáját használta. Az 1942-ben megnyitott altábor 1943 novemberében Auschwitz III néven több ipari altábor központja lett.','The industrial company IG Farben used forced prisoner labour to build a nearby factory. The subcamp opened in 1942 and in November 1943 became Auschwitz III, overseeing a group of industrial subcamps.'),T('A hátul látható gyár csak a tábor és az ipar kapcsolatát jelöli. Hasonlítsd össze az elrendezést Birkenauval.','The factory in the background symbolises the link between the camp and industry. Compare the layout with Birkenau.')),
+ p([-.181,.592,-43,2.18,68,184,396],[-65.3,4.47,44],T('Fogolytábor','Prisoner camp'),T('Kényszermunka és kiszolgáltatottság','Forced labour and vulnerability'),T('Az éhezés, az erőszak és a kimerítő munka miatt sokan megbetegedtek. A munkaképtelennek nyilvánított foglyok közül sokakat Auschwitz I-be vagy Birkenauba vittek és meggyilkoltak.','Hunger, violence and exhausting labour made many prisoners ill. Many of those deemed unfit for work were transferred to Auschwitz I or Birkenau and murdered.'),T('A táborrendszer egyes részei között embereket is átszállítottak. Milyen források segítségével követhető egy fogoly sorsa?','Prisoners were transferred between sites. Which sources could help trace an individual prisoner’s fate?')),
+ p([.418,.251,-25,13,-114,117,252],[-65.448,26,-129],T('Ipar','Industry'),T('Ki részesült a munka hasznából?','Who benefited from the labour?'),T('Az IG Farben műgumi és üzemanyag előállítására tervezte a gyárat. Monowitz története megmutatja, hogyan kapcsolódtak magánvállalatok a náci táborrendszerhez.','IG Farben planned to manufacture synthetic rubber and fuel. Monowitz shows how private enterprise became involved in the Nazi camp system.'),T('Vesd össze a vállalat iratait egy túlélő beszámolójával, például Primo Levi Ember ez? című művével. Melyik forrás mire adhat választ?','Compare company records with testimony such as Primo Levi’s If This Is a Man (Ember ez?). What can each source tell you?'))
+ ]:
+[
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} T('A vágányok túlnyúlnak a modell szélén. A gázkamrák és a krematóriumok a bemutatott területen kívül voltak.','The tracks continue beyond the edge of this view. The gas chambers and crematoria were outside the area shown.')),
+{% endcapture %}{% capture revised %} T('Válaszd a Birkenau · Összkép nézetet a vágányok folytatásához. Külön nézet mutatja a főtábort és Monowitzot.','Select Birkenau · Overview to follow the tracks. Separate views show the main camp and Monowitz.')),
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} ],T('Magyarországról Birkenauba','From Hungary to Birkenau'),
+ T('1944. május 15. és július 9. között a magyar hatóságok a német SS irányításával mintegy 440 ezer zsidó embert deportáltak Magyarországról. Többségüket Auschwitz–Birkenauba vitték.','From 15 May to 9 July 1944, Hungarian authorities under German SS direction deported about 440,000 Jews from Hungary. Most were sent to Auschwitz–Birkenau.'),
+ T('A részlet a történeti helyszín tájékoztató vázlata. A távolságok rövidítettek, a barakkok száma jelképes.','An interpretive fragment of the historic site. Distances are compressed and the number of barracks is illustrative.'),
+ [['Auschwitz-Birkenau Memorial · The unloading ramps and selections','https://www.auschwitz.org/en/history/auschwitz-and-shoah/the-unloading-ramps-and-selections'],['USHMM · Deportation of Hungarian Jews','https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1942-1945/deportation-of-hungarian-jews']]),
+{% endcapture %}{% capture revised %} ],T('A táborrendszer áldozatai','Victims of the camp complex'),
+ T('Az auschwitzi táborrendszerben mintegy 1,1 millió embert gyilkoltak meg, köztük körülbelül egymillió zsidó embert. Az áldozatok között lengyelek, romák és szintik, szovjet hadifoglyok és más üldözöttek is voltak. <br><br>1944. május 15. és július 9. között a magyar hatóságok a német SS irányításával mintegy 440 ezer zsidó embert deportáltak Magyarországról. Többségüket Auschwitz–Birkenauba vitték.','About 1.1 million people were murdered in the Auschwitz camp complex, including approximately one million Jews. The victims also included Poles, Roma and Sinti, Soviet prisoners of war and other persecuted groups. <br><br>From 15 May to 9 July 1944, Hungarian authorities under German SS direction deported about 440,000 Jews from Hungary. Most were sent to Auschwitz–Birkenau.'),
+ T('A három fő helyszín eltérő léptékű, tájékoztató vázlata. Az elrendezés a történeti térképeket követi, a távolságok, az alaprajzok és a barakkszámok egyszerűsítettek. A nézetek több időpontot idéznek. Monowitz gyára jelképes. A többi altáborról az emlékhelyen találhatók további adatok.','The three sites use different scales. Layouts are based on historical maps, with simplified distances, footprints and barrack counts. Views represent different dates. The Monowitz factory is symbolic. The Memorial also documents the subcamps separately.'),
+ [['Auschwitz-Birkenau Memorial · Basic information','https://www.auschwitz.org/en/press/basic-information-on-auschwitz/'],['Auschwitz-Birkenau Memorial · Women’s camp','https://lekcja.auschwitz.org/2022_kobiety_en/sco_5.html'],['Auschwitz-Birkenau Memorial · Crematorium I','https://www.auschwitz.org/en/visiting/permanent-exhibition/gas-chamber-i/'],['Auschwitz-Birkenau Memorial · Birkenau II–V','https://www.auschwitz.org/en/history/auschwitz-and-shoah/the-demolition-of-the-gas-chambers/'],['Auschwitz-Birkenau Memorial · Kanada II','https://www.auschwitz.org/en/press/mini-dictionary/'],['Auschwitz-Birkenau Memorial · Block 11','https://www.auschwitz.org/en/visiting/permanent-exhibition/death-block'],['Auschwitz-Birkenau Memorial · Death Wall','https://www.auschwitz.org/en/visiting/permanent-exhibition/death-wall/'],['Auschwitz-Birkenau Memorial · Monowitz','https://www.auschwitz.org/en/history/auschwitz-sub-camps/monowitz'],['Auschwitz I · 1944','https://commons.wikimedia.org/wiki/File:Auschwitz1b.png'],['Auschwitz II–Birkenau · 1944','https://pages.uoregon.edu/dluebke/NaziGermany443/Auschwitz_Birkenau_map.png'],['Monowitz · 1944','https://commons.wikimedia.org/wiki/File:AUSCHWITZ_III.png'],['Auschwitz-Birkenau Memorial · The unloading ramps and selections','https://www.auschwitz.org/en/history/auschwitz-and-shoah/the-unloading-ramps-and-selections'],['USHMM · Deportation of Hungarian Jews','https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1942-1945/deportation-of-hungarian-jews']]),
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} terror:unit(T('Andrássy út 60.','60 Andrássy Avenue'),T('A Terror Háza egykor','The House of Terror in its past'),T('Budapest · Andrássy út 60.','Budapest · 60 Andrássy Avenue'),[T('Nyilas uralom','Arrow Cross rule'),T('Politikai rendőrség','Political police')],[
+{% endcapture %}{% capture revised %} terror:unit(T('Andrássy út 60.','60 Andrássy Avenue'),T('A Terror Háza egykor és ma','House of Terror, then and now'),T('Budapest · Andrássy út 60.','Budapest · 60 Andrássy Avenue'),[T('Nyilas uralom','Arrow Cross rule'),T('Politikai rendőrség','Political police'),T('Mai múzeum','Museum today')],M===2?[
+ o([-.791,.474,-1,7.708,0,41,49],T('A múzeum ma','The museum today'),T('A Terror Háza Múzeum 2002-ben nyílt meg. Az Andrássy út és a Csengery utca sarkán a szürke homlokzatot fekete acélszerkezet keretezi. A tető fölé nyúló lemezbe betűket és jelképeket vágtak.','The House of Terror Museum opened in 2002. A black steel frame outlines the grey building at the corner of Andrássy Avenue and Csengery Street. Letters and symbols are cut through the canopy.'),T('Hasonlítsd össze a három korszakot. Melyik változtatást szánták kifejezetten a mai járókelőnek?','Compare the three periods. Which change was intended for present-day passers-by?')),
+ p([-.671,1.116,-5,15,4,34,48],[-10,15.79,11.563],T('Pengefal','Steel frame'),T('Felirat a fényben','Letters in the light'),T('A kivágott TERROR szó mellett egy nyilaskereszt és egy ötágú csillag utal a ház történetének két korszakára. Napsütésben a kivágásokon keresztül fény jut az épületre.','An Arrow Cross and a five-pointed star accompany the cut-out word TERROR, referring to two periods of the building’s history. Sunlight passes through the openings.'),T('Nézd meg a sarkot egészen felülről. Melyik jelkép melyik történeti nézethez kapcsolódik?','Look straight down at the corner. Which symbol belongs to each of the two historical views?')),
+ p([-.135,.059,.19,-1.43,6.62,5.76,19.212],[-1.05,-1.17,8.26],T('Cellák','Cells'),T('Újraépített helyiségek','Reconstructed rooms'),T('A mai kiállításon rekonstruált cellákat láthatunk. A túlélők visszaemlékezései segítettek felidézni a hajdani fogva tartás körülményeit.','The cells displayed in the museum are reconstructions. Survivors’ recollections helped document the conditions of detention.'),T('Mit tudhatunk meg egy visszaemlékezésből, amit egy korabeli építészeti rajz nem őrizhet meg?','What might a survivor’s account reveal that an architectural plan could never record?'))
+ ]:
+[
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} [['Terror Háza · Pincebörtön','https://www.terrorhaza.hu/hu/kiallitasok/allando-kiallitas/pince/pinceborton'],['Terror Háza · Pincebörtön-rekonstrukció',A+'pinceborton-rekonstrukcio'],['Terror Háza · Alagút az Andrássy út 62-be',A+'alagut-az-andrassy-ut-62-be']]),
+{% endcapture %}{% capture revised %} [['PestBuda · Feszty Adolf','https://pestbuda.hu/cikk/20211011_palotak_sorat_tervezte_az_andrassy_utra_a_175_eve_szuletett_feszty_adolf'],['Terror Háza Múzeum · Andrássy út 60.','https://www.terrorhaza.hu/hu'],['Terror Háza · Pincebörtön','https://www.terrorhaza.hu/hu/kiallitasok/allando-kiallitas/pince/pinceborton'],['Terror Háza · Pincebörtön-rekonstrukció',A+'pinceborton-rekonstrukcio'],['Terror Háza · Alagút az Andrássy út 62-be',A+'alagut-az-andrassy-ut-62-be']]),
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} titanic:unit('Titanic','RMS Titanic',T('Atlanti-óceán · 1912 és a roncs feltárása','Atlantic Ocean · 1912 and the discovery of the wreck'),[T('Az ép hajó','Intact ship'),T('A roncs','Wreck')],M?[
+{% endcapture %}{% capture revised %} titanic:unit('Titanic','RMS Titanic',T('Atlanti-óceán · 1912 és a roncs feltárása','Atlantic Ocean · 1912 and the discovery of the wreck'),[T('Az ép hajó','Intact ship'),T('A roncs','Wreck'),T('A jéghegy','Iceberg')],M===2?[
+ o([-2.586,.341,-11,22,-18,149,393],T('1912. április 14. · 23:40','14 April 1912 · 11:40 pm'),T('A Titanic balra fordult, mégis a jéghegyhez ért. A jég a hajó <b>jobb oldalát</b> súrolta. A három részlet az észleléstől a sérülésig követi a találkozást.','Titanic turned to port but still struck the iceberg. Ice scraped the ship’s <b>starboard side</b>. Follow three views from the first sighting to the damage.'),T('Először nézd felülről a két testet. Aztán lépj az 1. képhez. A hajót rögzítettük, így a jéghegy helyzete a hajóhoz képest változik.','First look from above. Then choose view 1. The ship is fixed in the model, so the iceberg changes position relative to it.')),
+ p([-2.539,.318,-103,24,-15,147,338],[-106,43,0],T('Észlelés','Sighting'),T('Jéghegy előttünk!','Iceberg ahead!'),T('Frederick Fleet, az előárbócon szolgálatot teljesítő őrszem jelezte a veszélyt a hídnak. A Titanic nagy sebességgel közeledett a jéghegyhez.','Frederick Fleet, on lookout duty in the foremast crow’s nest, warned the bridge. Titanic was approaching the iceberg at high speed.'),T('Keresd meg az őrhelyet az első árbócon. A következő nézetben eltűnik a vízfelszín, így alá is láthatsz.','Locate the lookout post on the forward mast. In the next view we remove the sea surface to reveal what lay below.')),
+ p([-1.269,.283,-111,12,-22,83,130],[-117,15,-9],T('Érintkezés','Contact'),T('A vízvonal alatt','Below the waterline'),T('Az ütközéskor a jéghegy víz alatti része több helyen megrongálta a hajótestet. A hajó oldalán a fekete és a vörös festés határa jelzi a vízvonal közelét.','The submerged part of the iceberg damaged the hull in several places. The boundary between the red and black paint is near the waterline.'),T('Fordítsd orral magad felé a hajót. A menetirány szerinti jobb oldal ekkor tőled balra esik.','Turn the bow towards you. Starboard, the ship’s right, is now on your left.')),
+ p([-2.945,.042,-90,12,-8,52,124],[-53,9,-14],T('Sérülések','Damage'),T('Miért terjedt tovább a víz?','Why did flooding spread?'),T('A víz egyszerre több elülső rekeszbe jutott be. Ahogy az orr merült, a víz átömlött a válaszfalak felső peremén, így újabb rekeszeket árasztott el.','Water entered several forward compartments. As the bow sank lower, water spilled over the tops of the bulkheads into further compartments.'),T('A sárga szakaszok eltúlzott méretben mutatják a szétszórt sérülések elvét. Miért félrevezető egyetlen óriási vágást rajzolni?','Yellow marks exaggerate the scattered damage. Why would drawing one enormous gash mislead the viewer?'))
+ ]:
+M?[
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} T('Szemléltető hajótest és roncs. A fedélzeti szerelvények száma, a törésvonal, a roncsok iránya és térköze közelítő.','An interpretive ship and wreck. Deck fittings, fracture pattern, orientation and separation are approximate.'),
+ [['Titanic Belfast · Titanic Fact File','https://www.titanicbelfast.com/history-of-titanic/ship-fact-files/titanic-fact-file/'],['WHOI · Titanic discovery','https://www.whoi.edu/press-room/news-release/titanic-40th/'],['NOAA · Titanic expedition results','https://sanctuaries.noaa.gov/maritime/titanic/expedition_results.html']]),
+ leonardo:unit('Leonardo da Vinci',T('Leonardo da Vinci tervei','Leonardo da Vinci’s designs'),T('Reneszánsz · 15–16. század','Renaissance · 15th–16th centuries'),[T('Légi csavar','Aerial screw'),T('Ejtőernyő','Parachute'),T('Önhordó híd','Self-supporting bridge')],[
+{% endcapture %}{% capture revised %} T('A jéghegy alakja, távolsága, a sérülések száma és helye szemléltető. A fedélzeti szerelvények száma, a törésvonal, a roncsok iránya és térköze közelítő.','The iceberg’s shape and distance and the number and position of damage marks are illustrative. Deck fittings, fracture pattern, orientation and separation are approximate.'),
+ [['Titanic Belfast · 14 April 1912','https://www.titanicbelfast.com/history-of-titanic/on-this-day/14th-april-1912/'],['Smithsonian · Ice! The Titanic Disaster','https://postalmuseum.si.edu/exhibition/fire-ice-hindenburg-and-titanic-exhibition/ice-the-titanic-disaster'],['British inquiry · Damage and flooding','https://www.titanicinquiry.org/BOTInq/BOTReport/botRepObserv.php'],['Titanic Belfast · Titanic Fact File','https://www.titanicbelfast.com/history-of-titanic/ship-fact-files/titanic-fact-file/'],['WHOI · Titanic discovery','https://www.whoi.edu/press-room/news-release/titanic-40th/'],['NOAA · Titanic expedition results','https://sanctuaries.noaa.gov/maritime/titanic/expedition_results.html']]),
+ leonardo:unit('Leonardo da Vinci',T('Leonardo da Vinci tervei','Leonardo da Vinci’s designs'),T('Reneszánsz · 15–16. század','Renaissance · 15th–16th centuries'),[T('Légi csavar','Aerial screw'),T('Ejtőernyő','Parachute'),T('Önhordó híd','Self-supporting bridge'),T('Páncélos kocsi','Armoured cart'),T('Denevérszárnyú repülő','Bat-wing machine')],[
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} ][M]||[],T('Rajz, tárgy, bizonyíték','Drawing, object, evidence'),
+{% endcapture %}{% capture revised %} ,[
+ o([.49,.285,0,3.132,0,8.805,12.735],T('Páncélos kocsi, avagy Leonardo „tankja”','An armoured cart, Leonardo’s “tank”'),T('A British Museum rajzlapján a jármű kétszer szerepel. Az egyik rajzon látszanak a kerekek, a másikon a kúpos burkolat eltakarja a belső teret. A felirat nyolc emberrel számol.','On a sheet in the British Museum the vehicle appears twice. One drawing exposes the wheels. In the other, a conical cover conceals the interior. Leonardo’s note envisages eight people.'),T('Fordítsd oldalra a modellt. Melyik részlet emlékeztet a modern harckocsira, és melyik inkább egy szekérre?','Turn the model sideways. Which features recall a modern tank, and which suggest a cart?')),
+ p([.19,.47,0,4.721,0,6.482,10.38],[.65,5.87,.85],T('Burkolat','Cover'),T('Mit takar a kúp?','What does the cone hide?'),T('A zárt burkolat védte volna a bent ülőket. A felső nyílásokból lehetett volna körülnézni. Mindehhez egy nehéz szerkezetet kellett volna emberi erővel mozgásba hozni.','The closed shell would have protected the crew. The openings above would have allowed a view out. The crew would also have had to move a heavy structure by muscle power.'),T('Kövesd a burkolat szélét felülnézetben. Miért nehéz megmondani, merre van a jármű eleje?','Follow the edge from above. Why is it hard to identify the front?')),
+ p([.385,.057,1,.96,2.157,3.89,8.08],[2.244,.682,2.217],T('Kerekek','Wheels'),T('Találó a „tank” név?','Is “tank” a good name?'),T('A burkolat alatt kerekek látszanak. A huszadik századi harckocsiknál a motor és a lánctalp egészen más mozgást tett lehetővé. A „tank” utólagos hasonlat.','Wheels appear beneath the shell. Engines and tracks gave twentieth-century tanks very different mobility. The name “tank” is a retrospective analogy.'),T('Vesd össze a T–34/85 futóművével. Melyik érintkezik nagyobb felületen a talajjal?','Compare the running gear with the T-34/85. Which touches the ground over a larger area?'))
+ ],[
+ o([.219,.715,0,1.879,0,8.71,18.476],T('Mi köti össze a bordákat?','What spans the ribs?'),T('Leonardo a madarak mellett a denevér szárnyát is tanulmányozta. A denevér hosszú ujjai kifeszítik a repülőhártyát. A modellen a bordák hasonlóan tartják a vékony borítást.','Leonardo studied bats as well as birds. A bat’s long fingers support a membrane. Here a set of ribs plays a similar role beneath a thin covering.'),T('Válts felülnézetre. Kövesd a külső bordákat a szárny szélétől a közös csuklóig.','Switch to plan view. Trace the outer ribs from the wing edge to their common joint.')),
+ p([.218,.979,4.594,2.14,-.27,5.93,9.103],[4.45,2.4,1.83],T('Szárny','Wing'),T('Egy könnyű váz','A lightweight frame'),T('A vékony rudak közeiben a kifeszített anyag nagy felületet alkot. Csapás közben a levegő és a szárny kölcsönösen erőt fejt ki egymásra.','The stretched material between thin rods forms a broad surface. During a wingbeat, the air and the wing exert forces on each other.'),T('Mutass kétféle elemet, amelynek más a szerepe egy merev, tömör laphoz képest.','Identify two parts that have different roles compared with a single solid board.')),
+ p([.74,.26,0,1.535,.12,4.21,6.29],[0,1.21,.17],T('Pilóta','Pilot'),T('Elég az izomerő?','Is muscle power enough?'),T('A csapkodó szárnyú változaton a pilóta egy emelvényen feküdt volna, mozdulatait kötelek közvetítették volna. Leonardo később a siklás lehetőségeit is vizsgálta.','In the flapping-wing design the pilot would lie on a platform and transmit movement through cords. Leonardo later also explored gliding.'),T('Milyen megfigyelés igazolná, hogy egy szárny mozog? Milyen további adat kellene ahhoz, hogy embert is felemel?','What observation could confirm that a wing moves? What more would show it can lift a person?'))
+ ]
+ ][M]||[],T('Rajz, tárgy, bizonyíték','Drawing, object, evidence'),
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} T('A térmodellek a működési elvet emelik ki. A légi csavar alapja a B kézirat 83v lapja. A méretek és illesztések szemléltetők.','These models illustrate principles. The aerial screw is based on Manuscript B, folio 83v. Dimensions and joints are schematic.'),
+ [['Museo Leonardiano · Aerial screw',L+'aerial-screw/'],['Museo Nazionale Scienza e Tecnologia · Parachute','https://artsandculture.google.com/asset/parachute/qwH17NCK9BNguA'],['Museo Leonardiano · Rapid-construction bridge',L+'rapid-construction-bridge/']]),
+{% endcapture %}{% capture revised %} T('A térmodellek a működési elvet emelik ki. A légi csavar alapja a B kézirat 83v lapja. A repülő a csapkodó szárnyú gép és a denevérszárny-vázlatok közös szemléltetése. A méretek és illesztések szemléltetők.','These models illustrate principles. The aerial screw is based on Manuscript B, folio 83v. The flying machine combines the flapping-wing design and studies of bat-like wings. Dimensions and joints are schematic.'),
+ [['Museo Leonardiano · Aerial screw',L+'aerial-screw/'],['Museo Nazionale Scienza e Tecnologia · Parachute','https://artsandculture.google.com/asset/parachute/qwH17NCK9BNguA'],['Museo Leonardiano · Rapid-construction bridge',L+'rapid-construction-bridge/'],['British Museum · Military Machines (1860,0616.99)','https://artsandculture.google.com/asset/military-machines-leonardo-da-vinci/4AF1vuuEl2xiew?hl=en'],['Museo Leonardiano · Flying machine',L+'flying-machine/'],['Museo Leonardiano · Study of a beating wing',L+'study-of-a-beating-wing/']]),
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} document.title=lesson.title+' · '+T('Terek','Spaces')+' v1';
+ try{let u=new URL(location.href);u.searchParams.set('model',key);u.searchParams.set('lang',language);history.replaceState(null,'',u.href)}catch(e){}
+{% endcapture %}{% capture revised %} document.title=lesson.title+' · '+T('Terek','Spaces')+' v3';
+ try{let u=new URL(location.href);u.searchParams.set('model',key);if(['birkenau','wall','statue','tank','terror','atlantic','titanic','leonardo'].includes(key)){u.searchParams.set('mode',state.mode);u.searchParams.set('detail',num)}else{u.searchParams.delete('mode');u.searchParams.delete('detail')}u.searchParams.set('lang',language);history.replaceState(null,'',u.href)}catch(e){}
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} $('switcher').onchange=e=>{key=e.target.value;state=first();jump(0)};
+{% endcapture %}{% capture revised %} $('switcher').onchange=e=>{key=e.target.value;state=first();if(key==='birkenau')state.mode=1;jump(0)};
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} if(!model || key!==model.key || state.mode!==model.mode){
+ model=makeModel(cv,key,state);model.key=key;model.mode=state.mode;
+{% endcapture %}{% capture revised %} state.phase=key==='titanic'&&state.mode===2?num:0;
+ if(!model || key!==model.key || state.mode!==model.mode || model.phase!==state.phase){
+ model=makeModel(cv,key,state);model.key=key;model.mode=state.mode;model.phase=state.phase;
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} $('markers').hidden=!pins||num!==0;
+{% endcapture %}{% capture revised %} if(!model?.unit())return;
+ $('markers').hidden=!pins||num!==0;
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} if(view[7])return;
+{% endcapture %}{% capture revised %} if(view[7]||!model?.unit())return;
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}jump(0)
+
+{% endcapture %}{% capture revised %}{
+ const url=new URLSearchParams(location.search), mi=Number(url.get('mode')), detail=Number(url.get('detail'));
+ if(key==='birkenau'&&!url.has('mode'))state.mode=1;else if(Number.isInteger(mi)&&lessons()[key].modes?.[mi])state.mode=mi;
+ jump(['birkenau','wall','statue','tank','terror','atlantic','titanic','leonardo'].includes(key)&&Number.isInteger(detail)&&lessons()[key].points[detail]?detail:0)
+}
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{{ livepage }}

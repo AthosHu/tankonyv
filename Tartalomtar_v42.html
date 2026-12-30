@@ -1,0 +1,42 @@
+{% capture livepage %}{% include_relative Tartalomtar_v40.html %}{% endcapture %}
+{% capture original %} v40{% endcapture %}{% capture revised %} v42{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}>v40<{% endcapture %}{% capture revised %}>v42<{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}nuclear:[1201],peter:{% endcapture %}{% capture revised %}nuclear:[1201],chernobyl:[1210,1236],peter:{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}const arg=a[1]==='Haditechnika'{% endcapture %}{% capture revised %}const arg=a[2]==='bastions'?'&model=bastions&part=2':a[1]==='Haditechnika'{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}const version=a[1]==='Varak'?'_v4':['Puskak','Legcsavar','Haditechnika','Multidezo',{% endcapture %}{% capture revised %}const version=a[1]==='Varak'?'_v6':a[1]==='Szemlelteto'?'_v4':['Korok','Terek','Haditechnika'].includes(a[1])?'_v3':['Puskak','Legcsavar','Multidezo','Csernobil',{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %},'Szemlelteto'].includes(a[1])?'_v2'{% endcapture %}{% capture revised %}].includes(a[1])?'_v2'{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}[910,"Szemlelteto","speech","Hogyan képezzük a hangokat?","How do we make speech sounds?","hangképzés beszédhangok mássalhangzók fonémák fonetika phonetics consonants tongue magánhangzók vowels IPA j ly","nyelv"],
+{% endcapture %}{% capture revised %}[910,"Szemlelteto","speech","Hogyan képezzük a hangokat?","How do we make speech sounds?","hangképzés beszédhangok mássalhangzók fonémák fonetika phonetics consonants tongue magánhangzók vowels IPA j ly hangszalagok állása zöngés hangrés fonetika táblázat vocal folds chart képzés helye módja hangok táblázat magánhangzók mássalhangzók","nyelv"],
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}[919,"Korok","bow","A visszacsapó íj működése","How a recurve bow works","visszacsapóíj honfoglalás összetett reflexíj composite bow 3D","tortenelem"],
+[931,"Korok","buda","A budai Vár négy korszakban","Buda Castle across four periods","Mátyás Mária Terézia királyi palota 1905 Matthias Maria Theresa Budapest 3D","tortenelem"],
+{% endcapture %}{% capture revised %}[919,"Korok","bow","A visszacsapó íj működése","How a recurve bow works","visszacsapóíj honfoglalás összetett reflexíj composite bow 3D ideg felajzás bowstring","tortenelem"],
+[931,"Korok","buda","A budai Vár hat korszakban","Buda Castle across six periods","Mátyás Mária Terézia királyi palota 1905 Matthias Maria Theresa Budapest 3D Hauszmann palota tabán 1945 ma today","tortenelem"],
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}[1112,"Korok","vajda","Vajdahunyad vára a Városligetben","Vajdahunyad Castle in City Park","Budapest millennium 1896 historizmus építészeti stílusok gótika barokk Romanesque 3D","tortenelem"],
+{% endcapture %}{% capture revised %}[1112,"Korok","vajda","Vajdahunyad vára a Városligetben","Vajdahunyad Castle in City Park","Budapest millennium 1896 historizmus építészeti stílusok gótika barokk Romanesque 3D Anonymus Jáki kápolna Vajdahunyadvár klasszicizmus késő barokk keleti homlokzat erkély álkapu neoclassicism east facade","tortenelem"],
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}[929,"Terek","leonardo","Leonardo da Vinci találmányai","Inventions of Leonardo da Vinci","reneszánsz ejtőernyő légi csavar önhordó híd inventions Renaissance 3D","irodalom"],
+[1012,"Terek","leonardo","Leonardo da Vinci találmányai","Inventions of Leonardo da Vinci","reneszánsz ejtőernyő légi csavar önhordó híd inventions Renaissance 3D","tortenelem"],
+[1027,"Terek","titanic","A Titanic és a roncs","Titanic and its wreck","RMS Titanic 1912 óceánjáró hajó ocean liner 3D","tortenelem"],
+{% endcapture %}{% capture revised %}[929,"Terek","leonardo","Leonardo da Vinci találmányai","Inventions of Leonardo da Vinci","reneszánsz ejtőernyő légi csavar önhordó híd inventions Renaissance 3D tank denevérszárny repülő páncélos kocsi flying machine ornithopter","irodalom"],
+[1012,"Terek","leonardo","Leonardo da Vinci találmányai","Inventions of Leonardo da Vinci","reneszánsz ejtőernyő légi csavar önhordó híd inventions Renaissance 3D tank denevérszárny repülő páncélos kocsi flying machine ornithopter","tortenelem"],
+[1027,"Terek","titanic","A Titanic, a jéghegy és a roncs","Titanic, the iceberg and the wreck","RMS Titanic 1912 óceánjáró hajó ocean liner 3D jéghegy iceberg ütközés","tortenelem"],
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}[1140,"Terek","birkenau","Auschwitz II–Birkenau","Auschwitz II–Birkenau","holokauszt deportálás megsemmisítőtábor Holocaust deportation 3D","tortenelem"],
+{% endcapture %}{% capture revised %}[1140,"Terek","birkenau","Auschwitz I, Birkenau és Monowitz","Auschwitz I, Birkenau and Monowitz","holokauszt deportálás megsemmisítőtábor Holocaust deportation 3D Auschwitz I III Monowitz munkatábor","tortenelem"],
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}[1212,"Terek","terror","Andrássy út 60. · A Terror Háza egykor","60 Andrássy Avenue · The House of Terror","nyilasok ÁVO ÁVH politikai rendőrség Arrow Cross Budapest state security 3D","tortenelem"],
+{% endcapture %}{% capture revised %}[1212,"Terek","terror","Andrássy út 60. · Egykor és ma","60 Andrássy Avenue · Then and now","nyilasok ÁVO ÁVH politikai rendőrség Arrow Cross Budapest state security 3D Terror Háza múzeum House of Terror Museum","tortenelem"],
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %}[1138,"Szemlelteto","nuclear","Atombomba és hidrogénbomba","Atomic and hydrogen bombs","maghasadás magfúzió Hirosima Nagaszaki atomfegyver fission fusion hydrogen Hiroshima Nagasaki","tortenelem"],
+{% endcapture %}{% capture revised %}[1138,"Szemlelteto","nuclear","Atombomba és hidrogénbomba","Atomic and hydrogen bombs","maghasadás magfúzió Hirosima Nagaszaki atomfegyver fission fusion hydrogen Hiroshima Nagasaki Fat Man Little Boy B53 láncreakció thermonuclear","tortenelem"],
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} [930,'Varak','belgrade','Nándorfehérvár · 1456','Belgrade · 1456','Nándorfehérvári vár ostrom Hunyadi János John Hunyadi Magyar Királyság vár siege Danube fort'],
+{% endcapture %}{% capture revised %}[1208,"Csernobil","chernobyl","A csernobili atomerőmű","Chornobyl Nuclear Power Plant","Csernobil Chernobyl Chornobyl Чорнобиль RBMK Pripjaty Ukrajna Szovjetunió 1986 4-es blokk metszet robbanás felrobbant reaktor sérült szarkofág védőív atomerőmű nuclear power plant reactor explosion damaged destroyed shelter 3D","tortenelem"],
+ [930,'Varak','belgrade','Nándorfehérvár · 1456','Belgrade · 1456','Nándorfehérvári vár ostrom Hunyadi János John Hunyadi Magyar Királyság vár siege Danube fort'],
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{% capture original %} [1008,'Varak','bastions','Bástyatípusok','Types of bastions','bástya erődítés vár holttér ágyú körbástya rondella cannon dead ground óolasz újolasz 3D fortification bastion'],
+{% endcapture %}{% capture revised %} [1008,'Varak','bastions','Bástyatípusok','Types of bastions','bástya erődítés vár holttér ágyú mellvéd nyitott ágyúállás körbástya rondella cannon parapet dead ground óolasz újolasz 3D fortification bastion'],
+{% endcapture %}{% assign livepage = livepage | replace: original, revised %}
+{{ livepage }}
