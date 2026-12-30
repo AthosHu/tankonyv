@@ -1,0 +1,145 @@
+{% capture toc %}{% include_relative Tartalomtar_v42.html %}{% endcapture %}
+{% capture before %} v42{% endcapture %}{% capture after %} v44{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}>v42<{% endcapture %}{% capture after %}>v44<{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}</style></head>{% endcapture %}{% capture after %}.nets44 .lab37 .icon{display:block}
+.extra44{margin:18px 0 0;padding-top:14px;border-top:1px solid #d6bd8b}
+.extra44 h3{font-size:1em}
+.graph44>.icon:first-child{width:26px;height:26px;color:#245b4e}
+.graph44>span{min-width:0;overflow-wrap:anywhere}
+.graph44 strong{display:block}
+.graph44 small[lang]{font-style:italic}
+.rc-dark .graph44>.icon:first-child,.rc-dark .nets44 a{color:inherit}
+.rc-dark .nets44 a{background:transparent;border-color:currentColor}
+.rc-dark .nets44 a:hover,.rc-dark .nets44 a:focus-visible{text-decoration:underline}
+@media(max-width:620px){
+ .nets44{grid-template-columns:minmax(0,1fr)}
+ .book-option:has(.nets44),.titles:has(.nets44),.sublesson:has(.nets44)>div{min-width:0}
+ .graph44>.icon:first-child{width:21px;height:21px}
+}
+.rc-large #content .graph44 strong{font-size:calc(19px * var(--reading-size))}
+.rc-large #content .graph44 small{font-size:calc(15px * var(--reading-size))}
+.rc-huge #content .graph44{grid-template-columns:minmax(0,1fr) auto}
+.rc-huge #content .graph44>.icon:first-child{display:none}
+</style></head>{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}<symbol id="grid"{% endcapture %}{% capture after %}<symbol id="network44" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M10.5 7.7l-4 7.6m7-7.6 4 7.6M8 18h8"/></symbol>
+<symbol id="narrative44" viewBox="0 0 24 24"><path d="M4 3v18M1.5 18.5 4 21l2.5-2.5M11 3v3l5 6v9M21 3v3l-5 6m-2.5 6.5 2.5 2.5 2.5-2.5"/></symbol>
+<symbol id="grid"{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}const labs37=[{% endcapture %}{% capture after %}// Each chart gets a permanent two-digit hash, independent of the order of lessons.
+const networkKey44='kapcsolati-halok';
+const networks44=[
+{"id":1,"grade":5,"by":["Petőfi Sándor","Sándor Petőfi"],"title":["János vitéz","John the Valiant"],"keywords":"Kukorica Jancsi Jancsi Iluska Iluska mostohája Iluska’s stepmother A gazda The farmer A francia király The French king A királylány The princess A török basa The Turkish pasha A basa fia The pasha’s son Az óriáskirály The giant king Az óriások The giants A huszárok The hussars Kukorica Jancsi"},
+{"id":2,"grade":5,"by":["Molnár Ferenc","Ferenc Molnár"],"title":["A Pál utcai fiúk","The Paul Street Boys"],"keywords":"Nemecsek Ernő Ernő Nemecsek Boka János János Boka Geréb Dezső Dezső Geréb Csónakos Áts Feri Feri Áts A Pásztorok The Pásztor brothers Janó Geréb apja Geréb’s father A gittegylet The Putty Club Kolnay Barabás Rácz tanár úr Mr Rácz Nemecsekné Mrs Nemecsek The Boys of Paul Street"},
+{"id":3,"grade":6,"by":["Arany János","János Arany"],"title":["Toldi","Toldi"],"keywords":"Toldi Miklós Miklós Toldi Toldi György György Toldi Toldiné Mrs Toldi Bence Lajos király King Louis Laczfi Endre Endre Laczfi György vitéze György’s soldier Az özvegy The widow Az özvegy fiai The widow’s sons A cseh bajnok The Bohemian champion"},
+{"id":4,"grade":11,"by":["Arany János","János Arany"],"title":["Toldi estéje","Toldi’s Evening"],"keywords":"Toldi Miklós Miklós Toldi Bence Lajos király King Louis Pósafalvi János János Pósafalvi Az olasz bajnok The Italian champion Gyulafi Lóránt Lóránt Gyulafi Gyulafi Bertalan Bertalan Gyulafi Kende Rózsa Rózsa Kende Kende Pál Pál Kende Az apródok The pages Allaghi Simon Simon Allaghi"},
+{"id":5,"grade":6,"by":["Gárdonyi Géza","Géza Gárdonyi"],"title":["Egri csillagok","Eclipse of the Crescent Moon"],"keywords":"Bornemissza Gergely Gergely Bornemissza Cecey Éva Éva Cecey Jancsi Jumurdzsák Gábor pap Father Gábor Török Bálint Bálint Török Szulejmán Suleiman Dobó István István Dobó Mekcsey István István Mekcsey Hegedüs hadnagy Lieutenant Hegedüs A török anya The Turkish mother Szelim Selim Cecey Péter Péter Cecey Sárközi"},
+{"id":6,"grade":9,"by":["Görög mítoszok","Greek myths"],"title":["A trójai mondakör","The Trojan cycle"],"keywords":"Párisz Paris Helené Helen Menelaosz Menelaus Agamemnón Agamemnon Héra Hera Pallasz Athéné Athena Aphrodité Aphrodite Erisz Eris Priamosz Priam Hektór Hector Akhilleusz Achilles Odüsszeusz Odysseus A faló Wooden horse Kasszandra Cassandra Trójai mondakör Trója trójai háború Trojan War"},
+{"id":7,"grade":9,"by":["Homérosz","Homer"],"title":["Iliász","Iliad"],"keywords":"Akhilleusz Achilles Agamemnón Agamemnon Briszéisz Briseis Khrüszéisz Chryseis Khrüszész Chryses Apollón Apollo Thetisz Thetis Zeusz Zeus Patroklosz Patroclus Hektór Hector Andromakhé Andromache Asztüanax Astyanax Priamosz Priam Héphaisztosz Hephaestus Homéroszi eposzok Akhilleusz"},
+{"id":8,"grade":9,"by":["Homérosz","Homer"],"title":["Odüsszeia","Odyssey"],"keywords":"Odüsszeusz Odysseus Pénelopé Penelope Télemakhosz Telemachus Pallasz Athéné Athena Eumaiosz Eumaeus Eurükleia Eurycleia Antinoosz Antinous Polüphémosz Polyphemus Poszeidón Poseidon Kirké Circe Kalüpszó Calypso Nauszikaá Nausicaa Alkinoosz Alcinous Menelaosz Menelaus Homéroszi eposzok Odysseus"},
+{"id":9,"grade":9,"by":["Homérosz","Homer"],"title":["Iliász és Odüsszeia","Iliad and Odyssey"],"keywords":"Homéroszi eposzok összehasonlítás összevetés lineáris Y alakú visszatekintés időrend cselekményszerkezet narrative structure plot chronology flashback comparison"},
+{"id":10,"grade":9,"by":["Görög mítoszok","Greek myths"],"title":["A thébai mondakör","The Theban cycle"],"keywords":"Laiosz Laius Iokaszté Jocasta Oidipusz Oedipus Kreón Creon Antigoné Antigone Iszméné Ismene Eteoklész Eteocles Polüneikész Polynices Haimón Haemon A Szphinx The Sphinx Teiresziasz Tiresias Polübosz Polybus Thébai mondakör Théba Oidipusz"},
+{"id":11,"grade":9,"by":["Szophoklész","Sophocles"],"title":["Antigoné","Antigone"],"keywords":"Antigoné Antigone Kreón Creon Iszméné Ismene Polüneikész Polynices Eteoklész Eteocles Haimón Haemon Eurüdiké Eurydice Teiresziasz Tiresias Az őr The guard A kar Chorus A hírnök Messenger"},
+{"id":12,"grade":9,"by":["Giovanni Boccaccio","Giovanni Boccaccio"],"title":["Dekameron · A kerettörténet","The Decameron · The frame story"],"keywords":"Pampinea Filoména Filomena Neifile Filostrato Fiammetta Elissa Dioneo Lauretta Emilia Pamfilo Melkizedek Melchizedek Federigo keret első nap"},
+{"id":13,"grade":9,"by":["Giovanni Boccaccio","Giovanni Boccaccio"],"title":["Dekameron · Melkizedek és a három gyűrű","The Decameron · Melchizedek and the three rings"],"keywords":"Filoména Filomena Neifile Szaladin Saladin Melkizedek Melchizedek Az apa The father A mester The craftsman Az első fiú The first son A második fiú The second son A harmadik fiú The third son I. 3. Első nap Szaladin Saladin Melkizedek Melkisédek"},
+{"id":14,"grade":9,"by":["Giovanni Boccaccio","Giovanni Boccaccio"],"title":["Dekameron · A sólyom feláldozása","The Decameron · The sacrifice of the falcon"],"keywords":"Fiammetta Coppo Domenichi Federigo degli Alberighi Monna Giovanna A fiú The boy A sólyom The falcon Giovanna első férje Giovanna’s first husband Giovanna fivérei Giovanna’s brothers Giovanna kísérője Giovanna’s companion V. 9. Ötödik nap sólyom feláldozása Federigo"},
+{"id":15,"grade":10,"by":["William Shakespeare","William Shakespeare"],"title":["Romeo és Júlia","Romeo and Juliet"],"keywords":"Romeo Júlia Juliet Montague Capulet Capuletné Lady Capulet Benvolio Mercutio Tybalt Paris A dajka The Nurse Lőrinc barát Friar Lawrence János barát Friar John Boldizsár Balthasar Escalus Montague-né Lady Montague Rómeó"},
+{"id":16,"grade":10,"by":["William Shakespeare","William Shakespeare"],"title":["Hamlet, dán királyfi","Hamlet, Prince of Denmark"],"keywords":"Hamlet Az apa szelleme The Ghost Claudius Gertrud Gertrude Horatio Polonius Ophelia Laertes Rosencrantz és Guildenstern Rosencrantz and Guildenstern A színészek The players Fortinbras Hamlet dán királyfi"},
+{"id":17,"grade":10,"by":["Zrínyi Miklós","Miklós Zrínyi"],"title":["Szigeti veszedelem","The Siege of Sziget"],"keywords":"Zrínyi Miklós Miklós Zrínyi Szulimán Suleiman Isten God Mihály Michael Alecto Gábriel Gabriel Zrínyi György György Zrínyi Deli Vid Barbála Barbara Demirhám Radivoj Juranics Lőrinc Lőrinc Juranics Delimán Cumilla Rustán"},
+{"id":18,"grade":10,"by":["Molière","Molière"],"title":["Tartuffe","Tartuffe"],"keywords":"Orgon Tartuffe Elmira Elmire Damis Mariane Valér Valère Dorine Cléante Pernelle asszony Madame Pernelle Lojális úr Monsieur Loyal Rendőrhadnagy Officer A király The king"},
+{"id":19,"grade":10,"by":["Katona József","József Katona"],"title":["Bánk bán","Bánk the Viceroy"],"keywords":"Bánk bán Bánk Melinda Soma II. Endre Andrew II Gertrudis Ottó Biberach Izidóra Petur bán Petur Tiborc Mikhál bán Mikhál Simon bán Simon Myska bán Myska Solom mester Solom The Viceroy Bánk"},
+{"id":20,"grade":10,"by":["Vörösmarty Mihály","Mihály Vörösmarty"],"title":["Csongor és Tünde","Csongor and Tünde"],"keywords":"Csongor Tünde Balga Ilma (Böske) Mirígy Ledér Kurrah Berreh Duzzog Az Éj Night A Kalmár The Merchant A Fejedelem The Prince A Tudós The Scholar"},
+{"id":21,"grade":10,"by":["Petőfi Sándor","Sándor Petőfi"],"title":["A helység kalapácsa","The Hammer of the Village"],"keywords":"Fejenagy Erzsók A kántor The cantor Harangláb Márta Csepü Palkó Palkó Csepü Bagarja A bíró The magistrate A kisbíró The village beadle"},
+{"id":22,"grade":10,"by":["Jókai Mór","Mór Jókai"],"title":["Az arany ember","The Man with the Golden Touch"],"keywords":"Timár Mihály Mihály Timár Timéa Noémi Ali Csorbadzsi Brazovics Athanáz Athanáz Brazovics Zófia asszony Mrs Zófia Brazovics Athalie Kacsuka Imre Imre Kacsuka Teréza mama Mother Teréza Krisztyán Tódor Tódor Krisztyán Dódi (a kisebbik) Dódi (the younger) Fabula János János Fabula"},
+{"id":23,"grade":11,"by":["Honoré de Balzac","Honoré de Balzac"],"title":["Goriot apó","Father Goriot"],"keywords":"Goriot apó Father Goriot Anastasie de Restaud Delphine de Nucingen Restaud gróf Count de Restaud Nucingen báró Baron de Nucingen Maxime de Trailles Eugène de Rastignac Beauséant vikomtné Vicomtesse de Beauséant Vautrin Victorine Taillefer Victorine fivére Victorine’s brother Vauquer-né Madame Vauquer Bianchon Christophe Michonneau kisasszony Mlle Michonneau"},
+{"id":24,"grade":11,"by":["Stendhal","Stendhal"],"title":["Vörös és fekete","The Red and the Black"],"keywords":"Julien Sorel Az öreg Sorel Old Sorel Fouqué Chélan abbé Abbé Chélan Rênal úr Monsieur de Rênal Rênalné Madame de Rênal Élisa Valenod Pirard abbé Abbé Pirard La Mole márki Marquis de La Mole Mathilde de La Mole Norbert de La Mole Fervaques-né Madame de Fervaques"},
+{"id":25,"grade":11,"by":["Lev Nyikolajevics Tolsztoj","Leo Tolstoy"],"title":["Ivan Iljics halála","The Death of Ivan Ilyich"],"keywords":"Ivan Iljics Golovin Ivan Ilyich Golovin Praszkovja Fjodorovna Praskovya Fyodorovna Liza Vaszja Vasya Fjodor Petrovics Petriscsev Fyodor Petrovich Petrishchev Geraszim Gerasim Pjotr Ivanovics Pyotr Ivanovich Schwarz Schwartz Fjodor Vasziljevics Fyodor Vasilyevich Az orvos The doctor"},
+{"id":26,"grade":11,"by":["Fjodor Mihajlovics Dosztojevszkij","Fyodor Dostoevsky"],"title":["Bűn és bűnhődés","Crime and Punishment"],"keywords":"Rogyion Raszkolnyikov Rodion Raskolnikov Szonya Marmeladova Sonya Marmeladova Aljona Ivanovna Alyona Ivanovna Lizaveta Ivanovna Porfirij Petrovics Porfiry Petrovich Razumihin Razumikhin Dunya Pulherija Alekszandrovna Pulcheria Alexandrovna Luzsin Luzhin Szvidrigajlov Svidrigailov Marmeladov Katyerina Ivanovna Katerina Ivanovna Lebezjatnyikov Lebezyatnikov"},
+{"id":27,"grade":11,"by":["Lev Tolsztoj","Leo Tolstoy"],"title":["Anna Karenina","Anna Karenina"],"keywords":"Anna Karenina Alekszej Karenin Alexei Karenin Alekszej Vronszkij Alexei Vronsky Szerjozsa Seryozha Anni Annie Sztyiva Oblonszkij Stiva Oblonsky Dolly Kitty Konsztantyin Levin Konstantin Levin Nyikolaj Levin Nikolai Levin Lidija Ivanovna Lydia Ivanovna Vronszkaja grófnő Countess Vronskaya Lev Nyikolajevics Tolsztoj"},
+{"id":28,"grade":11,"by":["Anton Pavlovics Csehov","Anton Chekhov"],"title":["Sirály","The Seagull"],"keywords":"Trepljov Treplev Nyina Nina Arkagyina Arkadina Trigorin Szorin Sorin Mása Masha Medvegyenko Medvedenko Polina Andrejevna Polina Andreyevna Samrajev Shamrayev Dorn"},
+{"id":29,"grade":11,"by":["Herczeg Ferenc","Ferenc Herczeg"],"title":["Az élet kapuja","The Gate of Life"],"keywords":"Bakócz Tamás Tamás Bakócz Vértesi Tamás Tamás Vértesi Fiametta Agostino Chigi Vico Hannibal Hannibal Vico Giovanni de’ Medici II. Gyula Julius II Petruzzi Cardulo Rocco"},
+{"id":30,"grade":11,"by":["Kosztolányi Dezső","Dezső Kosztolányi"],"title":["Édes Anna","Anna Édes"],"keywords":"Édes Anna Anna Édes Vizyné Mrs Vizy Vizy Kornél Kornél Vizy Patikárius Jancsi Jancsi Patikárius Ficsor Ficsorné Mrs Ficsor Báthory Árpád Árpád Báthory Moviszter Miklós Miklós Moviszter Druma Szilárd Szilárd Druma Etel Stefi Piroska Katica"},
+{"id":31,"grade":12,"by":["Friedrich Dürrenmatt","Friedrich Dürrenmatt"],"title":["A fizikusok","The Physicists"],"keywords":"Möbius Newton Einstein Mathilde von Zahnd Monika Stettler Dorothea Moser Irene Straub Richard Voss Lina Rose Oscar Rose A három fiú The three boys Salamon király King Solomon Marta Boll"},
+{"id":32,"grade":12,"by":["Samuel Beckett","Samuel Beckett"],"title":["Godot-ra várva","Waiting for Godot"],"keywords":"Vladimir Estragon Pozzo Lucky A fiú The boy Godot A fiú testvére The boy’s brother"},
+{"id":33,"grade":12,"by":["Örkény István","István Örkény"],"title":["Tóték","The Toth Family"],"keywords":"Tót Lajos Lajos Tót Mariska Ágika Tót Gyula Gyula Tót Az őrnagy The Major A postás The postman Tomaji Father Tomaji Cipriani Professor Cipriani Gizi Gézáné Mrs Gizi A lajt tulajdonosa The cesspit cleaner Az elegáns őrnagy The elegant major The Tót Family"},
+{"id":34,"grade":12,"by":["Szabó Magda","Magda Szabó"],"title":["Az ajtó","The Door"],"keywords":"Szeredás Emerenc Emerence Szeredás Az írónő The writer Az írónő férje The writer’s husband Viola Sutu Adélka Polett Az alezredes The lieutenant colonel Brodarics úr Mr Brodarics Grossmann Évike Évike Grossmann Grossmannék The Grossmanns Az orvos The doctor Az ismeretlen The stranger"}
+];
+const grades44=[...new Set(networks44.map(d=>d.grade))].sort((a,b)=>a-b);
+const chart44=id=>networks44[id-1];
+function networkUrl44(id){
+ return './Irodalmi_kapcsolati_halok'+(location.protocol==='file:'?'_v1':'')+'.html?lang='+lang+'#'+String(id).padStart(2,'0');
+}
+function chartType44(id){
+ return id===9?tr('Cselekményszerkezet','Narrative structure'):tr('Kapcsolati háló','Relationship map');
+}
+function networkButtons44(ids,mode='short'){
+ if(!ids?.length)return '';
+ return '<div class="links37 nets44">'+ids.map(id=>{
+  const d=chart44(id),name=tx(d.title),type=chartType44(id);
+  const caption=id===9?tr('Iliász és Odüsszeia · Összehasonlítás','Iliad and Odyssey · Comparison'):
+    mode==='full'?name:mode==='stories'?name.split(' · ').pop():type;
+  const desc=name+' · '+type;
+  return '<a class="lab37" target="_blank" rel="noopener" href="'+esc(networkUrl44(id))+'" aria-label="'+esc(caption===type?type+' · '+name:caption+' · '+type)+'" title="'+esc(desc)+'">'+icon(id===9?'narrative44':'network44')+'<span>'+esc(caption)+'</span>'+icon('external')+'</a>';
+ }).join('')+'</div>';
+}
+const byTitle44=new Map(networks44.filter(d=>d.id!==9).map(d=>[d.title[0],[d.id]]));
+byTitle44.set('Dekameron',[12,13,14]);
+byTitle44.set('Odüsszeia',[8,9]);
+function bookNetworks44(title){
+ return networkButtons44(byTitle44.get(title),title==='Dekameron'?'stories':'short');
+}
+function lessonNetworks44(t,hu){
+ if(t.subject!=='irodalom')return '';
+ if(hu==='Boccaccio')return networkButtons44([12,13,14],'full');
+ const lessons={
+  'Trójai mondakör':6,'Homéroszi eposzok':9,'Thébai mondakör':10,'Szophoklész: Antigoné':11,
+  'Zrínyi Miklós: Szigeti veszedelem':17,'Molière: Tartuffe':18,
+  'Egy párizsi panzió lakói – a Goriot apó világa':23,'Mikor élt igazán Ivan Iljics?':25,
+  'Van még helye a régi hősnek? Toldi estéje':4,'Ki beszél Édes Anna helyett? Kosztolányi regénye':30
+ };
+ if(hu==='Odüsszeia')return networkButtons44([8]);
+ return lessons[hu]?networkButtons44([lessons[hu]]):networkButtons44(byTitle44.get(hu));
+}
+function networkExtras44(t){
+ if(t.id!=='realizmus')return '';
+ return '<div class="extra44"><h3>'+tr('További művek · Kapcsolati hálók','More works · Relationship maps')+'</h3>'+networkButtons44([24,26,27,28],'full')+'</div>';
+}
+function networkRows44(list){
+ return '<div class="records">'+list.map(d=>{
+  const title=tx(d.title);
+  const orig=lang==='en'&&title!==d.title[0]?'<small lang="hu">'+esc(d.title[0])+'</small>':'';
+  return '<a class="result graph44" href="'+esc(networkUrl44(d.id))+'" target="_blank" rel="noopener">'+icon(d.id===9?'narrative44':'network44')+'<span><small>'+esc(tx(d.by))+(d.id===9?' · '+chartType44(d.id):'')+'</small><strong>'+esc(title)+'</strong>'+orig+'</span>'+icon('external')+'</a>';
+ }).join('')+'</div>';
+}
+function networkShelf44(tool,grade){
+ let out=head(tx(tool[2])+(grade?' · '+gradeName(grade):''));
+ out+='<p class="note">'+tr('Válassz művet, majd kattints egy szereplőre a kapcsolatai kiemeléséhez. Az Iliász és az Odüsszeia cselekményét külön ábrán is összevetheted.','Choose a work, then select a character to highlight their relationships. A separate chart compares the plots of the Iliad and the Odyssey.')+'</p>';
+ for(const y of grades44){
+  if(grade&&grade!==y)continue;
+  const entries=networks44.filter(d=>d.grade===y);
+  if(!grade)out+=groupHeading(gradeName(y),networkKey44+'-'+y);
+  out+=networkRows44(entries);
+ }
+ return out;
+}
+
+const labs37=[
+[1012,"Vilagkepek","","Geocentrikus és heliocentrikus világkép · 2D","Geocentric and heliocentric models · 2D","két világkép világképek földközpontú napközpontú természettudományos előzmények csillagászat Ptolemaiosz Kopernikusz Kepler Galilei Mars bolygók retrográd mozgás epiciklus astronomy Ptolemy Copernicus Galileo Earth Sun retrograde motion planetary models","tortenelem"],{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}const badge37=(a)=>'<svg{% endcapture %}{% capture after %}const badge37=(a)=>a[1]==='Vilagkepek'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><circle cx="19" cy="6.3" r="2.5" fill="currentColor"/></svg>':'<svg{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}  ['kotelezo-olvasmanyok','irodalom',['Kötelező olvasmányok','Required reading'],'bookmark'],{% endcapture %}{% capture after %}  ['kotelezo-olvasmanyok','irodalom',['Kötelező olvasmányok','Required reading'],'bookmark'],
+  ['kapcsolati-halok','irodalom',['Kapcsolati hálók','Relationship maps'],'network44'],{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}(tool[0]==='kotelezo-olvasmanyok'?allGrades:core).includes(year){% endcapture %}{% capture after %}(tool[0]===networkKey44?grades44:tool[0]==='kotelezo-olvasmanyok'?allGrades:core).includes(year){% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}const years=tool&&tool[0]==='kotelezo-olvasmanyok'?allGrades:core;{% endcapture %}{% capture after %}const years=tool?.[0]===networkKey44?grades44:tool&&tool[0]==='kotelezo-olvasmanyok'?allGrades:core;{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}function showResource(tool,grade,unit){{% endcapture %}{% capture after %}function showResource(tool,grade,unit){
+  if(tool[0]===networkKey44)return networkShelf44(tool,grade);{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}esc(tx(o.note))+'</span>':'')+'</div>'{% endcapture %}{% capture after %}esc(tx(o.note))+'</span>':'')+bookNetworks44(o.title[0])+'</div>'{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}esc(tx(c.title))+'</div></li>'{% endcapture %}{% capture after %}esc(tx(c.title))+lessonNetworks44(t,c.title[0])+'</div></li>'{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}+sub+placedLabs37(t,num){% endcapture %}{% capture after %}+sub+lessonNetworks44(t,title[0])+placedLabs37(t,num){% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}+'</div>'+termLink(t);{% endcapture %}{% capture after %}+'</div>'+networkExtras44(t)+termLink(t);{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}  for(const owner of Object.keys(subjects)){{% endcapture %}{% capture after %}  const mapHits44=networks44.filter(d=>hits(subjectText('irodalom'),d.grade+'. évfolyam grade '+d.grade,d.title,d.by,d.keywords,'kapcsolati háló hálók ábra relationship maps',d.id===9?'összehasonlító ábra diagram':'szereplők szereplőháló network characters'));
+  if(mapHits44.length){
+    content+=groupHeading(tr('Irodalom · Kapcsolati hálók','Literature · Relationship maps'),networkKey44)+networkRows44(mapHits44);
+    n+=mapHits44.length;
+  }
+  for(const owner of Object.keys(subjects)){{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}Az olvasmányokat és a memoritereket az Irodalom segédletei között találod.{% endcapture %}{% capture after %}Az Irodalom segédletei között találod az olvasmányokat, a kapcsolati hálókat és a memoritereket.{% endcapture %}{% assign toc = toc | replace: before, after %}
+{% capture before %}For reading lists and recitations, see Resources under Literature.{% endcapture %}{% capture after %}For reading lists, relationship maps and recitations, see Resources under Literature.{% endcapture %}{% assign toc = toc | replace: before, after %}
+{{ toc }}
