@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Országgyűlési választás · v2</title>
+<style>
+:root{--ink:#153f35;--copy:#28463f;--muted:#526a63;--line:#dbd9ca;--green:#196650;--ochre:#966216;--pale:#eaf1ea;--paper:#fffdf7;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--copy);font:16px/1.48 'Segoe UI',system-ui,sans-serif;background:#f5f2e9;font-variant-numeric:tabular-nums}
+.wrap{width:min(1140px,93%);margin:auto}
+header{background:#123d34;color:#fffdf4;border-bottom:3px solid #c09b59}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{min-height:60px;font-size:.92rem}
+header a{color:inherit;text-decoration:none;font-weight:bold}
+header a:hover{text-decoration:underline}
+header span{color:#ebc987;margin-right:8px;font-size:.78rem}
+button,select{cursor:pointer;background:var(--paper);color:var(--ink);border:1px solid #b7c8bd;font:inherit;border-radius:8px;max-width:100%}
+button{min-height:41px;padding:8px 14px;font-size:.9rem;font-weight:650}
+button:hover{background:#e8f0e9;border-color:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+button.active,button.primary{color:white;background:var(--green);border-color:var(--green)}
+button.primary:hover{background:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c58624;outline-offset:3px}
+#language{display:flex;border:1px solid #8dac9d;border-radius:8px;padding:2px}
+#language button{padding:5px 10px;color:#fffbef;background:none;border:0;min-height:32px;font-size:.81rem;border-radius:5px}
+#language button.active{background:#fffaea;color:var(--ink)}
+#language button:hover:not(.active){background:#285b4c}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.13;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(2rem,4vw,3rem);margin:7px 0 10px;letter-spacing:-.03em}
+h2{font-size:clamp(1.62rem,2.6vw,2.15rem);margin:0 0 10px}
+h3{font-size:1.3rem;margin:20px 0 8px}
+p{margin:0 0 13px}p:last-child{margin-bottom:0}
+small,.small{font-size:.875rem;line-height:1.46;color:var(--muted)}
+.intro{padding:28px 0 18px}
+.kicker{text-transform:uppercase;letter-spacing:.13em;font-weight:750;color:var(--ochre);font-size:.76rem}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px;scroll-margin-top:15px}
+#steps button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 6px;font-size:.96rem}
+#steps b{display:inline-grid;place-items:center;min-width:25px;height:25px;border:1px solid #b4c7bb;border-radius:50%;font-size:.8rem}
+#steps .active b{background:#f9eed1;color:var(--ink);border-color:#f9eed1}
+.grid{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);align-items:start;gap:22px}
+article,aside{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #3d392409;padding:clamp(18px,2.2vw,28px);min-width:0}
+aside{position:sticky;top:15px;text-align:center;border-top:4px solid #c69b50;padding-top:20px}
+#seats{display:block;width:100%;max-width:430px;margin:12px auto 16px}
+#seats text{fill:var(--ink);text-anchor:middle}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.key div{background:#eaf3ed;color:var(--ink);padding:8px;border-radius:10px}
+.key div+div{background:#f8ecd5}
+.key b{display:block;font:600 1.8rem var(--serif);line-height:1.1}
+.key span{font-size:.85rem;font-weight:bold}
+aside p{margin:14px 0 0}
+#totals{margin-top:5px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+#pager{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:18px;margin-top:22px}
+#pager .primary{margin-left:auto}
+select{display:block;padding:10px 32px 10px 10px;width:100%;margin:5px 0 12px;font-size:.96rem;background:#fff}
+select,.strong,label[for]{font-weight:650}
+.note{padding:13px 15px;border-left:3px solid var(--green);background:var(--pale);border-radius:0 8px 8px 0;margin-top:14px;font-size:.95rem}
+.note.warm{background:#f9efd8;border-color:#bc8e3d}
+details{border-top:1px solid var(--line);margin-top:17px;padding-top:13px}
+summary{cursor:pointer;font-weight:650;color:var(--ink)}
+details[open] summary{margin-bottom:12px}
+input[type=range]{display:block;width:100%;cursor:pointer;accent-color:var(--green);height:30px;margin:6px 0}
+output{font-weight:700;color:var(--ink);white-space:nowrap;font-size:1.18rem;line-height:1.2}
+.group{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}
+.group button{font-size:.86rem;padding:6px 10px}
+.bar{margin:13px 0;background:#e6e9df;border-radius:10px;height:9px}
+.bar div{height:100%;border-radius:inherit}
+#bars{margin-top:15px}
+#bars .flex{gap:7px}
+#bars .bar{flex:1}
+.pill{display:inline-grid;place-items:center;height:26px;min-width:26px;color:white;font-size:.84rem;border-radius:6px;font-weight:bold}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.95rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 3px}
+th{font-size:.83rem;color:var(--muted);font-weight:600;line-height:1.2}
+td:first-child,th:first-child{text-align:left}
+tfoot td{font-weight:bold;border:0}
+#countyMap{display:block;width:100%;max-height:335px;margin:auto}
+#countyMap path{fill:#c4dfd0;stroke:#fffdf7;stroke-width:2;cursor:pointer;fill-rule:evenodd}
+#countyMap path:hover{fill:#f1ce89}
+#countyMap path.chosen{fill:#e2af50;stroke:#80510b;stroke-width:2.5}
+#countyMap text{font:bold 30px 'Segoe UI',sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#math,.calc{background:#f4f2e9;padding:12px;border-radius:9px;margin:12px 0}
+#math .flex{flex-wrap:wrap;gap:5px;margin-bottom:5px}#partial>div+div{margin-top:5px}
+#math .best{font-weight:bold;color:var(--green)}
+footer{padding:0 0 54px}
+footer a{color:var(--green)}
+footer p{margin:8px 0}
+#mark{position:fixed;bottom:2px;right:5px;pointer-events:none;color:#526058de;background:#fffdf7de;border-radius:5px;padding:2px 6px;text-align:right;font-size:clamp(8px,2.45vw,11px);max-width:97%}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:16px}.wrap{max-width:680px}aside{position:static}#steps button{font-size:.86rem;gap:6px}.intro{padding:22px 0 16px}article,aside{padding:19px}}
+@media(max-width:620px){#steps{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}#steps button{justify-content:flex-start;padding:8px;font-size:.85rem}#steps b{min-width:22px;height:22px}.intro p{font-size:.93rem}body{font-size:15px}article,aside{padding:15px}.ballots{gap:12px}.ballots fieldset{flex-basis:160px}header .wrap{min-height:53px}.wrap{width:94%}table{font-size:.84rem}th{font-size:.76rem}#additions{font-size:clamp(.65rem,3.3vw,.86rem)}#additions th{font-size:.72rem}#additions td,#additions th{padding:6px 1px}.note{font-size:.92rem}button{padding:8px 10px}#pager{gap:5px}#pager button{font-size:.82rem}select{font-size:1rem;padding-right:2px}.group button{font-size:.81rem}}
+/* A polling booth on the first step, a counting desk on subsequent steps. */
+[hidden],.noHints .teach{display:none!important}
+#tips{display:inline-flex;align-items:center;gap:8px;color:#fffcf6;min-height:36px;font-size:.84rem;background:transparent;border:0;padding:4px 6px}
+#tips i{width:32px;height:19px;border-radius:20px;background:#627b74;border:1px solid #e8eee8;position:relative}
+#tips i:after{content:'';position:absolute;left:2px;top:2px;height:13px;width:13px;background:#fff;border-radius:50%}
+#tips[aria-pressed=true] i{background:#e8c98c}
+#tips[aria-pressed=true] i:after{left:15px;background:#143a33}
+#tips span{margin:0;color:#ead19d;text-transform:uppercase;font-size:.68rem}
+#tips:hover{background:#295348}
+body.booth .wrap{width:min(1230px,94%)}
+.booth .grid{display:block}
+.booth .intro{padding:18px 0 15px}
+.booth h1{font-size:clamp(1.95rem,3.8vw,2.52rem);margin:3px 0 6px}
+.booth .intro p{font-size:.92rem;color:#42574f}
+.booth #steps{margin-bottom:13px}
+.booth #steps button{padding:8px 5px}
+.booth article{box-shadow:none;background:none;border:0;border-radius:0;padding:0}
+.booth #house{display:none}
+.boothTools,.modeSet,.situation,.underPaper,.ballotActions{display:flex;align-items:center;gap:10px}
+.boothTools,.underPaper{justify-content:space-between}
+.boothTools{padding:11px 15px;flex-wrap:wrap;background:#ebe6d7;border:1px solid #d5cfbf;border-radius:12px}
+.situation{flex:1}
+.situation label,.modeSet b{font-size:.9rem;font-weight:650;flex-shrink:0}
+.situation select{margin:0;max-width:380px;color:var(--ink);font-weight:550;padding:8px 10px;font-size:.9rem}
+.modeSet{gap:4px}
+.modeSet b{margin-right:5px}
+.modeSet button{padding:3px 13px;color:#183f85;min-width:42px;min-height:39px;font-size:22px;line-height:1}
+.modeSet button:last-child{font-size:15px}
+.modeSet button[aria-pressed=true]{background:#eaf1ff;box-shadow:inset 0 0 0 1px #214a85;border-color:#214a85}
+.boothHelp{font-size:14px;line-height:1.55;padding:9px 3px 0;color:#284f44}
+.sheets{display:grid;grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);gap:clamp(14px,2.2vw,32px);margin:15px 0}
+.sheets.onlyList{grid-template-columns:minmax(0,750px);justify-content:center}
+.sheetGroup{min-width:0;display:flex;flex-direction:column;container-type:inline-size}
+.paper{position:relative;display:flex;flex:1;flex-direction:column;color:#191918;line-height:1.2;font-family:Arial,'Liberation Sans',sans-serif;font-size:clamp(12px,2.45cqw,16px);background:#fff;box-shadow:0 6px 12px #3527080d,0 1px 3px #35270824;border:1px solid #d2cfc5;padding:3.3cqw 3.8cqw;min-height:clamp(398px,78cqw,530px)}
+.sheetHead{display:grid;grid-template-columns:17% 66% 17%;place-items:center;align-items:center;text-align:center;padding:0 0 5px}
+.headingPaper{display:grid;text-align:center;gap:2px}
+.headingPaper strong{text-transform:uppercase;font-weight:900;letter-spacing:.045em;font-size:1.23em}
+.headingPaper b{font-size:1.05em;letter-spacing:.04em}
+.listPaper .headingPaper b{text-transform:uppercase;letter-spacing:.065em;margin-top:3px}
+.sample{writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;justify-self:end;text-transform:uppercase;letter-spacing:.09em;font-size:clamp(15px,3.45cqw,25px);font-weight:900;-webkit-text-stroke:.75px #696969;color:white}
+.stampSpot{position:relative;width:100%;aspect-ratio:1;border:1px solid #393738;border-radius:50%;display:grid;place-items:center}
+.ph{font-size:.71em}
+.stamp{position:absolute;width:96%;height:96%;border:3px double #28529eab;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;transform:rotate(-14deg) translate(4%,2%);font:700 clamp(6px,1.3cqw,9.5px)/1 Arial,sans-serif;letter-spacing:.1em;color:#284f99bd;text-transform:uppercase}
+.stamp b{font-size:1.36em;border-block:1px solid currentColor;padding:2px 0;background:#ffffffec;letter-spacing:.07em}
+.mail{font-size:clamp(6px,1.6cqw,11px);text-transform:uppercase;font-weight:bold}
+.paperRule{text-align:center;font-weight:750;margin:4px 0 9px;font-size:1.02em}
+.candidateRows{display:grid;grid-template-rows:repeat(4,1fr);flex:1;border-bottom:1px solid #333}
+.paperRow{border-top:1px solid #333;display:grid;grid-template-columns:4fr 26fr 13fr 18fr 8fr 27fr;align-items:center;gap:1%;font-size:clamp(10px,2.15cqw,14px);padding:3px 0;text-transform:uppercase}
+.paperRow strong,.affil,.leaders span,.partyCol strong{overflow-wrap:anywhere}
+.paperRow .code{text-align:center}
+.affil{font-size:.97em;font-weight:700}
+.alignedLogo{display:grid;place-items:center}
+.symbol{width:min(12cqw,70px);height:min(9cqw,54px);max-width:100%;color:#333;display:block}
+.voteCircle{background:transparent!important;padding:4px;border:none!important;display:grid;place-items:center;border-radius:50%;min-height:40px;width:100%;max-width:60px;aspect-ratio:1;justify-self:center;cursor:crosshair;color:#191919}
+.voteCircle svg{display:block;width:clamp(28px,6.6cqw,43px);height:auto;max-width:100%;overflow:visible}
+.voteCircle:disabled{opacity:1;cursor:default}
+.voteCircle:not(:disabled):hover,.voteCircle:focus-visible{background:#ebf2ff!important;outline:1.5px solid #5785c2;outline-offset:0}
+.partyCols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;border-left:1px solid #444;margin-top:3px}
+.partyCols.minority{grid-template-columns:1fr;width:68%;margin-inline:auto}
+.partyCol{min-width:0;border-right:1px solid #444;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;text-transform:uppercase;padding:2px 6px;gap:5px}
+.partyCol .symbol{width:min(15cqw,78px);height:min(9cqw,56px)}
+.partyCol .voteCircle{color:#56adca}
+.partyCol .code{font-weight:bold;font-size:.95em}
+.partyCol strong{font-size:.86em;min-height:2.4em;display:grid;align-content:center}
+.leaders{font-size:clamp(10px,1.9cqw,13px);line-height:1.32}
+.leaders span{display:block}
+.paperFoot{text-align:center;margin:14px 0 0;font-size:clamp(11px,2.05cqw,13px);line-height:1.48}
+.samples{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.samples i{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:1em;height:1em;font-size:1.25em;line-height:1;font-family:Arial;border:1px solid;font-weight:600;font-style:normal}
+.minorLang{display:block;font-size:.88em;margin:4px 0}
+.underPaper{font-size:.83rem;color:#48574e;min-height:38px;margin-top:6px;flex-wrap:wrap}
+.underPaper span{font-weight:640}
+.replace{min-height:34px;padding:4px 9px;font-size:.8rem;background:transparent}
+.ballotActions{padding:13px 0 8px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid #d3cbba}
+#restartPaper{margin-right:auto;background:none;border-color:transparent}
+#restartPaper:hover{text-decoration:underline}
+.resultSheet{padding:17px;border-radius:10px;background:var(--paper);border:1px solid var(--line);margin:9px 0 15px;scroll-margin-block:14px}
+.resultSheet h2{font-size:1.5rem}
+.resultCols{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px}
+.paperResult{flex:1 1 270px;display:grid;gap:2px;border-left:3px solid currentColor;padding:3px 12px}
+.pass{color:#175541}
+.fail{color:#903525}
+.hints{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:19px 0 7px;font-size:.94rem;line-height:1.52}
+.hints div{border-top:2px solid #c59c5e;padding-top:12px}
+.hints b{display:block;font:650 1.24rem/1.26 var(--serif);color:var(--ink);margin-bottom:6px}
+#panel>details{margin-top:13px}
+.partyKey{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;margin:6px 0 14px;font-weight:650}
+.partyKey span{display:inline-flex;gap:6px;align-items:center}
+.noHints #panel>p,.noHints #panel>details:not(#minorityBox),.noHints #minorityBox>p,.noHints #panel>h3+.teach,.noHints #totals>p.note{display:none}
+@media(max-width:900px){
+ .booth .grid{grid-template-columns:1fr}.boothTools{gap:9px 18px}.situation{min-width:270px}.situation label{display:none}
+ .sheets{grid-template-columns:minmax(0,1fr);max-width:670px;margin-inline:auto;gap:20px}
+ .hints{grid-template-columns:1fr;gap:14px}
+}
+@media(max-width:600px){
+ header .wrap{gap:5px;flex-wrap:wrap;padding:7px 0}
+ header .wrap>.flex{gap:6px}
+ #tips{font-size:.8rem;gap:5px}
+ #tips span{display:none}
+ #back{font-size:.82rem}
+ #language button{padding:5px 8px}
+ .situation select{max-width:none;font-size:.87rem}
+ .situation{min-width:0;flex:1 1 100%}
+ .modeSet{width:100%;justify-content:flex-end}.modeSet b{margin-right:auto}
+ .boothTools{padding:8px 11px}
+ .boothHelp{font-size:.84rem}
+ .ballotActions{display:grid;grid-template-columns:1fr 1fr}
+ #restartPaper{margin:0}
+ #castPaper{grid-column:span 2}
+ .underPaper{font-size:.78rem}
+ .resultSheet{font-size:.91rem;padding:13px}
+ .partyKey{font-size:.79rem;gap:6px 10px}
+}
+@media(max-width:410px){
+ header .wrap{position:relative;display:grid;grid-template-columns:1fr auto;padding-bottom:5px}
+ #tips{grid-area:2/1/2/3;justify-self:end;padding:0;min-height:24px}
+ #tips span{display:inline}
+}
+@container(max-width:440px){
+ .paper{padding:12px 9px}
+ .paperRow{grid-template-columns:5% 29% 15% 13% 5% 28%;font-size:10px}
+ .partyCol{padding:3px}
+ .partyCol strong{font-size:10px;line-height:1.3}
+ .leaders span{margin:4px 0;display:flex;flex-direction:column;justify-content:center;min-height:2.5em}
+ .stamp{gap:1px;font-size:5px}
+ .sheetHead{grid-template-columns:18% 68% 14%}
+ .stampSpot{aspect-ratio:1}
+ .mail{font-size:5.7px}
+}
+@media print{
+ .booth header,.booth #steps,.booth .intro,.booth #mark,.boothTools,.boothHelp,.underPaper,.ballotActions,.hints,.booth #feedback,.booth details,.booth #pager,.booth footer{display:none}
+ body.booth{background:white}
+ .booth .sheets{display:block;max-width:100%}
+ .sheetGroup{break-after:page;break-inside:avoid}
+ .sheetGroup:last-child{break-after:auto}
+ .paper{box-shadow:none;min-height:225mm;color:#000;width:100%}
+}
+@media screen and (min-height:570px){
+ header{position:sticky;top:0;z-index:8}
+ html{scroll-padding-top:95px}
+ aside{top:82px}
+}
+@media screen and (max-width:900px){
+ .situation label{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media screen and (max-width:410px){
+ #tips{min-height:31px}
+}
+@media print{
+ .booth .grid,.booth .sheetGroup{display:block}
+ .booth article,body.booth .wrap{width:100%;margin:0;padding:0}
+ .booth .sheetGroup{break-after:auto}
+ .booth .sheetGroup+.sheetGroup{break-before:page}
+ .booth .sheets{margin:0}
+}
+body:has(#practicePen[open]){overflow:hidden}
+#practicePen{box-sizing:border-box;width:min(450px,calc(100vw - 20px));max-width:none;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:clamp(14px,3vw,23px);border:1px solid #d5dacd;border-radius:16px;background:#fffdf6;color:#123d34;box-shadow:0 12px 64px #082a2459;font:400 16px/1.35 'Segoe UI',system-ui,sans-serif}
+#practicePen::backdrop{background:#0b241fc2}
+#practicePen[open]{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+#practicePen h2{color:#123d34;font:600 clamp(21px,5vw,27px)/1.14 Georgia,serif;overflow-wrap:anywhere;margin:4px 0 7px}
+#practicePen p{font-size:.92em;line-height:1.4;margin:0;color:#324e43}
+#practicePen .penTag{font-size:12px;letter-spacing:.13em;font-weight:700;color:#866127;text-transform:uppercase}
+#practicePen .penPage{background:white;border:1px solid #d6d5ca;border-radius:8px;display:grid;place-items:center;padding:8px}
+#practicePen #penPaper{display:block;width:min(100%,290px,max(165px,calc(100dvh - 375px)));height:auto;aspect-ratio:1/1;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#practicePen #penPaper *{pointer-events:none}
+#practicePen .penInfo,#practicePen .penKeys,#practicePen .penActions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#practicePen .penInfo{justify-content:space-between;font-size:14px;min-height:40px}
+#practicePen #penStatus{flex:1 0 115px;font-weight:600;line-height:1.25}
+#practicePen .penKeys{font-size:13px;gap:5px}
+#practicePen .penNote{font-size:13px;color:#516356}
+#practicePen .penOk{color:#125f42}
+#practicePen .penBad{color:#8f3920}
+#practicePen button{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 13px;border:1px solid #b1c3ba;background:#fffdf6;border-radius:8px;color:#123d34;font:650 15px/1.2 'Segoe UI',system-ui,sans-serif;cursor:pointer}
+#practicePen button:focus-visible{outline:3px solid #c78616;outline-offset:2px}
+#practicePen .penKeys button{padding:0;width:38px;min-height:38px;background:white;color:#1742a8;font-size:19px}
+#practicePen button:enabled:hover{background:#e8f0ea}
+#practicePen button:disabled{opacity:.5;cursor:default}
+#practicePen .penActions{border-top:1px solid #dfdbce;padding-top:12px}
+#practicePen #penApply{background:#196650;color:white;border-color:#196650;margin-left:auto}
+#practicePen #penApply:enabled:hover{background:#123d34}
+@media(max-width:420px),(max-height:630px){
+ #practicePen{font-size:15px;padding:13px}
+ #practicePen[open]{gap:9px}
+ #practicePen .penActions{gap:5px;padding-top:9px}
+ #practicePen button{font-size:14px;padding:7px}
+ #practicePen .penKeys span{display:none}
+}
+@media(min-width:540px) and (max-height:580px){
+ #practicePen{width:min(720px,calc(100vw - 20px));padding:12px}
+ #practicePen[open]{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;row-gap:7px;align-items:center}
+ #practicePen .penPage{grid-column:1;grid-row:1/5;align-self:stretch}
+ #practicePen #penPaper{width:min(100%,calc(100dvh - 70px))}
+ #practicePen .penInfo,#practicePen .penIntro,#practicePen .penNote,#practicePen .penActions{grid-column:2}
+ #practicePen h2{font-size:19px}
+ #practicePen .penNote{font-size:12px}
+ #practicePen .penActions{margin-top:0}
+}
+</style>
+<body>
+<header><div class="wrap flex"><a id="back"></a><button type="button" id="tips" aria-pressed="true"></button><div class="flex"><span>v2</span><div id="language"><button lang="hu" data-lang="hu">HU</button><button lang="en" data-lang="en">EN</button></div></div></div></header>
+<main class="wrap">
+<div class="intro"></div>
+<nav id="steps"></nav>
+<div class="grid">
+<article><div id="panel"></div><div id="pager"></div></article>
+<aside id="house"><div class="kicker" id="chartTitle"></div><svg id="seats" viewBox="0 0 420 224" role="img"></svg><div id="totals" aria-live="polite"></div></aside>
+</div>
+<footer></footer>
+</main>
+<div id="mark">Created by FlagellumDeiAthosHu with the help of ChatGPT-6 Astra.</div>
+<script>
+'use strict';
+let lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'hu';
+const $=q=>document.querySelector(q), t=(hu,en)=>lang==='en'?en:hu;
+const defaults={step:0,profile:0,county:0,local:23000,aWins:53,cShare:50,limit:5,minority:0,round:1,answer:-1};
+const state={...defaults};
+const fmt=n=>n.toLocaleString(lang==='hu'?'hu-HU':'en-GB',{maximumFractionDigits:2}), pct=n=>fmt(n)+'%';
+const colours=['#17715b','#965169','#4465a2','#92611e'];
+const tag=i=>'<span class="pill" style="background:'+colours[i]+'">'+('ABC'[i]||t('N','M'))+'</span>';
+const regions=[["Budapest",16,361,200,"M359.3,176.8 364.3,180 366.9,183.3 371.3,186.2 371.6,188.3 374.2,187.8 386.9,197.4 384.3,203.9 378.8,208.1 376.6,210.9 365.5,218.8 362.1,218.3 356.3,214.8 343.1,217.2 343.8,211.2 346.1,206.2 346,204 341.9,192.4 340.8,182.5 347.9,181.4 351.1,179.9 353.7,177.2Z"],["Baranya",4,247,442,"M192.9,475.1 196.1,475.4 198.8,473.9 199.2,469 197.3,465.5 194,462.5 191.5,458.4 190.1,453.2 191.9,449.8 188.6,439.4 195.5,435.8 197.4,430.5 197.1,420 200.5,416.1 205.9,414.1 211.5,413.9 215.1,411.1 225.8,396.8 239.1,395.1 241.3,392.6 242.1,388.9 244.3,386.9 250.3,388 254.5,381.3 268.2,380 271.7,380.7 271.9,385.6 276.3,390.8 278.5,396.8 280.3,411.4 284.9,408.1 286.9,405.7 289.7,405.2 295.5,410.9 297.8,410.9 300.1,409.4 302,411.6 305,418.1 308.5,423.6 312.2,427.9 318,431.2 324.1,433.1 328.4,433.2 329.1,437.4 331,441.5 331.9,448.1 329.4,455 328.6,460.2 326,463.6 328.4,466.1 326.4,464.7 324.2,469.2 321.5,469.7 317,467.3 311.2,465.2 309.1,465.7 306.4,468.4 305.2,472.4 303.5,474.4 300.9,479.4 294.5,485.6 291.5,486.7 288.9,485.5 287,486.8 283,491.9 280.8,493.7 277.5,493.7 275.6,491.1 273.7,491.1 269.8,493 265.9,490 263.2,489.9 259.7,487.2 257.5,486.5 248,486.5 244.9,488.3 242.3,488.8 230.1,485.3 220.2,485.3 217.9,488.5 216.5,488.1 214.2,484.1 210.9,481.5 196.7,477.1 194.1,476.9Z"],["Bács-Kiskun",6,401,327,"M328.4,466.1 326,463.6 328.6,460.2 329.4,455 331.9,448.1 331,441.5 329.1,437.4 328.4,433.2 324.1,433.1 326.8,431.6 329.2,429.1 326.6,427.7 325.2,424.3 326.1,422.6 327.9,423.5 329.7,422.5 332,417.2 331.3,415.1 328.5,414.9 328.6,413.1 330.6,411.6 337.2,410.2 339.1,408.2 338.9,393.8 336.9,388.3 336.5,385.7 337.3,379.6 340,370.3 339.7,365.2 338.3,359.6 334.8,349.5 332.5,345.5 335.7,342 343.5,338.5 346.9,335 349.2,329.6 347.7,323.3 347.2,318.1 340.6,309.4 340.5,305.8 341,300.9 343.1,296.3 345.1,294.1 345.2,290.9 343.7,279.1 345.3,274.4 347.8,268.7 353.3,268.4 358.7,266.7 367.3,259.8 379.8,254.2 384,255.3 387.3,258.9 387.8,263.8 385,268.3 384.1,273 386.5,276.7 389.9,275.5 392.4,270.5 399.3,266.9 400.7,264.5 400.9,261.1 402.6,259 410.6,260.2 414.9,264.6 421.3,275.3 429.4,283.3 438.2,288.8 446.3,289.1 451.6,283.3 455.2,282.4 458.7,285 462.3,286.3 467.2,280.4 473.9,276.5 477.7,278.9 482,283.5 478,286.5 478,289.3 482.9,290.7 480.8,294.9 477.6,292.9 475,292.6 475.1,295.4 477.3,296.8 475.7,300 472.2,299.8 468.2,301.3 465.7,305 466.4,305.4 464.8,309.8 466.8,313.4 469.1,312.8 472.1,313.9 466.3,319 461.3,326.1 463.7,328 464.7,331 462.6,349.6 458.5,354.1 448.4,352.5 444.1,355.6 444.2,362.6 449.7,366.5 451,374.4 449.1,382.1 447.6,385.5 445.1,385.4 441.5,386.6 438.2,389 434.9,389.3 431.7,388.3 429,388.6 426.7,390.4 426.9,398.2 425.1,401.8 424.8,406.7 427,412.5 429.8,418 431.6,423 429.1,421.4 424.1,420.4 417.4,421.8 412.8,422.1 407.2,425.2 405.6,427.2 406.9,431.5 403.9,433.2 401.6,436.8 399.7,438.4 395.9,439.8 393,444.3 391,445 384.6,445.5 382.3,447.3 379.6,453.2 376.3,453.8 366.2,452.7 363.6,451.2 361.9,447.8 359.3,446.8 356.6,448 354.8,451.2 354.6,456.2 349.6,456.4 346.9,458.4 346.9,463.3 344.7,462.2 335.8,461.8 334.7,463.2Z"],["Békés",4,578,325,"M556.3,405.2 552.8,401.4 551.9,398.7 553.1,390.6 549.8,384.8 547.5,385 546.4,383.1 540.3,384.7 534.5,384.6 536.6,380 532.9,380.9 532.9,373.8 534.1,371.6 533.3,368.2 535.9,363.9 537.4,358.4 534,356.9 532.2,353.5 531.8,340.8 533.4,332.7 533,321.9 529.3,318.4 523.5,316.9 514.1,313.4 512.3,307.8 513.6,302.9 518.1,298.9 522.2,298.5 526.1,299.5 529.4,294.8 532.8,295.7 535.5,293.4 538.7,296.6 546.9,293 548.1,287.9 547.5,282.3 546.3,277.6 550.7,272.2 550.2,269 560.3,256.8 562.6,255.9 564.9,256.6 567.5,253.4 569.2,252.8 571.4,248.5 574.3,247.4 578.1,241 580.4,239.9 594.7,249.2 599.7,251 604.9,251.6 612.4,255.3 614.8,260.2 614.4,277.3 615.9,280 618.7,280.8 620.9,282.9 619.9,287.1 622,289.2 625.9,290.1 633.9,287.8 638.8,287.9 646.7,279.8 651.7,277.4 654.6,276.7 657.8,279 658.4,281.3 656.2,289.7 649.9,295.3 649.1,298 649.6,303.7 647.5,306.9 643.2,308 640.8,310.3 639.3,313.1 635.6,323.7 639.6,327 639.2,330.4 637.1,333.6 631.6,335.5 629.4,340.3 626.9,343.5 624.4,344.9 620.2,344.5 617.7,345.2 615.9,347.3 614.8,357.1 613.4,360.2 609.7,365.4 609.4,368.9 612.8,375.5 613.6,379.2 610.9,381.3 606,381.5 603.7,382.3 601.7,384.6 600.6,388.3 600.1,395.9 599.1,399.2 596.6,402.7 592.5,403 587,409.9 584.9,410.7 581.8,407.7 576.6,407.8 570.2,405.4 567.7,406.6 565.6,406.3 562.4,403.9 560.1,403.8Z"],["Borsod-Abaúj-Zemplén",7,566,70,"M476.1,86 470.6,81.5 469.4,79.9 476.3,76.3 478.1,74 479.2,69.8 480.6,68.1 484.8,68.5 486.8,67.7 491.6,63.9 496.6,67.1 499.2,65.7 502.6,62.4 505.5,58.1 507.9,53.2 512.4,39.7 515.5,34.8 520.9,28.6 520.9,20.6 524.2,19.3 531.4,18.8 556,13.3 559.6,14.2 563.1,17.2 568.4,18 574.7,21.8 581.8,21.9 588.4,23.9 590.7,26.2 593.7,26.9 602.7,22.7 606.5,21.8 611.4,24.5 613.1,23.5 616.1,18.2 618.3,16.9 624.2,16.4 630.2,14.6 637.9,18.2 639.7,20.5 641.5,25 643.4,25.8 649.6,26.2 650.6,28.1 652.2,35.1 659.6,46.7 662.3,49.8 665.4,52 669,53.3 672.6,53 678.6,50 683.6,49.2 688.8,46.6 694.9,46.3 699.1,45.4 706,46.1 708.2,45.5 712.4,41.2 715.4,41.6 712.9,44.2 708.6,53.1 706.2,57 703,59 699.6,57.6 697.6,58.5 693.7,64.1 690.4,67.9 686.5,70 679.1,70.5 673.2,75.7 669.9,76.1 661.1,81.5 656.6,81.5 652.1,79.3 645.8,79.9 638.4,79.5 636.2,79.9 632.8,83.2 630.7,87.9 630.5,90.9 632.3,96.1 631.2,101.4 628.2,104.3 624.3,105.4 615.6,105.9 614,105.5 610.3,101.9 608.4,102.1 606.8,105.1 602,105.5 597,108.9 594.9,112.3 594.2,116.7 593.3,120.5 588.6,126.4 587.5,128.6 587.8,134.7 586.7,138.7 584.3,141.2 584.9,147.4 578.6,148.6 578.5,149.9 574.3,157.8 568.5,163.7 560,164.5 554.8,165.7 551,165.1 548.4,163.4 535.6,160.8 533.2,156.8 531.7,151.6 526.3,145.4 518.9,132.4 517,130.3 518.9,127.1 518.5,123.8 514.7,118.7 514,115.3 515.4,112.8 520.5,107.5 522,100.7 522.4,96.7 521.8,92.8 513.5,84.3 506.2,93.8 502.2,91 498,91.3 494.7,94.2 490.6,94.2 487.2,90.2 483.7,89.9 478.7,84.9Z"],["Csongrád-Csanád",4,491,384,"M431.6,423 429.8,418 427,412.5 424.8,406.7 425.1,401.8 426.9,398.2 426.7,390.4 429,388.6 431.7,388.3 434.9,389.3 438.2,389 441.5,386.6 445.1,385.4 447.6,385.5 449.1,382.1 451,374.4 449.7,366.5 444.2,362.6 444.1,355.6 448.4,352.5 458.5,354.1 462.6,349.6 464.7,331 463.7,328 461.3,326.1 466.3,319 472.1,313.9 480.6,319.4 494,314.9 498.2,318.9 502.4,320.1 506.2,317.1 510.2,315.8 514.1,313.4 523.5,316.9 529.3,318.4 533,321.9 533.4,332.7 531.8,340.8 532.2,353.5 534,356.9 537.4,358.4 535.9,363.9 533.3,368.2 534.1,371.6 532.9,373.8 532.9,380.9 536.6,380 534.5,384.6 540.3,384.7 546.4,383.1 547.5,385 549.8,384.8 553.1,390.6 551.9,398.7 552.8,401.4 556.3,405.2 550.8,409.6 550.3,412.2 551.4,416 550.5,418.3 548.3,417.7 546.8,419.3 546.1,423.4 542,426.6 535.5,428 533.2,427.4 528.7,423.5 524.1,421.5 519.4,420.4 516.5,425 497.9,425.6 493.2,431.6 486.9,426.1 484.8,425.3 481.9,426.7 478.3,424.1 475.3,423.8 472.4,425.3 469.1,425.7 464.2,422.9 456.8,422.2 452.1,423.2 440.7,428.1 438.7,427.6Z"],["Fejér",5,299,277,"M340.5,305.8 335.2,307.5 330.1,311 318.8,325.4 313.8,328.7 309.6,330.6 306.1,329.7 297.9,316.6 295.6,316.9 293.2,318.6 290.4,323.1 284.1,322.4 279.2,320.1 271.2,313.5 264.3,313.9 258.3,315.6 257.5,310.8 257.6,301.1 258.4,298.9 256.1,294.6 253.5,288 258,281.1 259.6,272.8 258.4,268.5 259.4,257.2 257.7,253.1 254.5,251.1 250.3,241.6 245.4,236.8 244,232.2 244.7,227.6 248.8,226.4 245,218.9 247,214.2 246.7,209.2 247.9,205.2 253.4,204.3 255.3,201.1 257.8,201.2 264.5,207 268.1,210.9 274.3,209.3 271.7,205.6 273.4,203.1 279.2,200.2 282.6,196.9 286.6,194.1 289,188.4 292.9,185.6 312.5,184.5 317.1,193.7 323,201 324.3,205.4 323.5,210.2 326.6,217.7 331.4,223.5 333.7,227.8 337.7,228.4 339.6,231.2 338.3,239.6 335.9,244.6 335.2,247.8 335,254.6 336.1,261.2 337.8,266.1 339.6,267.4 345.3,274.4 343.7,279.1 345.2,290.9 345.1,294.1 343.1,296.3 341,300.9Z"],["Győr-Moson-Sopron",5,162,169,"M219.5,152.1 220.8,157.9 220.4,164.7 221.3,167.7 221.1,172.8 224.5,175.8 222,182.7 224.8,186.5 223.5,189.5 220.9,188.6 219.9,189.6 221.2,194.4 219.4,199.2 219.4,202.7 215.8,198.8 211.7,196.2 211.6,199.4 207.3,198.1 205.3,200 201.2,198 195.9,199.8 190.9,203.6 186.3,201.5 183,203.6 177,202.7 174.6,206.3 169.4,207.1 167.8,208.6 163.8,207.9 159.9,205 155.5,205.4 151.2,206.8 149.1,206.4 148.1,208.1 144.9,210.6 140.4,212.3 137.7,207.9 134.7,205.7 123.7,211.5 125.9,203.6 123,202.8 110.5,210 101.1,208.3 98.3,206 89.5,211.4 86.2,212.1 83,208.9 77,207.6 73.7,204.3 75.3,203 74.9,196.2 79.6,193.3 80.8,191.2 80,186.4 76.5,183.7 77.1,180.4 76.1,177 74.1,174.3 71.6,173.1 67.8,173.8 60.1,170.7 56.9,171.4 48.3,167.6 51.9,162.6 53.7,164.1 60.5,160 62.1,157.6 62.6,153.7 66.9,151.8 71.7,152.4 81,156 82.5,157 84.4,162.1 87,164.2 93.5,165.2 95.8,163.7 99.6,158.8 101.3,163.3 105.7,164.1 114.9,161.8 123.4,160.7 125.7,159.6 122.9,155.7 122.6,150.2 121.7,143.8 123.5,141.9 121.6,137.6 117.5,135.1 117.5,133.2 122.9,131.6 126,128.4 127.1,123.2 125.7,122.3 127.2,120 128.2,116.5 126.9,115.1 134.2,109.1 138.4,106.6 148.6,109.1 156.2,110.2 159.9,113.2 171.8,128.9 178.1,131.7 183.4,139 187.1,138.2 191.2,140.7 195.5,145.8 203.1,149.9 212.8,152.5Z"],["Hajdú-Bihar",6,635,203,"M654.6,276.7 651.7,277.4 646.7,279.8 638.8,287.9 633.9,287.8 625.9,290.1 622,289.2 619.9,287.1 620.9,282.9 618.7,280.8 615.9,280 614.4,277.3 614.8,260.2 612.4,255.3 604.9,251.6 599.7,251 594.7,249.2 580.4,239.9 583.7,231.4 584.2,220.6 583.2,212.5 581.2,204.5 579.8,190.1 578.3,183.3 574.7,179.9 570.9,179.4 567.2,177.7 562.7,173.1 560,164.5 568.5,163.7 574.3,157.8 578.5,149.9 578.6,148.6 584.9,147.4 584.3,141.2 586.7,138.7 587.8,134.7 587.5,128.6 588.6,126.4 593.3,120.5 594.2,116.7 602.7,117.8 612.3,125.3 617.4,123.3 636.2,121.9 640.7,119.3 644.3,120.5 645.5,124.1 644.1,133.2 643.6,142.7 654.5,151.2 656.4,153.8 662,155 664.3,157.1 669.2,158.9 674,159.9 676.1,162.5 678.5,163.9 680.7,161.7 682.1,158.2 684.9,153.4 688.9,153.1 696.9,157.6 700.3,163.5 699.6,168 702.7,170.9 708,165 710,168 712.4,177.8 714.9,181 708.5,182.9 701.3,188.3 697.9,192 695.7,196.2 696,201.5 697,207.4 697.2,213 694.9,217.8 689.7,219.3 685.5,222.9 681,229.4 679,237.5 676.5,243.5 676.8,248.5 675.1,252 671.5,256.1 670.4,260.6 667.2,264.4 661.5,268.2 654.4,276.1Z"],["Heves",3,485,141,"M427.3,178.7 425.6,176.6 425.5,173.7 422.3,168.4 420.1,166 418.8,162.8 420.9,158.3 418.1,157.3 416.4,154.7 427.3,141.8 431.6,140.4 437.5,130.5 440.7,128.3 444.5,130.4 447.4,128.3 450.3,122.7 452.2,122.6 453.8,124.2 457,122.2 460,119.1 460.4,115.2 461.9,111 464.7,108.5 468.2,108 467.4,102.4 464.9,97.9 462.7,96.2 463.3,94 468.2,92.1 470.7,89.5 474,88 476.1,86 478.7,84.9 483.7,89.9 487.2,90.2 490.6,94.2 494.7,94.2 498,91.3 502.2,91 506.2,93.8 513.5,84.3 521.8,92.8 522.4,96.7 522,100.7 520.5,107.5 515.4,112.8 514,115.3 514.7,118.7 518.5,123.8 518.9,127.1 517,130.3 518.9,132.4 526.3,145.4 531.7,151.6 533.2,156.8 535.6,160.8 548.4,163.4 551,165.1 554.8,165.7 552,170.7 547.3,173.3 548,175.3 545.7,177.7 545,181.8 524.4,195.5 522.8,200.5 521.2,201.9 517,203.3 513.8,206.8 511,207.7 508.4,207 501.8,202.6 498.4,197 499.2,193.2 497.2,187.8 492.8,185.5 490.6,182.5 489.3,178.1 487.7,176.9 476.8,179.9 479.7,183.6 473.9,185.1 467.8,180.9 465.8,174.4 465,167.5 460.4,166 454.9,167.8 452.2,167.1 450.2,168.9 443.9,177.5 439.9,175.2 433.5,175.8Z"],["Jász-Nagykun-Szolnok",4,515,248,"M427.3,178.7 433.5,175.8 439.9,175.2 443.9,177.5 450.2,168.9 452.2,167.1 454.9,167.8 460.4,166 465,167.5 465.8,174.4 467.8,180.9 473.9,185.1 479.7,183.6 476.8,179.9 487.7,176.9 489.3,178.1 490.6,182.5 492.8,185.5 497.2,187.8 499.2,193.2 498.4,197 501.8,202.6 508.4,207 511,207.7 513.8,206.8 517,203.3 521.2,201.9 522.8,200.5 524.4,195.5 545,181.8 545.7,177.7 548,175.3 547.3,173.3 552,170.7 554.8,165.7 560,164.5 562.7,173.1 567.2,177.7 570.9,179.4 574.7,179.9 578.3,183.3 579.8,190.1 581.2,204.5 583.2,212.5 584.2,220.6 583.7,231.4 580.4,239.9 578.1,241 574.3,247.4 571.4,248.5 569.2,252.8 567.5,253.4 564.9,256.6 562.6,255.9 560.3,256.8 550.2,269 550.7,272.2 546.3,277.6 547.5,282.3 548.1,287.9 546.9,293 538.7,296.6 535.5,293.4 532.8,295.7 529.4,294.8 526.1,299.5 522.2,298.5 518.1,298.9 513.6,302.9 512.3,307.8 514.1,313.4 510.2,315.8 506.2,317.1 502.4,320.1 498.2,318.9 494,314.9 480.6,319.4 472.1,313.9 469.1,312.8 466.8,313.4 464.8,309.8 466.4,305.4 465.7,305 468.2,301.3 472.2,299.8 475.7,300 477.3,296.8 475.1,295.4 475,292.6 477.6,292.9 480.8,294.9 482.9,290.7 478,289.3 478,286.5 482,283.5 488.4,278.7 481.1,275.8 474.7,270.1 470.9,262.4 471.5,254.2 474.6,246.4 470.5,239.7 467.6,237.6 465.6,234.5 465.8,226.5 464.8,224.1 444,203.5 441.8,200.5 436.9,196.3 436.3,190.4 432,190.8 428.3,188.4 426.1,183.7Z"],["Komárom-Esztergom",3,266,177,"M245,218.9 231.7,221.8 229.1,221.2 227.1,214.5 223.4,214 219,212.2 219.7,207.5 219.4,202.7 219.4,199.2 221.2,194.4 219.9,189.6 220.9,188.6 223.5,189.5 224.8,186.5 222,182.7 224.5,175.8 221.1,172.8 221.3,167.7 220.4,164.7 220.8,157.9 219.5,152.1 246.1,150.4 260.4,151.8 264.7,151.4 273.4,147.9 297.1,145.2 302.3,145.6 306.5,147.4 310,148.1 313.4,147.7 316.2,146 322,140.2 327.5,138.5 331.4,141.1 335.5,141.9 339.2,148.9 339.9,154 341.4,155.5 339.3,157.3 336.7,156.4 332,158.1 333.2,166.8 327.1,166.1 321.1,167 322.9,171.5 319.7,173.9 317.2,177.1 315.4,181.6 312.5,184.5 292.9,185.6 289,188.4 286.6,194.1 282.6,196.9 279.2,200.2 273.4,203.1 271.7,205.6 274.3,209.3 268.1,210.9 264.5,207 257.8,201.2 255.3,201.1 253.4,204.3 247.9,205.2 246.7,209.2 247,214.2Z"],["Nógrád",2,413,118,"M469.4,79.9 470.6,81.5 476.1,86 474,88 470.7,89.5 468.2,92.1 463.3,94 462.7,96.2 464.9,97.9 467.4,102.4 468.2,108 464.7,108.5 461.9,111 460.4,115.2 460,119.1 457,122.2 453.8,124.2 452.2,122.6 450.3,122.7 447.4,128.3 444.5,130.4 440.7,128.3 437.5,130.5 431.6,140.4 427.3,141.8 416.4,154.7 409.2,156 402.2,160 401.1,148.8 397.3,140.2 392.8,138.2 368,133.5 358.6,133.8 344.2,123.7 341.5,117.7 345.5,114.1 345.2,106.2 341.3,100.8 348.6,98.7 353.5,99 360.4,98 374.8,99.7 376.1,99.4 383,95.1 398.7,95.4 404.9,91.1 404.8,87.2 406.3,84.4 407.4,77.8 408.6,75.3 410.6,74.2 421.3,71.4 423.7,71.8 428.7,76.5 434,75.5 436.8,75.9 438.8,78.4 437.9,83 440.1,84.7 444.3,83.2 447.2,84 451.6,88 454,88.9 456.7,87.9 462,83.1 464.6,81.5Z"],["Pest",14,415,224,"M312.5,184.5 315.4,181.6 317.2,177.1 319.7,173.9 322.9,171.5 321.1,167 327.1,166.1 333.2,166.8 332,158.1 336.7,156.4 339.3,157.3 341.4,155.5 339.9,154 339.2,148.9 335.5,141.9 331.4,141.1 327.5,138.5 319.9,132 319.1,128.8 320.6,118.2 319.2,114.9 320.7,113.1 325.1,111.2 328.2,104.8 330.3,103.2 341.3,100.8 345.2,106.2 345.5,114.1 341.5,117.7 344.2,123.7 358.6,133.8 368,133.5 392.8,138.2 397.3,140.2 401.1,148.8 402.2,160 409.2,156 416.4,154.7 418.1,157.3 420.9,158.3 418.8,162.8 420.1,166 422.3,168.4 425.5,173.7 425.6,176.6 427.3,178.7 426.1,183.7 428.3,188.4 432,190.8 436.3,190.4 436.9,196.3 441.8,200.5 444,203.5 464.8,224.1 465.8,226.5 465.6,234.5 467.6,237.6 470.5,239.7 474.6,246.4 471.5,254.2 470.9,262.4 474.7,270.1 481.1,275.8 488.4,278.7 482,283.5 477.7,278.9 473.9,276.5 467.2,280.4 462.3,286.3 458.7,285 455.2,282.4 451.6,283.3 446.3,289.1 438.2,288.8 429.4,283.3 421.3,275.3 414.9,264.6 410.6,260.2 402.6,259 400.9,261.1 400.7,264.5 399.3,266.9 392.4,270.5 389.9,275.5 386.5,276.7 384.1,273 385,268.3 387.8,263.8 387.3,258.9 384,255.3 379.8,254.2 367.3,259.8 358.7,266.7 353.3,268.4 347.8,268.7 345.3,274.4 339.6,267.4 337.8,266.1 336.1,261.2 335,254.6 335.2,247.8 335.9,244.6 338.3,239.6 339.6,231.2 337.7,228.4 333.7,227.8 331.4,223.5 326.6,217.7 323.5,210.2 324.3,205.4 323,201 317.1,193.7ZM359.3,176.8 364.3,180 366.9,183.3 371.3,186.2 371.6,188.3 374.2,187.8 386.9,197.4 384.3,203.9 378.8,208.1 376.6,210.9 365.5,218.8 362.1,218.3 356.3,214.8 343.1,217.2 343.8,211.2 346.1,206.2 346,204 341.9,192.4 340.8,182.5 347.9,181.4 351.1,179.9 353.7,177.2Z"],["Somogy",4,190,366,"M103,396.9 107.4,395.2 110.3,398.7 118.5,395.6 122.5,394.8 124.6,392 125.2,388.2 123.2,383.8 122.2,378.7 138,374.8 139.5,369.3 141.4,365.5 143.3,359.4 142.6,337 147,329.3 151.7,325.3 159.5,325.8 164.2,323.4 170.2,322.6 193.8,312.5 214.7,300 219.9,298.5 224.4,293.6 227.2,291.8 230.3,291.1 241.4,284.8 247.7,285.3 253.5,288 256.1,294.6 258.4,298.9 257.6,301.1 257.5,310.8 258.3,315.6 250.6,319.1 247.6,324.3 246.6,329.5 244.3,334.7 243.4,341 243.1,347.6 239.6,354.4 237.4,362.3 238.5,369.3 241,370.8 244.3,386.9 242.1,388.9 241.3,392.6 239.1,395.1 225.8,396.8 215.1,411.1 211.5,413.9 205.9,414.1 200.5,416.1 197.1,420 197.4,430.5 195.5,435.8 188.6,439.4 191.9,449.8 190.1,453.2 191.5,458.4 194,462.5 197.3,465.5 199.2,469 198.8,473.9 196.1,475.4 192.9,475.1 191.9,468.4 191.1,466.8 185.6,460.8 181.3,458.9 176.4,457.8 166.5,457.4 164.1,459.6 162.1,456.3 157.1,457.5 156.2,452.6 154.9,454.8 150.7,452.6 150.7,451.5 153.7,450.4 152.7,448.9 149,448 145.8,436.4 141.2,430.2 139.9,429.4 130.5,429.1 123.1,423.9 120.3,419.3 114.1,414.2 110.1,407.2 104.2,400.3Z"],["Szabolcs-Szatmár-Bereg",6,714,110,"M714.9,181 712.4,177.8 710,168 708,165 702.7,170.9 699.6,168 700.3,163.5 696.9,157.6 688.9,153.1 684.9,153.4 682.1,158.2 680.7,161.7 678.5,163.9 676.1,162.5 674,159.9 669.2,158.9 664.3,157.1 662,155 656.4,153.8 654.5,151.2 643.6,142.7 644.1,133.2 645.5,124.1 644.3,120.5 640.7,119.3 636.2,121.9 617.4,123.3 612.3,125.3 602.7,117.8 594.2,116.7 594.9,112.3 597,108.9 602,105.5 606.8,105.1 608.4,102.1 610.3,101.9 614,105.5 615.6,105.9 624.3,105.4 628.2,104.3 631.2,101.4 632.3,96.1 630.5,90.9 630.7,87.9 632.8,83.2 636.2,79.9 638.4,79.5 645.8,79.9 652.1,79.3 656.6,81.5 661.1,81.5 669.9,76.1 673.2,75.7 679.1,70.5 686.5,70 690.4,67.9 693.7,64.1 697.6,58.5 699.6,57.6 703,59 706.2,57 708.6,53.1 712.9,44.2 715.4,41.6 720.4,38.9 724.4,39.4 728.5,41.4 726.8,46.6 726.8,49.3 730.8,49.2 731.7,50.6 731.5,56.6 732.7,60.1 738.4,68.7 740.9,69.4 743.3,68.5 747.4,69.8 752.8,68.8 761.5,79.9 764.6,88.8 766.6,92.8 777.4,92.7 783.5,90.2 790,94.5 793.4,97.7 796.2,102 796.9,105.2 795.5,111.2 793.6,113.6 794.5,115.6 798.8,119.1 796.9,121.3 794,126.6 792.1,128.3 787.4,130 784.3,133.6 785.2,137.4 783.5,139.8 781,140 777.2,142.2 774.4,145.9 771,148.8 766.7,150.6 762.3,151.3 758.3,150.6 749.7,146.1 746.1,147 744.3,153.7 739.7,155.7 734.4,154.9 730.8,155.8 727.4,158.3 724.8,162.1 722,164.4 720.7,166.7 719.9,171.3 717,175.4 716.4,179.1Z"],["Tolna",3,303,365,"M340.5,305.8 340.6,309.4 347.2,318.1 347.7,323.3 349.2,329.6 346.9,335 343.5,338.5 335.7,342 332.5,345.5 334.8,349.5 338.3,359.6 339.7,365.2 340,370.3 337.3,379.6 336.5,385.7 336.9,388.3 338.9,393.8 339.1,408.2 337.2,410.2 330.6,411.6 328.6,413.1 328.5,414.9 331.3,415.1 332,417.2 329.7,422.5 327.9,423.5 326.1,422.6 325.2,424.3 326.6,427.7 329.2,429.1 326.8,431.6 324.1,433.1 318,431.2 312.2,427.9 308.5,423.6 305,418.1 302,411.6 300.1,409.4 297.8,410.9 295.5,410.9 289.7,405.2 286.9,405.7 284.9,408.1 280.3,411.4 278.5,396.8 276.3,390.8 271.9,385.6 271.7,380.7 268.2,380 254.5,381.3 250.3,388 244.3,386.9 241,370.8 238.5,369.3 237.4,362.3 239.6,354.4 243.1,347.6 243.4,341 244.3,334.7 246.6,329.5 247.6,324.3 250.6,319.1 258.3,315.6 264.3,313.9 271.2,313.5 279.2,320.1 284.1,322.4 290.4,323.1 293.2,318.6 295.6,316.9 297.9,316.6 306.1,329.7 309.6,330.6 313.8,328.7 318.8,325.4 330.1,311 335.2,307.5Z"],["Vas",3,95,247,"M73.7,204.3 77,207.6 83,208.9 86.2,212.1 89.5,211.4 98.3,206 101.1,208.3 110.5,210 123,202.8 125.9,203.6 123.7,211.5 134.7,205.7 137.7,207.9 140.4,212.3 145.6,218.7 152.1,223.2 144.3,226.6 143.4,230.2 141.1,233.6 139.7,237.8 140.6,242.6 140.2,250.8 142.6,268.6 128.4,272 125.1,276.5 122.5,276.4 121.4,274.2 118.6,274.1 117,276.5 116.6,280.4 111.8,283.3 106.4,284.5 103.6,284.1 98.2,285.3 96.9,288.4 92.2,287.6 88.1,290.5 76.5,291.3 72.1,293.4 70.2,296.5 68.8,300.5 66.8,303.7 61.5,308.6 59.1,313 54.2,316.3 48.7,316.3 49.7,322.2 43.5,331.6 42.4,328.3 40.8,328.6 37.4,323.6 35.6,318.1 39,309.7 38.7,307.3 36,306.7 32.6,303.1 16.7,304.5 11.9,303.3 15.3,301 19.5,295.2 27.8,288.8 28,285.8 31.3,283.7 32.9,279.3 38.8,279.9 46,279.7 48.6,281.6 57.4,280.2 55.2,276.9 50.3,275.9 51.7,274.6 58.2,271.6 58.3,269.8 54.6,268.4 53.7,266.1 54.5,263.6 56.9,262.1 59.6,258.6 60.1,256.6 58.7,254.6 56.8,254.4 52.9,256.2 51.3,255.2 52.3,251.4 51.5,248.8 48.9,248.2 48.5,245.4 50.3,241.6 49.9,238.7 55.1,235.2 55.9,232.9 55.4,230.1 50.3,220.3 51.6,219.1 51.3,212.5 54,210 56.9,213.3 69.4,207.6Z"],["Veszprém",4,192,255,"M253.5,288 247.7,285.3 241.4,284.8 230.3,291.1 227.2,291.8 224.4,293.6 219.9,298.5 214.7,300 193.8,312.5 170.2,322.6 164.2,323.4 159.5,325.8 151.7,325.3 147,329.3 142.6,337 136.3,339.6 132.8,334.2 134.2,322.4 132.7,284.1 134.8,278.4 134,276.7 131,275.4 128.4,272 142.6,268.6 140.2,250.8 140.6,242.6 139.7,237.8 141.1,233.6 143.4,230.2 144.3,226.6 152.1,223.2 145.6,218.7 140.4,212.3 144.9,210.6 148.1,208.1 149.1,206.4 151.2,206.8 155.5,205.4 159.9,205 163.8,207.9 167.8,208.6 169.4,207.1 174.6,206.3 177,202.7 183,203.6 186.3,201.5 190.9,203.6 195.9,199.8 201.2,198 205.3,200 207.3,198.1 211.6,199.4 211.7,196.2 215.8,198.8 219.4,202.7 219.7,207.5 219,212.2 223.4,214 227.1,214.5 229.1,221.2 231.7,221.8 245,218.9 248.8,226.4 244.7,227.6 244,232.2 245.4,236.8 250.3,241.6 254.5,251.1 257.7,253.1 259.4,257.2 258.4,268.5 259.6,272.8 258,281.1Z"],["Zala",3,93,334,"M103,396.9 102.1,394.4 102.5,391.7 101.4,388.9 98.2,385.1 97,386.4 94.2,383.9 90.2,382.7 88.6,385.1 87.2,382.1 83.6,379.8 77.5,371.1 75,369.3 69.9,367.9 68.7,370 60.8,364.7 59.1,357.4 55.2,354 50.9,347.3 44.7,343.1 43.7,340.7 44.8,339 48.6,336.4 48,333.2 43.5,331.6 49.7,322.2 48.7,316.3 54.2,316.3 59.1,313 61.5,308.6 66.8,303.7 68.8,300.5 70.2,296.5 72.1,293.4 76.5,291.3 88.1,290.5 92.2,287.6 96.9,288.4 98.2,285.3 103.6,284.1 106.4,284.5 111.8,283.3 116.6,280.4 117,276.5 118.6,274.1 121.4,274.2 122.5,276.4 125.1,276.5 128.4,272 131,275.4 134,276.7 134.8,278.4 132.7,284.1 134.2,322.4 132.8,334.2 136.3,339.6 142.6,337 143.3,359.4 141.4,365.5 139.5,369.3 138,374.8 122.2,378.7 123.2,383.8 125.2,388.2 124.6,392 122.5,394.8 118.5,395.6 110.3,398.7 107.4,395.2Z"]];
+const steps=()=>t(['Szavazólapok','Egyéni körzet','Országos lista','Eredmény'],['Ballots','Constituency','National list','Result']);
+function buttons(key,values,labels){return '<div class="group">'+values.map((v,i)=>'<button data-key="'+key+'" data-val="'+v+'">'+labels[i]+'</button>').join('')+'</div>'}
+function range(key,min,max,step,label){
+ return '<div class="flex"><label for="'+key+'">'+label+'</label><output id="'+key+'Out" for="'+key+'"></output></div><input type="range" id="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state[key]+'">';
+}
+function select(key,label,items){return '<label for="'+key+'">'+label+'</label><select id="'+key+'">'+items.map((s,i)=>'<option value="'+i+'" '+(state[key]===i?'selected':'')+'>'+s+'</option>').join('')+'</select>'}
+function election(s){
+ // One adjustable constituency, 104 similar A/B races and one C victory.
+ const local=[s.local,42001-s.local,8000], winner=+(local[1]>local[0]), surplus=local[winner]-local[1-winner]-1;
+ const partial=local.slice();partial[winner]=surplus;
+ const won=[s.aWins+(winner===0),104-s.aWins+(winner===1),1,0];
+ const comp=[partial[0]+s.aWins*3999+(104-s.aWins)*19000+19000,partial[1]+(104-s.aWins)*3999+s.aWins*19000+8000,partial[2]+104*8000+3999,0];
+ const votes=[2400000,2600000-s.cShare*5000-s.minority,s.cShare*5000,s.minority];
+ const base=votes.map((n,i)=>i===3||(i===2&&s.cShare<s.limit*10)?0:n+comp[i]);
+ const sum=base.reduce((x,y)=>x+y,0)+s.minority, quota=Math.floor(sum/372);
+ const bonus=+(s.minority>=quota);
+ // The adjustable minority list stays below 5% and can earn only its preferential seat.
+ const seats=[0,0,0,bonus], rounds=[];
+ for(let k=0;k<93-bonus;k++){
+  let best=0;
+  for(let i=1;i<3;i++)if(base[i]*(seats[best]+1)>base[best]*(seats[i]+1)) best=i;
+  rounds.push({best,before:seats.slice()}); seats[best]++;
+ }
+ const total=seats.map((n,i)=>n+won[i]);
+ return {local,winner,surplus,partial,won,comp,votes,base,sum,quota,bonus,seats,rounds,total};
+}
+const dots=[];
+[16,20,24,28,33,37,41].forEach((n,row)=>{
+ const radius=72+row*21;
+ for(let i=0;i<n;i++){
+ const a=Math.PI*i/(n-1);
+ dots.push([a,(210-radius*Math.cos(a)).toFixed(1),(212-radius*Math.sin(a)).toFixed(1)]);
+ }
+});
+dots.sort((a,b)=>a[0]-b[0]);
+function chamber(e){
+ const intro=state.step===0, groups=intro?[106,93]:e.total;
+ const fills=groups.flatMap((n,i)=>Array(n).fill(intro?['#17715b','#bf8e39'][i]:colours[i]));
+ $('#chartTitle').textContent=intro?t('Az Országgyűlés','The National Assembly'):t('A kitalált választás eredménye','Simulated election result');
+ $('#seats').setAttribute('aria-label',t('Az Országgyűlés 199 helye. A megoszlást a következő összesítés mutatja.','All 199 seats, with a breakdown below.'));
+ $('#seats').innerHTML=dots.map((p,i)=>'<circle cx="'+p[1]+'" cy="'+p[2]+'" r="6.25" fill="'+fills[i]+'"/>').join('')+
+ '<text x="210" y="191" style="font:600 42px Georgia,serif">199</text><text x="210" y="213" style="font:600 13px system-ui">'+t('képviselő','MPs')+'</text>';
+ if(intro){
+ $('#totals').innerHTML='<div class="key"><div><b>106</b><span>'+t('egyéni körzetből','from constituencies')+'</span></div><div><b>93</b><span>'+t('országos listákról','from national lists')+'</span></div></div><p>'+t('Minden pont egy képviselői helyet, azaz <b>mandátumot</b> jelent. A körzetek győztesei és a listákról bejutók együtt alkotják az Országgyűlést. Ezért vegyes a rendszer.','Each dot represents one <b>seat</b>. Constituency winners and MPs elected from lists form the National Assembly together. That is why this is a mixed system.')+'</p>';
+ return;
+ }
+ const leader=e.total.findIndex(n=>n>=100);
+ $('#totals').innerHTML='<table><thead><tr>'+t('<th>Lista</th><th>Egyéni</th><th>Listás</th><th>Összesen</th>','<th>List</th><th>Local</th><th>List seats</th><th>Total</th>')+'</tr></thead><tbody>'+e.total.map((n,i)=>i===3&&!state.minority?'':'<tr><td>'+tag(i)+'</td><td>'+e.won[i]+'</td><td>'+e.seats[i]+'</td><td><strong>'+n+'</strong></td></tr>').join('')+'</tbody><tfoot><tr><td>Σ</td><td>106</td><td>93</td><td>199</td></tr></tfoot></table>'+
+ '<p class="note">'+(leader<0?t('Egyik csoportnak sincs meg egyedül a többséghez szükséges 100 helye.','No group holds the 100 seats needed for a majority on its own.'):tag(leader)+' '+t('önálló többséget szerez.','has a majority.')+' <b>'+e.total[leader]+' ≥ 100</b>')+'</p>'+
+ (state.minority?'<p class="small">'+t('N = nemzetiségi lista','M = minority list')+'</p>':'');
+}
+// The practice ballot never leaves this page. Its votes are separate from
+// the independent example totals in the other three steps.
+let practice,penMode='x',helpOn=true;
+function resetPractice(){
+ practice={issued:{candidate:0,list:0},marks:{candidate:{},list:{}},sealed:false,checked:false};
+}
+resetPractice();
+const parties=()=>t(['Akácliget Párt','Boróka Szövetség','Csermely Kör','Német Nemzetiségi Önkormányzat'],['Acacia Grove Party','Blue Juniper Alliance','Creek Circle','German Minority Self-Government']);
+const fullName=s=>lang==='hu'?s:s.split(' ').reverse().join(' ');
+const people=()=>['Hársréti Alma','Borpataki Bence','Csillagvölgyi Csilla','Malomzugi Dénes'].map(fullName);
+const leads=[
+ ['Sáfrány Dóra','Lombos Miklós','Erdőszéli Márta','Hársréti Alma','Fogas Áron'],
+ ['Sziklai Luca','Boglárdi Gellért','Tornyos Ilona','Kavicsos Iván','Békési Virág'],
+ ['Révparti Ágnes','Pataki Andor','Csillagvölgyi Csilla','Zátonyi Tamás','Somligeti Borbála'],
+ ['Winter Klára','Waldner Fülöp','Bergmann Márta','Stern Tibor','Keller Emília']
+];
+const abbreviation=i=>i===3?t('N','M'):'ABC'[i];
+function logo(i){
+ const path=[
+  '<path d="M37 53V16m0 15L22 20m15 19L52 22m-15 9L46 13" fill="none" stroke="currentColor" stroke-width="4"/><g fill="currentColor"><ellipse cx="37" cy="11" rx="6" ry="10"/><ellipse cx="22" cy="14" rx="6" ry="11" transform="rotate(-40 22 14)"/><ellipse cx="13" cy="27" rx="11" ry="6" transform="rotate(22 13 27)"/><ellipse cx="52" cy="13" rx="6" ry="11" transform="rotate(39 52 13)"/><ellipse cx="61" cy="27" rx="11" ry="6" transform="rotate(-20 61 27)"/><path d="M6 48Q37 33 68 48L68 54Q37 41 6 54Z"/></g>',
+  '<g fill="currentColor"><path d="M37 1 11 34h12L5 53h29V26l-15 15L37 15l18 26-15-15v27h29L51 34h12Z"/></g><path d="M37 6v47" stroke="currentColor" stroke-width="3"/>',
+  '<g fill="none" stroke="currentColor" stroke-width="6"><path d="M7 16Q20 4 37 15T68 14M7 30Q20 18 37 29T68 28M7 44Q20 32 37 43T68 42"/></g>',
+  '<path d="M6 45V19L23 5l14 12L51 5l17 14v26H41V32h-8v13Z" stroke="currentColor" stroke-width="4" fill="none"/><path d="M21 21h7v7h-7zm25 0h7v7h-7z" fill="currentColor"/>'
+ ][i];
+ return '<svg class="symbol" viewBox="0 0 74 56" aria-hidden="true">'+path+'</svg>'
+}
+const ballotTypes=()=>state.profile===2?['list']:['candidate','list'];
+const minority=()=>state.profile===3;
+const sheetName=kind=>kind==='candidate'?t('Egyéni szavazólap','Constituency ballot'):minority()?t('Nemzetiségi szavazólap','Minority ballot'):t('Pártlistás szavazólap','Party list ballot');
+function circle(kind,i,label){
+ const ink=practice.marks[kind][i];
+ return '<button type="button" class="voteCircle" data-paper="'+kind+'" data-option="'+i+'" aria-label="'+label+'" aria-pressed="'+!!ink+'" '+(practice.sealed?'disabled':'')+'><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="5"/><g class="ink">'+(ink?.svg||'')+'</g></svg></button>'
+}
+function personRow(i,k){
+ const name=people()[i],party=parties()[i],ind=i===3;
+ return '<div class="paperRow"><b>'+(k+1)+'.</b><strong>'+name+'</strong>'+circle('candidate',i,name)+'<div class="alignedLogo">'+(ind?'':logo(i))+'</div><span class="code">'+(ind?'':abbreviation(i))+'</span><span class="affil">'+(ind?t('Független jelölt','Independent candidate'):party)+'</span></div>'
+}
+function partyColumn(i,k){
+ return '<div class="partyCol">'+(minority()?'':'<b>'+(k+1)+'.</b>')+logo(i)+circle('list',i,parties()[i])+'<span class="code">'+abbreviation(i)+'</span><strong>'+parties()[i]+'</strong><div class="leaders">'+leads[i].map(n=>'<span>'+fullName(n)+'</span>').join('')+'</div></div>'
+}
+function sheet(kind){
+ const local=kind==='candidate',national=!local&&minority(),post=state.profile===2;
+ const heading=local?t('MINTAVÁRMEGYE<br>01. számú választókerület','SAMPLE COUNTY<br>Constituency 01'):national?t('Német nemzetiségi lista','German minority list'):t('Országos pártlista','National party list');
+ const sub=local?t('Csak egy jelöltre szavazhatsz.','Vote for one candidate only.'):t('Csak egy listára szavazhatsz.','Vote for one list only.');
+ const instructions=local?t('A jelölt neve melletti körbe írj tollal két egymást metsző vonalat.','Use a pen to draw two crossing lines in the circle next to the candidate’s name.'):t('A lista neve feletti körbe írj tollal két egymást metsző vonalat.','Use a pen to draw two crossing lines in the circle above the list name.');
+ const replace=practice.issued[kind]>0;
+ return '<section class="sheetGroup" data-sheet="'+kind+'" aria-label="'+sheetName(kind)+'"><div class="paper '+(local?'localPaper':'listPaper')+'">'+
+ '<div class="sheetHead"><div class="stampSpot">'+(post?'<span class="mail">'+t('Levélszavazás','Postal vote')+'</span>':'<span class="ph">'+t('P. H.','Stamp')+'</span><span class="stamp">'+t('Tanóra<b>Minta</b>Próba','Classroom<b>Sample</b>Practice')+'</span>')+'</div>'+
+ '<div class="headingPaper"><strong>'+t('Szavazólap','Ballot paper')+'</strong><span>'+t('Országgyűlési képviselők választása','Election of Members of Parliament')+'</span><span>'+t('2026. április 12.','12 April 2026')+'</span><b>'+heading+'</b>'+
+ (national?'<span class="minorLang" lang="de">Stimmzettel · Parlamentswahl<br>12. April 2026 · Deutsche Nationalitätenliste</span>':'')+'</div>'+
+ '<span class="sample">'+t('Minta','Sample')+'</span></div><div class="paperRule">'+sub+'</div>'+
+ (local?'<div class="candidateRows">'+[1,3,0,2].map(personRow).join('')+'</div>':'<div class="partyCols '+(national?'minority':'')+'">'+(national?[3]:[0,2,1]).map(partyColumn).join('')+'</div>')+
+ '<div class="paperFoot">'+instructions+' <span class="samples" aria-hidden="true"><i>×</i> '+t('vagy','or')+' <i>+</i></span>'+
+ (national?'<span class="minorLang" lang="de">Nur eine Liste wählen. Mit einem Stift zwei sich kreuzende Striche im Kreis über der Liste ziehen.</span>':'')+'</div></div>'+
+ '<div class="underPaper"><span id="'+kind+'Status" role="status"></span>'+(post||practice.sealed?'':'<button class="replace" data-replace="'+kind+'" '+(replace||!Object.keys(practice.marks[kind]).length?'disabled':'')+'>'+ (replace?t('Cserelap kiadva','Replaced'):t('↻ Lapcsere','↻ Replace sheet'))+'</button>')+'</div></section>'
+}
+function instructions(){
+ const p=state.profile;
+ const when=t([
+  'A választás napján 6 és 19 óra között a kijelölt szavazókörödben igazolod magad. A bizottság lebélyegzi a lapokat. Az átvételt aláírással igazolod.',
+  'Magyarországi lakóhellyel előre kérheted a felvételedet a külképviseleti névjegyzékbe. A megjelölt napon, a helyi nyitvatartás szerint személyesen szavazol. Az otthoni körzeted jelöltjei közül választhatsz.',
+  'Ha nincs magyarországi lakcímed, regisztráció után levélben szavazhatsz. A válaszborítéknak a megadott határidőig meg kell érkeznie. Nincs egyéni választókerületed.',
+  'Ebben a példában van magyarországi lakóhelyed, és az országgyűlési választásra is német nemzetiségi választóként regisztráltál. A lakóhelyed szerinti szavazókörben szavazol.',
+  'Belföldön előre kérhetsz átjelentkezést. A választás napján a másik település kijelölt szavazókörébe mész. Továbbra is az otthoni választókerületed jelöltjeire szavazhatsz.'
+ ],[
+  'Go to your polling station between 6 am and 7 pm on election day. Show proof of identity. The officials stamp the ballot papers and you sign to acknowledge receipt.',
+  'With a registered home in Hungary, apply beforehand to vote in person at a designated Hungarian diplomatic mission. Check the local polling date and hours. Your constituency is still the one back home.',
+  'Without a registered Hungarian address you can register to vote by post. Return your voting pack in time for it to arrive by the stated deadline. You have no local constituency.',
+  'In this example you have a home in Hungary and have registered as a German minority voter for parliamentary elections. Vote at your local polling station.',
+  'Apply in advance to vote elsewhere in Hungary. Visit the designated polling station there on election day. You still vote for a candidate in your home constituency.'
+ ])[p];
+ const listText=minority()?t('A pártlista helyett a saját nemzetiséged listáját kapod. Ha a nemzetiséged nem állít listát, pártlistára szavazhatsz.','You get your minority’s ballot instead of a party ballot. If your minority has no list, you may vote for a party list.'):
+ t('A listás lapon a teljes listát választod. Az öt név a lista elejét mutatja, a sorrendet nem módosíthatod.','Vote for a whole list. The five names are the top of the list. You cannot rearrange them.');
+ const how=p===2?t('A szavazólapot zárd a belső borítékba. Tedd a kitöltött, aláírt azonosító nyilatkozattal együtt a külsőbe.','Seal the ballot in the inner envelope. Place it in the outer envelope with your completed and signed identification statement.'):
+ (p===1||p===4)?t('A lapokat tedd együtt a körzeted számával jelölt borítékba. Zárd le, mielőtt az urnába dobod.','Put both sheets in the envelope marked with your constituency. Seal it before putting it into the ballot box.'):
+ t('A fülkében titkosan jelölsz. Ha elrontod, az urnába dobás előtt lapfajtánként egyszer kérhetsz cserét. A lapokat boríték nélkül is bedobhatod.','Mark the papers privately in the booth. Before casting them you can exchange a spoiled sheet once per type. An envelope is optional at your own polling station.');
+ return '<div class="hints teach"><div><b>'+t('Mikor és hol?','When and where?')+'</b>'+when+'</div><div><b>'+t('Kire szavazol?','Who gets your vote?')+'</b>'+(p===2?'':t('Az egyéni lapon egy helyi képviselőjelöltet választasz. ','Choose one local candidate. '))+listText+'</div><div><b>'+t('Hogyan adod le?','How do you cast it?')+'</b>'+how+'</div></div>'
+}
+function ballots(){
+ const p=state.profile;
+ const options=t(['Lakóhelyemen, Magyarországon','Magyar lakóhellyel, külképviseleten','Magyarországi lakcím nélkül, levélben','Nemzetiségi választóként, itthon','Másik településen, átjelentkezéssel'],['At my home polling station in Hungary','At a Hungarian diplomatic mission','By post, no address in Hungary','At home as a minority voter','At another polling station in Hungary']);
+ const kind=ballotTypes();
+ const check=t('Ellenőrzés','Check my ballots');
+ const cast=p===2?t('Próbalevél lezárása','Seal practice envelope'):p===4||p===1?t('Boríték lezárása és leadása','Seal and cast ballots'):t('Urnába teszem','Cast ballots');
+ return '<div class="boothTools"><div class="situation">'+select('profile',t('Hol szavazol?','Where are you voting?'),options)+'</div><div class="modeSet" role="group" aria-label="'+t('Jelölés','Mark')+'"><b>'+t('Jelölés','Mark')+'</b>'+
+ ['x','plus','ink'].map((m,i)=>'<button data-pen="'+m+'" aria-pressed="'+(penMode===m)+'" aria-label="'+t(['X jel','Pluszjel','Rajzolás tollal'],['Cross','Plus sign','Draw by hand'])[i]+'" '+(practice.sealed?'disabled':'')+'>'+['×','+',t('✎ Toll','✎ Draw')][i]+'</button>').join('')+'</div></div>'+
+ '<div class="boothHelp teach"'+(practice.sealed?' hidden':'')+'><b>'+t('Kattints egy körbe, vagy a Toll gombbal rajzold be a jelet.','Click a circle or choose Draw and mark it by hand.')+'</b> '+(p===2?t('Egy pártlistát jelölhetsz.','You can choose one party list.'):minority()?t('Egy helyi jelöltre és egy nemzetiségi listára szavazhatsz.','You can vote for one local candidate and one minority list.'):t('A két lapon külön döntesz. Kipróbálhatod két különböző párttal is.','The two choices are independent. Try choosing two different parties.'))+'</div>'+
+ '<div class="sheets '+(p===2?'onlyList':'')+'">'+kind.map(sheet).join('')+'</div>'+
+ '<div class="ballotActions"><button id="restartPaper">↻ '+t('Új próba','New practice vote')+'</button>'+
+ (practice.sealed?'':'<button id="checkPaper">'+check+'</button><button class="primary" id="castPaper">'+cast+' →</button>')+'</div>'+
+ '<div id="feedback" aria-live="polite"></div>'+
+ instructions()+
+ '<details class="teach"><summary>'+t('Mit jelentenek a lapokon látható jelek és nevek?','What do the different parts of the ballot mean?')+'</summary>'+
+ (p===2?'':'<p>'+t('<b>P. H.</b> A pecsét helye. A szavazóhelyiségben a hivatalos bélyegzőlenyomat szükséges. A mintán csak tanórai jelzés van.','<b>Stamp.</b> At the polling station an official stamp is required. The practice sheet only bears a classroom mark.')+'</p>')+
+ '<p>'+t('<b>Sorszám, embléma, pártnév.</b> Ezek segítenek eligazodni. A sorszámot sorsolással határozzák meg. A független jelölt nem párt jelöltjeként indul. A különböző lapokon a sorrend eltérhet.','<b>Number, logo, party name.</b> These help you identify the choices. Order is drawn by lot. An independent candidate has no nominating party. Numbers on the two papers need not match.')+'</p>'+
+ '<p>'+t('<b>Karikák.</b> A körön belül kell metszenie egymást a két tollvonásnak. Egyetlen vonal önmagában kevés. A lapokat külön vizsgálják.','<b>Circles.</b> The two pen strokes must cross inside the circle. A single line is not enough. Each paper is assessed separately.')+'</p>'+
+ '<p>'+t('<b>Lista.</b> A listáról a jelöltek sorrendben jutnak be. Aki az egyéni körzetében győz, azt a listán átugorják. A nemzetiségi lista első jelöltje szószóló lesz, ha a lista nem szerzett mandátumot.','<b>List.</b> Seats go to candidates in order, skipping those who won a local seat. If a national minority list wins no seat, the first person on it becomes its parliamentary spokesperson.')+'</p></details>'+
+ '<details class="teach"><summary>'+t('Ki kerülhet a szavazólapra?','Who can stand for election?')+'</summary><p>'+t('Egyéni jelöltként párt színeiben vagy függetlenként is lehet indulni. A körzet legalább 500 választójának ajánlása kell hozzá. Önálló pártlistához legalább 71 egyéni választókerületben kell saját jelöltet állítani, legalább 14 vármegyében és Budapesten.','Local candidates can stand for a party or as independents. They need at least 500 endorsements in their constituency. A party needs its own candidates in at least 71 constituencies across at least 14 counties and Budapest to run its own national list.')+'</p></details>'
+}
+function marked(kind){
+ const ids=Object.keys(practice.marks[kind]).filter(i=>practice.marks[kind][i].valid);
+ return ids.length===1?Number(ids[0]):ids.length===0?-1:-2;
+}
+function feedback(){
+ const p=state.profile,done=practice.sealed,check=practice.checked||done,results=[];
+ const a=marked('candidate'),b=marked('list');
+ for(const k of ballotTypes()){
+  const m=marked(k),count=Object.keys(practice.marks[k]).length;
+  const el=$('#'+k+'Status');
+  const label=sheetName(k);
+  const result=m>=0?t('Érvényes','Valid'):t('Érvénytelen','Invalid');
+  el.textContent=label+' · '+(check?result:count?t(count+' jelölés',count+' marked') : t('Üres','Blank'));
+  el.className=check?(m>=0?'pass':'fail'):'';
+  const swap=$('[data-replace='+k+']');
+  if(swap)swap.disabled=done||practice.issued[k]>0||!count;
+  if(!check)continue;
+  const reason=m>=0?(k==='candidate'?people()[m]:parties()[m]):m===-2?t('Több körbe került érvényes jel.','More than one circle has a valid mark.'):count?t('A vonalak nem keresztezik egymást a körben.','The strokes do not cross inside the circle.'):t('A lap üres.','The ballot is blank.');
+  results.push('<div class="paperResult '+(m>=0?'pass':'fail')+'"><b>'+label+' · '+result+'</b><span>'+reason+'</span></div>')
+ }
+ let more=a<0&&b<0?t('Egyik lapon sincs pontosan egy érvényesen megjelölt kör. A két lapot külön vizsgáljuk.','Neither sheet has exactly one correctly marked circle. Each is assessed separately.'):
+ a<0||b<0?t('A két szavazólap egymástól független. Egy rontott lap miatt a másik érvényes szavazatod még számít.','Each paper stands on its own. Spoiling one does not cancel a valid vote on the other.'):
+ a===3?t('Független jelöltet választottál. Mellette bármelyik megengedett listát támogathatod.','You chose an independent. Your other choice can be any eligible list.'):
+ a===b?t('Ugyanannak a pártnak a jelöltjét és listáját is támogattad. A két voksot külön számolják.','You supported the same party on both papers. The two votes are counted separately.'):
+ t('Megosztottad a szavazatodat. A jelölt és a lista különböző pártokhoz tartozik, és mindkét szavazat érvényes.','You split your ticket. You chose a candidate and a list from different parties. Both votes are valid.');
+ if(p===2)more=t('Magyarországi lakcím nélkül egy listás szavazatod van.','Without an address in Hungary you have one list vote.');
+ if(p===3)more=t('A nemzetiségi lap a pártlistás lap helyére lép. Az egyéni voksot ettől függetlenül számolják.','The minority ballot replaces the party ballot. Your constituency vote is counted separately.');
+ $('#feedback').innerHTML=check?'<div class="resultSheet" tabindex="-1"><h2>'+(done?t('A próbaszavazás eredménye','Your practice vote'):t('A jelölések ellenőrzése','Check your marks'))+'</h2><div class="resultCols">'+results.join('')+'</div><p class="teach">'+more+'</p><p class="small teach">'+t('A program nem menti és nem küldi el a szavazataidat. A következő lépések külön, kitalált eredménysort használnak.','Your marks stay on this page. The next steps use separate fictional results.')+'</p></div>':'';
+}
+function replaceBooth(){
+ const open=Array.from(document.querySelectorAll('#panel details'),el=>el.open);
+ $('#panel').innerHTML=ballots();update();
+ document.querySelectorAll('#panel details').forEach((el,i)=>el.open=!!open[i])
+}
+function toggleHints(){
+ document.body.classList.toggle('noHints',!helpOn);
+ $('#tips').setAttribute('aria-pressed',String(helpOn));
+ $('#tips').innerHTML='<i aria-hidden="true"></i>'+t('Magyarázatok','Explanations')+'<span>'+ (helpOn?t('be','on'):t('ki','off'))+'</span>'
+}
+function onBallotClick(b){
+ if(b.id==='tips'){helpOn=!helpOn;toggleHints();return true}
+ const {paper,pen,replace,option}=b.dataset;
+ if(b.id==='restartPaper'){resetPractice();replaceBooth();$('#profile').scrollIntoView({block:'center'});return true}
+ if(pen){
+  penMode=pen;document.querySelectorAll('[data-pen]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.pen===penMode)));return true
+ }
+ if(replace&&!practice.issued[replace]){practice.issued[replace]++;practice.marks[replace]={};practice.checked=false;replaceBooth();$('#panel button[data-paper='+replace+']').focus({preventScroll:true});return true}
+ if(paper&&!practice.sealed){
+  if(practice.marks[paper][option]){
+   if(helpOn){
+    const swap=$('[data-replace='+paper+']');
+    const note=swap&&!swap.disabled?t('Ezt a jelet már nem tudod kiradírozni. A Lapcsere gombbal kérhetsz új lapot.','You cannot erase ink. Use Replace sheet to get a new ballot.'):t('Ezt a jelet már nem tudod kiradírozni. Az Új próba gombbal kezdheted elölről.','You cannot erase ink. Choose New practice vote to start again.');
+    const el=$('#'+paper+'Status');el.querySelector('small')?.remove();
+    el.insertAdjacentHTML('beforeend','<small class="teach" style="display:block">'+note+'</small>')
+   }
+   return true
+  }
+  const add=mark=>{
+   practice.marks[paper][option]=mark;practice.checked=false;
+   b.querySelector('.ink').innerHTML=mark.svg;b.setAttribute('aria-pressed','true');feedback()
+  };
+  if(penMode==='ink')window.openPracticePen(b.getAttribute('aria-label'),add);
+  else{
+   const i=Number(option),d=penMode==='x'?'M12 9Q52 56 94 93 M90 7Q56 42 9 90':'M49 4Q51 56 52 96 M6 48Q40 52 95 50';
+   add({svg:'<path transform="rotate('+(i*3-5)+' 50 50)" d="'+d+'" stroke="#174397" fill="none" stroke-width="4.3" stroke-linecap="round"/>',valid:true})
+  }
+  return true
+ }
+ if(b.id==='castPaper'||b.id==='checkPaper'){
+  practice.checked=true;practice.sealed=b.id==='castPaper';
+  if(practice.sealed)replaceBooth();else feedback();
+  const out=$('.resultSheet');out.focus({preventScroll:true});out.scrollIntoView({block:'nearest'});return true
+ }
+ return false
+}
+function district(){
+ return '<h2>'+t('Ki nyeri a körzetet?','Who wins the constituency?')+'</h2><p>'+t('Mind a 106 körzetből egyetlen jelölt jut be. Egy forduló van. A legtöbb érvényes szavazat elég, akár 50% alatt is.','Each of the 106 constituencies elects one MP in one round. The candidate with the most valid votes wins, even with less than 50%.')+'</p>'+
+ '<p class="small">'+t('Ez egy külön számpélda három jelölttel és 50 001 érvényes szavazattal. A csúszka Alma és Bence között osztja el a szavazatokat. Csilláé végig 8000.','This separate example uses three candidates and 50,001 valid votes. Move votes between Alma and Bence. Csilla keeps 8,000.')+'</p>'+
+ range('local',14000,28001,1,t('Alma szavazatai','Votes for Alma'))+
+ buttons('local',[21000,21001,23000],t(['Bence egyetlen vokssal','Alma egyetlen vokssal','Alma nagyobb előnnyel'],['Bence by one','Alma by one','A wider lead for Alma']))+
+ '<div id="bars"></div><div id="localResult" role="status" class="note"></div>'+
+ '<h3>'+t('Mi a töredékszavazat?','What are compensatory votes?')+'</h3><p>'+t('A vesztesek összes szavazata töredékszavazat. A győztesnél csak az a rész számít ide, amelyre a győzelemhez már nem volt szüksége. Elég lett volna a második helyezett eredménye plusz egy.','All votes for losing candidates count as compensatory votes. The winner contributes only the surplus. One more vote than the runner-up would have been enough to win.')+'</p><div id="partial" class="calc"></div><p class="small">'+t('A töredékek a megfelelő, küszöböt elérő pártlistát segítik. Független jelölt mögött nincs ilyen lista. Ha az első helyen döntetlen van, időközi választás kell, és minden jelölt összes szavazata töredékszavazat.','Compensatory votes help the corresponding party list if it passes the threshold. Independents have no such list. A tie for first place requires a by-election and makes all candidate votes compensatory votes.')+'</p>'+
+ '<hr><h3>'+t('Hol van a 106 körzet?','Where are the 106 constituencies?')+'</h3><p class="small">'+t('Kattints egy vármegyére vagy Budapestre. A számok az egyéni körzetek számát mutatják. A határok a vármegyéket és a fővárost jelölik.','Select a county or Budapest. Numbers show constituencies per area. Outlines show the counties and the capital.')+'</p>'+
+ '<svg id="countyMap" viewBox="0 0 810 505" aria-hidden="true">'+regions.map(([name,n,x,y,path],i)=>'<path data-key="county" data-val="'+i+'" d="'+path+'"><title>'+name+' · '+n+'</title></path>').join('')+regions.map(([name,n,x,y])=>'<text x="'+x+'" y="'+y+'">'+n+'</text>').join('')+'</svg>'+
+ select('county',t('Vármegye vagy főváros','County or capital'),regions.map(a=>a[0]))+'<div role="status" id="countyInfo" class="note warm"></div>';
+}
+function updateDistrict(e){
+ const names=['Alma','Bence','Csilla'];
+ $('#localOut').value=fmt(state.local);
+ $('#bars').innerHTML=e.local.map((v,i)=>'<div class="flex">'+tag(i)+'<b style="min-width:52px">'+names[i]+'</b><div class="bar"><div style="width:'+v/500.01+'%;background:'+colours[i]+'"></div></div><b>'+fmt(v)+'</b><small>'+(v/500.01).toLocaleString(lang==='hu'?'hu-HU':'en-GB',{maximumFractionDigits:3})+'%'+'</small></div>').join('');
+ const w=e.winner;
+ $('#localResult').innerHTML='<b>'+names[w]+'</b> '+t('nyer. A győzelemhez szükséges legkevesebb szavazat ebben a helyzetben ','wins. The minimum winning count here is ')+fmt(e.local[1-w])+' + 1 = <b>'+fmt(e.local[1-w]+1)+'</b>.';
+ $('#partial').innerHTML=names.map((name,i)=>'<div>'+tag(i)+' '+name+' · '+(w===i?fmt(e.local[i])+' − ('+fmt(e.local[1-w])+' + 1) = ':'')+'<b>'+fmt(e.partial[i])+'</b></div>').join('');
+ const [name,n]=regions[state.county];
+ $('#county').value=state.county;
+ document.querySelectorAll('#countyMap path').forEach((el,i)=>el.classList.toggle('chosen',i===state.county));
+ $('#countyInfo').innerHTML='<b>'+name+'</b> · '+n+t(' körzet, így '+n+' egyéni mandátum.',' constituencies, so '+n+' local seats.');
+}
+function national(){
+ return '<h2>'+t('Melyik lista jut be?','Which lists qualify?')+'</h2><p>'+t('Ötmillió érvényes listás szavazat érkezett. Először a közvetlenül a pártlistákra és a nemzetiségi listákra leadott szavazatokból számolunk. A töredékszavazatok itt még nem számítanak.','There are five million valid list votes. We first use only the votes cast directly for party and minority lists. Compensatory votes come later.')+'</p>'+
+ '<label>'+t('Kik állítják a C listát?','Who is behind list C?')+'</label>'+
+ buttons('limit',[5,10,15],t(['1 párt · 5%','2 párt · 10%','3 vagy több · 15%'],['1 party · 5%','2 parties · 10%','3 or more · 15%']))+
+ range('cShare',0,200,1,t('A C lista szavazataránya','List C’s vote share'))+
+ '<div id="edge"></div><div class="note" role="status" id="threshold"></div>'+
+ '<p class="small" style="margin-top:10px">'+t('Az A és a B lista egy-egy párté. A Csermely Kör itt önállóan vagy más pártokkal közös listával indulhat. Az A listára 2,4 millió szavazat jut. Ha a C vagy a nemzetiségi listára több voksot adsz, ugyanannyival csökken a B lista eredménye.','A and B are single-party lists. Creek Circle can run on its own or on a joint list here. A gets 2.4 million votes. Increasing C or the minority vote takes the same number of votes away from B.')+'</p>'+
+ '<h3>'+t('Most jönnek a töredékek','Now add compensatory votes')+'</h3><p>'+t('A küszöböt elérő listákhoz hozzáadjuk a hozzájuk tartozó jelöltek töredékszavazatait mind a 106 körzetből.','For each qualifying party list we add its candidates’ compensatory votes from all 106 constituencies.')+'</p>'+
+ '<table id="additions"></table><details id="minorityBox"><summary>'+t('Hogyan juthat be egy nemzetiségi képviselő?','How can a national minority elect an MP?')+'</summary><p>'+t('Egy nemzetiségi lista egy kedvezményes helyet kaphat, ha eléri a kvótát. A fenti utolsó oszlop összegéhez hozzáadjuk az összes nemzetiségi voksot, osztunk 93-mal, majd 4-gyel. Az egész részt vesszük.','A minority list gets one preferential seat if it meets the quota. Sum the last column above, add all minority votes, divide by 93 and then by 4, and round down.')+'</p>'+
+ range('minority',0,40000,1000,t('Egy nemzetiségi lista voksai','Votes for one minority list'))+
+ buttons('minority',[0,15000,30000],t(['Nincs lista','15 000 voks','30 000 voks'],['No list','15,000 votes','30,000 votes']))+
+ '<div class="note" id="quota"></div><p class="small" style="margin-top:10px">'+t('Példánkban ez a lista 5% alatt marad. Ha elérné az 5%-ot, a kvótán felüli szavazataival a további helyekért is versenyezhetne.','Our minority list stays below 5%. At 5% or more, its votes in excess of the quota could also compete for further seats.')+'</p></details>'+
+ '<h3>'+t('Hogyan oszlik meg a 93 hely?','How are the 93 seats shared?')+'</h3><p id="remaining"></p>'+
+ '<p>'+t('A D’Hondt-módszerrel egyenként osztjuk ki a helyeket. Minden listánál az osztó az eddig így nyert helyek száma plusz egy. Ezzel osztjuk el a lista szavazatainak számát. Az a lista kapja a következő helyet, amelyiknél a legnagyobb számot kapjuk.','Under the D’Hondt method we divide each list’s votes by one plus the seats it has already won this way. The highest quotient wins the next seat.')+'</p>'+
+ range('round',1,93,1,t('Kiosztási lépés','Allocation round'))+'<div id="math"></div><p class="small">'+t('Az első osztó 1. Ha egy lista már nyert egy helyet, az osztója 2 lesz. A kijelzett hányadosok kerekítettek. Az utolsó helyen fennmaradó holtversenyt a listák sorszáma dönti el.','The first divisor is 1. A list that has won a seat now divides by 2. Quotients are rounded for display. If the last seat is tied, the official list order breaks the tie.')+'</p>';
+}
+function updateList(e){
+ const c=state.cShare/10,limit=state.limit,max=e.rounds.length;
+ $('#cShareOut').value=pct(c);
+ $('#cShare').setAttribute('aria-valuetext',pct(c));
+ if($('#edge').dataset.limit!==String(limit)){
+ $('#edge').dataset.limit=limit;
+ $('#edge').innerHTML=buttons('cShare',[limit*10-1,limit*10,limit*10+1],[pct(limit-.1),pct(limit),pct(limit+.1)]);
+ }
+ $('#threshold').innerHTML='<b>'+fmt(e.votes[2])+' '+(c>=limit?'≥':'&lt;')+' '+fmt(limit*50000)+'</b> · '+(c>=limit?t('A C lista eléri a küszöböt, így kaphat listás helyeket.','C qualifies for list seats.'):t('A C lista nem kap listás mandátumot. A töredékszavazatokkal sem lehet átugrani a küszöböt.','C falls short. Compensatory votes cannot help a list cross the threshold.'))+' '+t('A C csoport az egyetlen megnyert körzetét mindenképpen megtartja.','Its local win stands either way.');
+ $('#additions').innerHTML='<thead><tr><th></th>'+t('<th>Listán</th><th>Töredék</th><th>Beszámít</th>','<th>Direct</th><th>Comp.</th><th>Counted</th>')+'</tr></thead><tbody>'+e.base.slice(0,3).map((b,i)=>'<tr><td>'+tag(i)+'</td><td>'+fmt(e.votes[i])+'</td><td>'+fmt(e.comp[i])+'</td><td><b>'+fmt(b)+'</b></td></tr>').join('')+'</tbody>';
+ $('#minorityOut').value=fmt(state.minority);
+ $('#quota').innerHTML=fmt(e.sum)+' ÷ 93 ÷ 4 → <b>'+fmt(e.quota)+'</b><br>'+(state.minority===0?t('Most nincs nemzetiségi lista.','There is no minority list in this example yet.'):e.bonus?t('Elérte a kvótát, így egy kedvezményes mandátumot szerez a 93-ból.','The list reaches the quota and earns one of the 93 seats.'):t('A lista nem éri el a kvótát. A nemzetiséget szószóló képviseli, aki nem foglal el képviselői helyet.','Below the quota, the minority has a spokesperson who does not occupy an MP’s seat.'));
+ $('#remaining').innerHTML=e.bonus?t('Egy helyet már megkapott a nemzetiségi lista. A többi listának 92 maradt.','One seat went to the minority list. The other lists share 92.'):t('Most mind a 93 helyet a küszöböt elérő pártlisták között osztjuk szét.','All 93 seats currently go to eligible party lists.');
+ state.round=Math.min(state.round,max);
+ $('#round').max=max;$('#round').value=state.round;
+ $('#roundOut').value=state.round+' / '+max;
+ const {before,best}=e.rounds[state.round-1];
+ $('#math').innerHTML=e.base.map((b,i)=>b?'<div class="flex '+(i===best?'best':'')+'"><span>'+tag(i)+' '+fmt(b)+' ÷ '+(before[i]+1)+'</span><span>'+fmt(b/(before[i]+1))+(i===best?' ✓':'')+'</span></div>':'').join('')+'<div class="note">'+tag(best)+' '+t('kapja ezt a helyet. Ezzel a listás mandátumainak száma','gets this seat. Its list seat count is now')+' <b>'+ (before[best]+1)+'</b>.</div>';
+}
+function result(){
+ return '<h2>'+t('Kinek lesz többsége?','Who has a majority?')+'</h2><p>'+t('Add össze egy párt egyéni győzelmeit és listás mandátumait. Ha a 199 helyből legalább 100 az övé, egyedül is többségben van.','Add each party’s constituency wins to its list seats. With at least 100 of the 199 seats, it has a majority on its own.')+'</p>'+
+ '<h3>'+t('Ugyanannyi listás voks, más eredmény','Same list votes, different result')+'</h3><p class="small">'+t('Az előbb vizsgált körzet változatlan. Egy másikban Csilla pártja nyer. A többi 104 körzetet oszd el A és B között. A töredékszavazatok is változnak.','Keep the constituency we studied unchanged. Csilla’s group wins one other seat. Split the remaining 104 constituencies between A and B. Compensatory votes will change too.')+'</p>'+
+ range('aWins',0,104,1,t('A győzelmei a 104 körzetben','A wins out of 104'))+
+ buttons('aWins',[24,52,80],t(['B előnye','Fele-fele','A előnye'],['B leads','Even split','A leads']))+
+ '<div id="comparison" class="note" role="status"></div><details><summary>'+t('Milyen adatokkal számolunk?','What are the example figures?')+'</summary><p>'+t('A 104 körzet mindegyikében a győztes 23 000, a második 19 000, a C jelöltje 8000 voksot kap. A C által nyert körzetben ugyanez a sorrend C, A, B. Minden jelölt a megfelelő önálló vagy közös lista pártjaihoz tartozik, és a listákon van elég jelölt. A példában a listák sorszám szerinti sorrendje A, B, C.','In the 104 constituencies, the winner gets 23,000 votes, the runner-up 19,000 and C gets 8,000. The same numbers apply in C’s constituency in the order C, A, B. Candidates match their single or joint lists, each with enough candidates. List numbers follow the order A, B, C.')+'</p></details>'+
+ '<h3>'+t('Ki lesz a miniszterelnök?','Who becomes prime minister?')+'</h3><p>'+t('A köztársasági elnök tesz javaslatot, majd az Országgyűlés választja meg a miniszterelnököt. Az összes képviselő több mint felének igenje kell. Ha senkinek sincs többsége, több párt együtt is támogathat egy jelöltet.','The President of the Republic proposes a candidate. The National Assembly elects the prime minister with the votes of more than half of all MPs. Several parties can support a candidate together.')+'</p>'+
+ '<div class="calc"><b>'+t('Gyors kérdés','Quick check')+'</b><p>'+t('Mind a 199 hely be van töltve. Elég 99 igen a miniszterelnök megválasztásához, ha csak 150 képviselő van jelen?','All 199 seats are filled. Are 99 votes enough to elect the prime minister if only 150 MPs are present?')+'</p>'+
+ buttons('answer',[1,0],t(['Igen','Nem'],['Yes','No']))+'<div role="status" id="answer"></div></div>';
+}
+function updateResult(e){
+ $('#aWinsOut').value=state.aWins+' / 104';
+ $('#comparison').innerHTML=t('Az A lista a közvetlen listás voksok <b>48%-át</b> kapta. Az A párt eredménye így alakul.','A has <b>48%</b> of direct list votes. Here is how that translates into seats.')+'<p><b>'+e.won[0]+' '+t('egyéni','local')+' + '+e.seats[0]+' '+t('listás','list')+' = '+e.total[0]+' '+t('hely','seats')+' ('+pct(100*e.total[0]/199)+')</b></p>'+t('A listás arány és a parlamenti arány eltérhet.','The list vote share and the share of seats can differ.');
+ $('#answer').textContent=state.answer<0?'':(state.answer?t('Kevés lenne. ','That would fall short. '):t('Helyes. ','Correct. '))+t('A 199 képviselő több mint fele legalább 100 fő. A jelenlévők száma ezen nem változtat.','More than half of 199 means at least 100 MPs, regardless of attendance.');
+}
+function update(){
+ const e=election(state);
+ [feedback,updateDistrict,updateList,updateResult][state.step](e);
+ chamber(e);
+ document.querySelectorAll('button[data-key]').forEach(b=>{const on=state[b.dataset.key]===Number(b.dataset.val);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+}
+function render(){
+ document.documentElement.lang=lang;
+ document.body.classList.toggle('booth',state.step===0);toggleHints();
+ document.title=t('Országgyűlési választás','Hungarian parliamentary elections')+' · v2';
+ $('#back').href='./?lang='+lang+'#tema/allampolgari-ismeretek';
+ $('#back').textContent='← '+t('Tankönyv','Textbook');
+ document.querySelectorAll('button[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});
+ $('.intro').innerHTML='<div class="kicker">'+t('Állampolgári ismeretek · Magyarország','Civics · Hungary')+'</div><h1>'+t('Hogyan lesz a szavazatból mandátum?','How do votes turn into seats?')+'</h1><p>'+t('Kövesd végig az országgyűlési választást a szavazólaptól a 199 képviselői helyig. A nevek, pártok és eredmények kitaláltak.','Follow Hungary’s parliamentary election from the ballot to all 199 seats. Names, parties and results are fictional.')+'</p>';
+ $('#steps').setAttribute('aria-label',t('A választás lépései','Election steps'));
+ $('#steps').innerHTML=steps().map((name,i)=>'<button data-go="'+i+'"'+(i===state.step?' class="active" aria-current="step"':'')+'><b>'+(i+1)+'</b>'+name+'</button>').join('');
+ $('#panel').innerHTML=[ballots,district,national,result][state.step]();
+ if(state.step){
+  $('#panel h2').insertAdjacentHTML('afterend','<div class="partyKey">'+parties().slice(0,3).map((party,i)=>'<span>'+tag(i)+party+'</span>').join('')+'</div>');
+  if(state.step===3){
+   const heading=[...document.querySelectorAll('#panel h3')].at(-1);
+   heading.classList.add('teach');heading.nextElementSibling.classList.add('teach')
+  }
+ }
+ $('#pager').innerHTML=(state.step?'<button data-go="'+(state.step-1)+'">← '+t('Vissza','Back')+'</button>':'')+(state.step===3?'<button class="primary" data-reset>↻ '+t('Újrakezdés','Start over')+'</button>':'<button class="primary" data-go="'+(state.step+1)+'">'+steps()[state.step+1]+' →</button>');
+ $('footer').innerHTML='<details><summary>'+t('Források és a példa határai','Sources and scope')+'</summary><div class="small"><p>'+t('A 2026. október 1-jétől hatályos törvényszöveg szerinti tanórai példa. A szavazólapok a 2026-os minták alapján készültek, kitalált nevekkel. A gyakorló csak a körökön belül egymást metsző két vonást vizsgálja. A lapokat és jelöléseket nem menti, nem küldi el. A szimuláció külön, egyszerűsített körzeti adatokkal dolgozik. Az egyéni győzteseket kihagyjuk a listás mandátumok sorrendjéből, a többiek a lista sorrendjében jutnak be.','Classroom example based on the election act in force from 1 October 2026. The practice papers follow the 2026 format with fictional names. The exercise only checks for two strokes crossing inside each circle. It neither stores nor transmits marks. The vote totals in the other steps are a separate simulation. Lists fill seats in candidate order, skipping constituency winners.')+'</p>'+
+ '<p><a target="_blank" rel="noopener" href="https://net.jogtar.hu/jogszabaly?docid=a1100203.tv">'+t('2011. évi CCIII. törvény, 3–19. § és 1. melléklet','Election Act CCIII of 2011, sections 3–19 and Annex 1')+'</a> · <a target="_blank" rel="noopener" href="https://net.jogtar.hu/jogszabaly?docid=a1100425.atv">'+t('Alaptörvény, 16. cikk','Fundamental Law, Article 16')+'</a></p>'+
+ '<p><a target="_blank" rel="noopener" href="https://net.jogtar.hu/jogszabaly?docid=a1300036.tv">'+t('2013. évi XXXVI. törvény a választási eljárásról · 169–193. §, 256. §, 5–6. melléklet','Election Procedure Act XXXVI of 2013 · Sections 169–193, 256 and Annexes 5–6')+'</a></p>'+
+ '<p><a target="_blank" rel="noopener" href="https://www.valasztas.hu/hol-es-hogyan-szavazhatok-">'+t('Nemzeti Választási Iroda – Hol és hogyan szavazhatok?','National Election Office – Where and how to vote')+'</a> · <a target="_blank" rel="noopener" href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/">'+t('Térképalap – Natural Earth, egyszerűsített vármegyehatárok','Map data – Natural Earth, simplified county boundaries')+'</a></p></div></details>';
+ update();
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button,path[data-key]');if(!b)return;
+ if(onBallotClick(b))return;
+ const d=b.dataset;
+ if(d.lang){
+ const open=[...document.querySelectorAll('details')].map(e=>e.open);
+ lang=d.lang;
+ const u=new URL(location.href);u.searchParams.set('lang',lang);
+ try{history.replaceState(null,'',u)}catch{}
+ render();document.querySelectorAll('details').forEach((e,i)=>e.open=open[i]);return;
+ }
+ if('go' in d||'reset' in d){
+ if('reset' in d){Object.assign(state,defaults);resetPractice();}else state.step=+d.go;
+ render();
+ $('#steps .active').focus({preventScroll:true});
+ if($('#steps').getBoundingClientRect().top<0)$('#steps').scrollIntoView();
+ return;
+ }
+ if(d.key){state[d.key]=+d.val;const control=document.getElementById(d.key);if(control)control.value=state[d.key];update()}
+});
+document.addEventListener('input',ev=>{
+ const el=ev.target;
+ if(el.id in defaults)state[el.id]=+el.value;
+ else return;
+ if(el.id==='profile'){resetPractice();$('#panel').innerHTML=ballots();$('#profile').focus({preventScroll:true})}
+ update();
+});
+;(() => {
+ 'use strict';
+ const ns='http://www.w3.org/2000/svg';
+ const ink={fill:'none',stroke:'#1742a8','stroke-width':'3.2','stroke-linecap':'round','stroke-linejoin':'round'};
+ const cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ // At a true intersection the two strokes alternate around the contact point.
+ // Looking past a sample exactly at the crossing avoids double-counting it.
+ function crosses(strokes){
+  if(strokes.length!==2)return false;
+  const [a,b]=strokes;
+  for(let i=1;i<a.length;i++){
+   const p=a[i-1],r=sub(a[i],p);
+   for(let j=1;j<b.length;j++){
+    const q=b[j-1],s=sub(b[j],q),det=cross(r,s);
+    if(Math.abs(det)<1e-8)continue;
+    const qp=sub(q,p),u=cross(qp,s)/det,v=cross(qp,r)/det;
+    if(u<0||u>1||v<0||v>1)continue;
+    const meet=[p[0]+u*r[0],p[1]+u*r[1]];
+    if(distance(meet,[50,50])>=47)continue;
+    const rays=[];
+    for(const [path,k] of [[a,i],[b,j]]){
+     for(const dir of [-1,1]){
+      let h=k-(dir<0?1:0);
+      while(path[h]&&distance(path[h],meet)<.01)h+=dir;
+      if(path[h])rays.push([Math.atan2(path[h][1]-meet[1],path[h][0]-meet[0]),path]);
+     }
+    }
+    if(rays.length!==4)continue;
+    rays.sort((x,y)=>x[0]-y[0]);
+    if(rays.every(([angle,path],k)=>{
+     const [next,other]=rays[(k+1)%4];
+     return other!==path&&Math.abs(Math.sin(angle-next))>1e-6;
+    }))return true;
+   }
+  }
+  return false;
+ }
+ function trace(points){
+  const path=document.createElementNS(ns,'path');
+  for(const [key,val] of Object.entries(ink))path.setAttribute(key,val);
+  path.setAttribute('d','M'+points.map(pt=>pt.join(' ')).join('L'));
+  return path;
+ }
+ window.openPracticePen=function(label,onSave){
+  if(document.getElementById('practicePen'))return;
+  const en=document.documentElement.lang==='en',t=(hu,english)=>en?english:hu;
+  const hints=!document.body.classList.contains('noHints');
+  const dialog=document.createElement('dialog');
+  dialog.id='practicePen';
+  dialog.setAttribute('aria-labelledby','penLabel');
+  dialog.setAttribute('aria-describedby','penHelp');
+  dialog.innerHTML=
+   '<div class="penIntro"><div class="penTag">'+t('Kézi jelölés','Mark by hand')+'</div>'+
+   '<h2 id="penLabel"></h2><p id="penHelp">'+t('Húzz két vonalat a körbe. A két vonás között emeld fel az ujjad vagy engedd fel az egérgombot.','Draw two strokes in the circle. Lift your finger or release the mouse button between strokes.')+'</p></div>'+
+   '<div class="penPage"><svg id="penPaper" viewBox="0 0 100 100" role="img" aria-labelledby="penLabel penStatus" aria-describedby="penHelp"><circle cx="50" cy="50" r="47" fill="white" stroke="#262826" stroke-width="1.75"/><g></g></svg></div>'+
+   '<div class="penInfo"><div id="penStatus" role="status" aria-live="polite"></div>'+
+   '<div class="penKeys"><span>'+t('Gyorsjel','Quick mark')+'</span><button type="button" aria-label="'+t('X rajzolása','Draw X')+'">X</button><button type="button" aria-label="'+t('Pluszjel rajzolása','Draw plus sign')+'">+</button></div></div>'+
+   (hints?'<p class="penNote">'+t('A próba csak azt nézi, hogy két külön vonás keresztezi-e egymást a körön belül. Hibás jelet is kipróbálhatsz.','This exercise only checks whether two separate strokes cross inside the circle. You can try an invalid mark too.')+'</p>':'')+
+   '<div class="penActions"><button type="button" id="penCancel">'+t('Mégse','Cancel')+'</button><button type="button" id="penRetry">'+t('Újra','Retry')+'</button><button type="button" id="penApply">'+t('Ráírom a lapra','Apply to ballot')+'</button></div>';
+  const get=sel=>dialog.querySelector(sel);
+  get('#penLabel').textContent=String(label);
+  const paper=get('#penPaper'),layer=get('#penPaper g'),status=get('#penStatus'),apply=get('#penApply'),retry=get('#penRetry');
+  let strokes=[],pointer=null,valid=false;
+  function refresh(){
+   layer.replaceChildren(...strokes.map(trace));
+   valid=crosses(strokes);
+   retry.disabled=apply.disabled=!strokes.length;
+   status.className='';
+   status.textContent=strokes.length+' / 2 '+t('vonás','strokes');
+   if(hints&&strokes.length===2){
+    status.className=valid?'penOk':'penBad';
+    status.textContent=valid?t('A vonalak metszik egymást a körben.','The strokes cross inside the circle.'):t('A körön belül nincs metszéspont.','No crossing inside the circle.');
+   }
+  }
+  function preset(x){
+   if(pointer!==null)return;
+   strokes=x?[[[19,18],[50,50],[81,83]],[[79,18],[21,83]]]:[[[50,10],[50,91]],[[10,50],[90,50]]];
+   refresh();
+  }
+  function add(e){
+   const rec=paper.getBoundingClientRect();
+   const c=x=>Math.round(Math.max(0,Math.min(100,x))*100)/100;
+   const point=[c(100*(e.clientX-rec.left)/rec.width),c(100*(e.clientY-rec.top)/rec.height)];
+   const path=strokes.at(-1);
+   if(path.length&&distance(point,path.at(-1))<.32)return;
+   if(path.length>768)strokes[strokes.length-1]=path.filter((_,k)=>k%2===0);
+   strokes.at(-1).push(point);
+  }
+  paper.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary||pointer!==null)return;
+   e.preventDefault();
+   if(strokes.length>=2){status.textContent=t('Másik jelhez válaszd az Újra gombot.','Press Retry to draw a new mark.');return}
+   pointer=e.pointerId;
+   paper.setPointerCapture(pointer);
+   retry.disabled=apply.disabled=true;
+   strokes.push([]);add(e);layer.append(trace(strokes.at(-1)));
+  };
+  paper.onpointermove=e=>{
+   if(e.pointerId!==pointer)return;
+   const samples=e.getCoalescedEvents?.();
+   if(samples)for(const sample of samples)add(sample);
+   add(e);layer.lastChild.replaceWith(trace(strokes.at(-1)));
+  };
+  function finish(e){
+   if(e.pointerId!==pointer)return;
+   if(e.type==='pointerup')add(e);
+   if(strokes.at(-1).length<2||e.type!=='pointerup')strokes.pop();
+   pointer=null;
+   refresh();
+  }
+  paper.onpointerup=paper.onpointercancel=paper.onlostpointercapture=finish;
+  paper.oncontextmenu=e=>e.preventDefault();
+  const keys=dialog.querySelectorAll('.penKeys button');
+  keys[0].onclick=()=>preset(true);keys[1].onclick=()=>preset(false);
+  dialog.onkeydown=e=>{
+   if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&['X','x','+'].includes(e.key)){
+    e.preventDefault();preset(e.key!=='+')
+   }
+   e.stopPropagation();
+  };
+  dialog.onclick=e=>e.stopPropagation();
+  get('#penCancel').onclick=()=>dialog.close();
+  retry.onclick=()=>{strokes=[];refresh();keys[0].focus({preventScroll:true})};
+  apply.onclick=()=>{
+   if(!strokes.length||pointer!==null)return;
+   const svg=strokes.map(path=>trace(path).outerHTML).join('');
+   dialog.close();onSave({svg,valid});
+  };
+  dialog.onclose=()=>dialog.remove();
+  refresh();document.body.append(dialog);dialog.showModal();
+ };
+})();
+
+render();
+</script>
+</body></html>
