@@ -754,6 +754,11 @@ document.addEventListener('input',ev=>{
    if(path.length>768)strokes[strokes.length-1]=path.filter((_,k)=>k%2===0);
    strokes.at(-1).push(point);
   }
+  // A fast stroke can be treated as a fling and swallow the next tap.
+  // Limit cancellation to the drawing surface. Pointer events draw the ink.
+  paper.addEventListener('touchstart',e=>{
+   if(e.cancelable&&e.touches.length===1)e.preventDefault();
+  },{passive:false});
   paper.onpointerdown=e=>{
    if(e.button!==0||!e.isPrimary||pointer!==null)return;
    e.preventDefault();
